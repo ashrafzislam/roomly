@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { api, taka, getShop, SHOP_DEFAULTS } from '../api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
+import { useToast } from '../context/ToastContext.jsx';
 
 export default function Checkout() {
   const { user } = useAuth();
@@ -20,6 +21,7 @@ export default function Checkout() {
     transactionId: '',
   });
   const [error, setError] = useState('');
+  const toast = useToast();
   const [placing, setPlacing] = useState(false);
   const [order, setOrder] = useState(null);
 
@@ -41,8 +43,10 @@ export default function Checkout() {
       });
       setOrder(result);
       clear();
+      toast('Order placed successfully');
     } catch (err) {
       setError(err.message);
+      toast(err.message, { type: 'error' });
     } finally {
       setPlacing(false);
     }
@@ -119,8 +123,8 @@ export default function Checkout() {
         <div className="row-between"><span>Subtotal</span><span>{taka(subtotal)}</span></div>
         <div className="row-between"><span>Delivery</span><span>{taka(delivery)}</span></div>
         <div className="row-between total-row"><b>Total</b><b className="price big">{taka(subtotal + delivery)}</b></div>
-        {error && <p className="danger">{error}</p>}
-        <button className="btn full" disabled={placing}>{placing ? 'Placing order…' : 'Place order'}</button>
+        {error && <p className="alert error">{error}</p>}
+        <button className="btn full lg" disabled={placing}>{placing ? 'Placing order…' : 'Place order'}</button>
       </div>
     </form>
   );

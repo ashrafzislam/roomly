@@ -1,0 +1,33 @@
+// <model-viewer> wrapper that downloads the model-viewer library (and three.js) only when a
+// 3D view is actually shown, so the first page load stays small.
+import { useEffect, useRef, useState } from 'react';
+import { loadModelViewer } from '../lib3d.js';
+
+export default function ModelViewer({ onLoad, children, ...props }) {
+  const ref = useRef(null);
+  const [ready, setReady] = useState(() => !!window.customElements?.get('model-viewer'));
+
+  useEffect(() => {
+    if (!ready) loadModelViewer().then(() => setReady(true));
+  }, [ready]);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !onLoad) return;
+    el.addEventListener('load', onLoad);
+    return () => el.removeEventListener('load', onLoad);
+  }, [onLoad, ready]);
+
+  if (!ready) {
+    return props.poster ? (
+      <img className={props.className} src={props.poster} alt={props.alt || ''} style={{ objectFit: 'contain', ...props.style }} />
+    ) : (
+      <div className={`${props.className || ''} skeleton-block`} style={props.style} />
+    );
+  }
+  return (
+    <model-viewer ref={ref} {...props}>
+      {children}
+    </model-viewer>
+  );
+}

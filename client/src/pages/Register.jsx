@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
+import { useToast } from '../context/ToastContext.jsx';
 
 export default function Register() {
   const { register } = useAuth();
@@ -13,17 +14,20 @@ export default function Register() {
     password: '',
     role: params.get('role') === 'seller' ? 'seller' : 'customer',
   });
-  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const toast = useToast();
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
 
   async function submit(e) {
     e.preventDefault();
-    setError('');
+    setBusy(true);
     try {
       const user = await register(form);
+      toast(`Account created. Welcome, ${user.name.split(' ')[0]}!`);
       navigate(user.role === 'seller' ? '/seller' : '/shop');
     } catch (err) {
-      setError(err.message);
+      toast(err.message, { type: 'error' });
+      setBusy(false);
     }
   }
 
@@ -43,8 +47,7 @@ export default function Register() {
         <label>Email<input type="email" required value={form.email} onChange={set('email')} /></label>
         <label>Phone<input value={form.phone} onChange={set('phone')} placeholder="01XXXXXXXXX" /></label>
         <label>Password<input type="password" required minLength={6} value={form.password} onChange={set('password')} /></label>
-        {error && <p className="danger">{error}</p>}
-        <button className="btn full">Sign up</button>
+        <button className="btn full lg" disabled={busy}>{busy ? 'Creating account…' : 'Sign up'}</button>
         <p className="muted">Already have an account? <Link to="/login">Login</Link></p>
       </form>
     </div>

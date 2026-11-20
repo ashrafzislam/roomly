@@ -4,7 +4,7 @@ import { requireAuth, requireSeller } from '../middleware/auth.js';
 
 const router = Router();
 
-const EDITABLE = ['name', 'description', 'category', 'price', 'stock', 'colors', 'sizes', 'image', 'modelUrl'];
+const EDITABLE = ['name', 'description', 'category', 'price', 'stock', 'colors', 'sizes', 'image', 'modelUrl', 'featured'];
 
 function pick(body) {
   const data = {};
@@ -19,7 +19,8 @@ router.get('/', async (req, res) => {
   // Escape regex symbols so a search like "(" or "c++" doesn't break the query
   if (search) filter.name = { $regex: String(search).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), $options: 'i' };
   if (category && category !== 'All') filter.category = String(category);
-  const products = await Product.find(filter).sort({ createdAt: -1 });
+  // _id breaks ties so products created at the same moment always come back in the same order
+  const products = await Product.find(filter).sort({ createdAt: -1, _id: -1 });
   res.json(products);
 });
 

@@ -33,6 +33,7 @@ const sample = [
     stock: 4,
     colors: ['Peach', 'Grey'],
     description: 'Soft velvet chair with solid wooden legs. Perfect for a reading corner.',
+    featured: true,
     key: 'SheenChair',
   },
   {
@@ -42,6 +43,7 @@ const sample = [
     stock: 2,
     colors: ['Champagne', 'Navy'],
     description: '3-seater velvet sofa with gold-finish legs.',
+    featured: true,
     key: 'GlamVelvetSofa',
   },
   {
@@ -60,6 +62,7 @@ const sample = [
     stock: 20,
     colors: ['Black'],
     description: 'UV400 protection with a lightweight frame.',
+    featured: true,
     key: 'SunglassesKhronos',
   },
   {
@@ -95,6 +98,7 @@ const sample = [
     stock: 4,
     colors: ['Purple Gold'],
     description: 'Classic carved armchair upholstered in purple and gold damask fabric. A statement piece for a drawing room.',
+    featured: true,
     key: 'ChairDamaskPurplegold',
   },
   {

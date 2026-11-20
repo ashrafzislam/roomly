@@ -8,4 +8,9 @@ export default defineConfig({
     // Sends /api requests to the Express server
     proxy: { '/api': 'http://localhost:5000' },
   },
+  build: {
+    // three.js alone is ~720 kB minified (model-viewer imports all of it), so it can't be split
+    // further. It is lazy-loaded only when a 3D view is shown; the main bundle is ~300 kB.
+    chunkSizeWarningLimit: 800,
+  },
 });

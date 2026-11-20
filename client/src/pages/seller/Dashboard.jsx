@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, taka } from '../../api.js';
+import { useToast } from '../../context/ToastContext.jsx';
 
 const STATUSES = ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'];
 
@@ -10,6 +11,7 @@ export default function Dashboard() {
   const [products, setProducts] = useState([]);
   const [orders, setOrders] = useState([]);
   const [error, setError] = useState('');
+  const toast = useToast();
 
   function load() {
     Promise.all([api('/orders/stats'), api('/products/mine'), api('/orders/seller')])
@@ -21,9 +23,10 @@ export default function Dashboard() {
   async function updateOrder(id, body) {
     try {
       await api(`/orders/${id}/status`, { method: 'PATCH', body });
+      toast(body.status ? `Order marked as ${body.status}` : 'Payment status updated');
       load();
     } catch (e) {
-      setError(e.message);
+      toast(e.message, { type: 'error' });
     }
   }
 
@@ -31,9 +34,10 @@ export default function Dashboard() {
     if (!window.confirm('Delete this product?')) return;
     try {
       await api(`/products/${id}`, { method: 'DELETE' });
+      toast('Product deleted');
       load();
     } catch (e) {
-      setError(e.message);
+      toast(e.message, { type: 'error' });
     }
   }
 
@@ -43,7 +47,7 @@ export default function Dashboard() {
         <h1>Seller dashboard</h1>
         <Link to="/seller/new" className="btn">+ Add product</Link>
       </div>
-      {error && <p className="danger">{error}</p>}
+      {error && <p className="alert error">{error}</p>}
 
       {stats && (
         <div className="stats">

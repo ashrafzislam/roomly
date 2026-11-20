@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { api } from '../../api.js';
+import { useToast } from '../../context/ToastContext.jsx';
+import ModelViewer from '../../components/ModelViewer.jsx';
 
-const EMPTY = { name: '', description: '', category: '', price: '', stock: '', colors: '', sizes: '', image: '', modelUrl: '' };
+const EMPTY = { name: '', description: '', category: '', price: '', stock: '', colors: '', sizes: '', image: '', modelUrl: '', featured: false };
 
 export default function ProductForm() {
   const { id } = useParams();
@@ -10,6 +12,7 @@ export default function ProductForm() {
   const [form, setForm] = useState(EMPTY);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
+  const toast = useToast();
 
   useEffect(() => {
     if (!id) return;
@@ -35,12 +38,15 @@ export default function ProductForm() {
       sizes: toList(form.sizes),
       image: form.image,
       modelUrl: form.modelUrl,
+      featured: Boolean(form.featured),
     };
     try {
       await api(id ? `/products/${id}` : '/products', { method: id ? 'PUT' : 'POST', body });
+      toast(id ? 'Product updated' : 'Product added');
       navigate('/seller');
     } catch (err) {
       setError(err.message);
+      toast(err.message, { type: 'error' });
       setSaving(false);
     }
   }
@@ -66,15 +72,19 @@ export default function ProductForm() {
           <input value={form.modelUrl} onChange={set('modelUrl')} placeholder="https://…/model.glb" />
         </label>
         <small className="muted">
-          Free .glb models: Sketchfab (downloadable), Poly Pizza, or Khronos glTF Sample Assets.
+          Free .glb models: Sketchfab (downloadable), Poly Pizza, or Khronos glTF Sample Assets. Keep models under 5 MB.
         </small>
-        {error && <p className="danger">{error}</p>}
+        <label className="check">
+          <input type="checkbox" checked={Boolean(form.featured)} onChange={(e) => setForm({ ...form, featured: e.target.checked })} />
+          Feature on the home page (best with a small 3D model)
+        </label>
+        {error && <p className="alert error">{error}</p>}
         <button className="btn full" disabled={saving}>{saving ? 'Saving…' : 'Save product'}</button>
       </form>
 
       <div className="viewer card">
         {form.modelUrl ? (
-          <model-viewer src={form.modelUrl} camera-controls auto-rotate shadow-intensity="1" style={{ width: '100%', height: '100%' }} />
+          <ModelViewer src={form.modelUrl} camera-controls auto-rotate shadow-intensity="1" style={{ width: '100%', height: '100%' }} />
         ) : (
           <div className="center muted">3D preview appears here when you add a .glb URL</div>
         )}

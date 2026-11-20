@@ -11,6 +11,7 @@ const productSchema = new mongoose.Schema(
     sizes: [{ type: String }],
     image: { type: String, default: '' }, // thumbnail image URL
     modelUrl: { type: String, default: '' }, // .glb 3D model URL
+    featured: { type: Boolean, default: false }, // shown on the home page (keep these models small)
     seller: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   },
   { timestamps: true }

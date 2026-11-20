@@ -1,10 +1,12 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext.jsx';
+import { useToast } from '../context/ToastContext.jsx';
 import { taka } from '../api.js';
 
 export default function Cart() {
   const { items, updateQty, removeItem, subtotal, keyOf } = useCart();
   const navigate = useNavigate();
+  const toast = useToast();
 
   if (items.length === 0) {
     return (
@@ -35,7 +37,7 @@ export default function Cart() {
                 <button onClick={() => updateQty(key, i.quantity + 1)}>+</button>
               </div>
               <b>{taka(i.price * i.quantity)}</b>
-              <button className="link danger" onClick={() => removeItem(key)}>Remove</button>
+              <button className="link danger" onClick={() => { removeItem(key); toast(`${i.name} removed from cart`); }}>Remove</button>
             </div>
           );
         })}
