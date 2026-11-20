@@ -51,4 +51,5 @@ client/src/
 | PATCH | /api/orders/:id/status | seller |
 | POST | /api/chat | anyone |
 
-3D models in the demo data come from the Khronos glTF Sample Assets (CC-BY / CC0 licences).
+## Credits
+3D models and screenshots in the demo data come from the [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) (licensed CC-BY 4.0 or CC0, depending on the model; see each model's folder for its author and licence).
