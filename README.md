@@ -25,8 +25,11 @@ Demo logins (after seeding): `seller@demo.com` / `123456` and `customer@demo.com
 
 ## Folder structure
 ```
+api/index.js          Vercel serverless entry (reuses the Express app)
 server/src/
-  index.js            Express app
+  app.js              Express app (routes, error handler)
+  index.js            local dev server (app.listen)
+  db.js               cached MongoDB connection
   models/             User, Product, Order (Mongoose)
   routes/             auth, products, orders, chat
   middleware/auth.js  JWT + seller-only checks
@@ -50,6 +53,15 @@ client/src/
 | GET | /api/orders/seller, /api/orders/stats | seller |
 | PATCH | /api/orders/:id/status | seller |
 | POST | /api/chat | anyone |
+
+## Deploy to Vercel
+One Vercel project serves both the React site (`client/dist`) and the API (`api/index.js`, see `vercel.json`).
+1. In MongoDB Atlas → Network Access, allow `0.0.0.0/0` (Vercel has no fixed IP addresses).
+2. `npx vercel login`, then `npx vercel link` in the project folder.
+3. Add the variables from `server/.env` with `npx vercel env add NAME production` (MONGO_URI, JWT_SECRET, SHOP_NAME, DELIVERY_DHAKA, DELIVERY_OUTSIDE, BKASH_NUMBER, NAGAD_NUMBER, GEMINI_API_KEY, GEMINI_MODEL).
+4. `npx vercel --prod`
+
+Vercel Hobby (free) is for testing only; move to Pro before taking real orders.
 
 ## Credits
 3D models and screenshots in the demo data come from the [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) (licensed CC-BY 4.0 or CC0, depending on the model; see each model's folder for its author and licence).
