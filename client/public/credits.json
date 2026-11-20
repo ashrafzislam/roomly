@@ -1,0 +1,86 @@
+[
+  {
+    "file": "hero",
+    "use": "Home hero / lifestyle",
+    "photographer": "Rejaul Karim",
+    "title": "A smiling woman wears a sari",
+    "url": "https://unsplash.com/photos/GP4DkFcEu5c"
+  },
+  {
+    "file": "furniture",
+    "use": "Category: Furniture",
+    "photographer": "Home Makers Interior",
+    "title": "Modern and bright living space with minimalist design",
+    "url": "https://unsplash.com/photos/Hu_6KP4m9xA"
+  },
+  {
+    "file": "lighting",
+    "use": "Category: Lighting",
+    "photographer": "Tormius",
+    "title": "Pendant lamp hanged on white room",
+    "url": "https://unsplash.com/photos/VtppxC-GfZs"
+  },
+  {
+    "file": "home-decor",
+    "use": "Category: Home Decor",
+    "photographer": "Georgia de Lotz",
+    "title": "A white vase with flowers in it on a shelf",
+    "url": "https://unsplash.com/photos/P-W0iA-6iz4"
+  },
+  {
+    "file": "kitchen",
+    "use": "Category: Kitchen",
+    "photographer": "Shreyak Singh",
+    "title": "Cooked food on white ceramic plate",
+    "url": "https://unsplash.com/photos/0j4bisyPo3M"
+  },
+  {
+    "file": "accessories",
+    "use": "Category: Accessories",
+    "photographer": "Kirill",
+    "title": "Wayfarer-style sunglasses on a desk",
+    "url": "https://unsplash.com/photos/qr2cn19ixQs"
+  },
+  {
+    "file": "footwear",
+    "use": "Category: Footwear",
+    "photographer": "Maria Fernanda Pissioli",
+    "title": "A pair of white sneakers on a white background",
+    "url": "https://unsplash.com/photos/8GzbKs74yq4"
+  },
+  {
+    "file": "fashion",
+    "use": "Category: Fashion",
+    "photographer": "Samuel Sng",
+    "title": "Clothing hangs on a rack in a minimalist boutique",
+    "url": "https://unsplash.com/photos/pkOSF1frs1g"
+  },
+  {
+    "file": "electronics",
+    "use": "Category: Electronics",
+    "photographer": "Med Badr Chemmaoui",
+    "title": "Black and brown speaker on white table",
+    "url": "https://unsplash.com/photos/EKfkHf2ftkw"
+  },
+  {
+    "file": "collectibles",
+    "use": "Category: Collectibles",
+    "photographer": "Jen Theodore",
+    "title": "An old camera sitting on top of a shelf",
+    "url": "https://unsplash.com/photos/qghTEHmwoY4"
+  },
+  {
+    "file": "toys",
+    "use": "Category: Toys",
+    "photographer": "Eric Prouzet",
+    "title": "Colourful wooden toy cars",
+    "url": "https://unsplash.com/photos/soPzKshLkfk"
+  },
+  {
+    "file": "lifestyle",
+    "use": "Category: Lifestyle",
+    "photographer": "Arun Anoop",
+    "title": "Man with backpack near tower (Qutub Minar, Delhi)",
+    "url": "https://unsplash.com/photos/ofplmxR0II8"
+  }
+]
