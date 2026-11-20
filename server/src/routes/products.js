@@ -1,0 +1,79 @@
+import { Router } from 'express';
+import Product from '../models/Product.js';
+import { requireAuth, requireSeller } from '../middleware/auth.js';
+
+const router = Router();
+
+const EDITABLE = ['name', 'description', 'category', 'price', 'stock', 'colors', 'sizes', 'image', 'modelUrl'];
+
+function pick(body) {
+  const data = {};
+  for (const key of EDITABLE) if (body[key] !== undefined) data[key] = body[key];
+  return data;
+}
+
+// GET /api/products?search=&category=
+router.get('/', async (req, res) => {
+  const { search, category } = req.query;
+  const filter = {};
+  // Escape regex symbols so a search like "(" or "c++" doesn't break the query
+  if (search) filter.name = { $regex: String(search).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), $options: 'i' };
+  if (category && category !== 'All') filter.category = String(category);
+  const products = await Product.find(filter).sort({ createdAt: -1 });
+  res.json(products);
+});
+
+// GET /api/products/categories
+router.get('/categories', async (req, res) => {
+  res.json(await Product.distinct('category'));
+});
+
+// GET /api/products/mine  (seller's own products)
+router.get('/mine', requireAuth, requireSeller, async (req, res) => {
+  res.json(await Product.find({ seller: req.user.id }).sort({ createdAt: -1 }));
+});
+
+// GET /api/products/:id
+router.get('/:id', async (req, res) => {
+  try {
+    const product = await Product.findById(req.params.id);
+    if (!product) return res.status(404).json({ message: 'Product not found' });
+    res.json(product);
+  } catch {
+    res.status(404).json({ message: 'Product not found' });
+  }
+});
+
+// POST /api/products  (seller)
+router.post('/', requireAuth, requireSeller, async (req, res) => {
+  try {
+    const product = await Product.create({ ...pick(req.body), seller: req.user.id });
+    res.status(201).json(product);
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+});
+
+// PUT /api/products/:id  (seller, own product only)
+router.put('/:id', requireAuth, requireSeller, async (req, res) => {
+  try {
+    const product = await Product.findOneAndUpdate(
+      { _id: req.params.id, seller: req.user.id },
+      pick(req.body),
+      { new: true, runValidators: true }
+    );
+    if (!product) return res.status(404).json({ message: 'Product not found' });
+    res.json(product);
+  } catch (err) {
+    res.status(400).json({ message: err.message });
+  }
+});
+
+// DELETE /api/products/:id  (seller, own product only)
+router.delete('/:id', requireAuth, requireSeller, async (req, res) => {
+  const product = await Product.findOneAndDelete({ _id: req.params.id, seller: req.user.id });
+  if (!product) return res.status(404).json({ message: 'Product not found' });
+  res.json({ message: 'Product deleted' });
+});
+
+export default router;

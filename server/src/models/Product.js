@@ -1,0 +1,19 @@
+import mongoose from 'mongoose';
+
+const productSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true, trim: true },
+    description: { type: String, default: '' },
+    category: { type: String, default: 'General' },
+    price: { type: Number, required: true, min: 0 },
+    stock: { type: Number, default: 0, min: 0 },
+    colors: [{ type: String }],
+    sizes: [{ type: String }],
+    image: { type: String, default: '' }, // thumbnail image URL
+    modelUrl: { type: String, default: '' }, // .glb 3D model URL
+    seller: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+  },
+  { timestamps: true }
+);
+
+export default mongoose.model('Product', productSchema);
