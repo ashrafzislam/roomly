@@ -1,0 +1,21 @@
+{
+  "name": "showroom3d-tools",
+  "private": true,
+  "type": "module",
+  "description": "Asset pipeline: compress 3D models, render product photos, process banner photos, take screenshots",
+  "scripts": {
+    "models": "node optimize-models.mjs",
+    "renders": "node render-products.mjs",
+    "photos": "node process-photos.mjs",
+    "screenshots": "node screenshots.mjs"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "^1.3.0",
+    "playwright-core": "^1.65.1",
+    "sharp": "^0.35.5"
+  }
+}

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, taka } from '../../api.js';
 import { useToast } from '../../context/ToastContext.jsx';
+import { thumbSrc } from '../../media.js';
 
 const STATUSES = ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'];
 
@@ -107,11 +108,11 @@ export default function Dashboard() {
               {products.length === 0 && <tr><td colSpan={6} className="muted">No products yet.</td></tr>}
               {products.map((p) => (
                 <tr key={p._id}>
-                  <td>{p.image && <img className="mini" src={p.image} alt="" />}</td>
+                  <td>{thumbSrc(p) && <img className="mini" src={thumbSrc(p)} alt="" />}</td>
                   <td><Link to={`/product/${p._id}`}>{p.name}</Link><br /><small className="muted">{p.category}</small></td>
                   <td>{taka(p.price)}</td>
                   <td className={p.stock <= 3 ? 'danger' : ''}>{p.stock}</td>
-                  <td>{p.modelUrl ? '✓' : '—'}</td>
+                  <td>{p.media?.model || p.modelUrl ? '✓' : '—'}</td>
                   <td className="actions">
                     <Link to={`/seller/edit/${p._id}`}>Edit</Link>
                     <button className="link danger" onClick={() => deleteProduct(p._id)}>Delete</button>

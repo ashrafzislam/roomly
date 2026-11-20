@@ -58,12 +58,17 @@ router.post('/', requireAuth, requireSeller, async (req, res) => {
 // PUT /api/products/:id  (seller, own product only)
 router.put('/:id', requireAuth, requireSeller, async (req, res) => {
   try {
-    const product = await Product.findOneAndUpdate(
-      { _id: req.params.id, seller: req.user.id },
-      pick(req.body),
-      { new: true, runValidators: true }
-    );
+    const product = await Product.findOne({ _id: req.params.id, seller: req.user.id });
     if (!product) return res.status(404).json({ message: 'Product not found' });
+    const data = pick(req.body);
+    // A new photo/model from the seller replaces the optimised copies, so the shop shows what they uploaded
+    if (data.image !== undefined && data.image !== product.image) {
+      product.set('media.photo', undefined);
+      product.set('media.thumb', undefined);
+    }
+    if (data.modelUrl !== undefined && data.modelUrl !== product.modelUrl) product.set('media.model', undefined);
+    product.set(data);
+    await product.save();
     res.json(product);
   } catch (err) {
     res.status(400).json({ message: err.message });

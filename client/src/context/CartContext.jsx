@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react';
+import { thumbSrc } from '../media.js';
 
 const CartContext = createContext(null);
 
@@ -25,7 +26,7 @@ export function CartProvider({ children }) {
       productId: product._id,
       name: product.name,
       price: product.price,
-      image: product.image,
+      image: thumbSrc(product),
       stock: product.stock,
       color,
       size,

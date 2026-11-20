@@ -6,3 +6,6 @@ dist/
 .vercel/
 # keep the example file in git (must come after .env*)
 !.env.example
+
+# asset pipeline downloads
+tools/.cache/

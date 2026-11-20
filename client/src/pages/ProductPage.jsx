@@ -6,6 +6,7 @@ import { useToast } from '../context/ToastContext.jsx';
 import ModelViewer from '../components/ModelViewer.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { CubeIcon, ImageIcon } from '../components/Icons.jsx';
+import { modelSrc, photoSrc } from '../media.js';
 
 function ProductSkeleton() {
   return (
@@ -48,7 +49,7 @@ export default function ProductPage() {
         setProduct(p);
         setColor(p.colors?.[0] || '');
         setSize(p.sizes?.[0] || '');
-        setView(p.modelUrl ? '3d' : 'photo');
+        setView(modelSrc(p) ? '3d' : 'photo');
         return api(`/products?${new URLSearchParams({ category: p.category })}`);
       })
       .then((list) => list && setRelated(list.filter((x) => x._id !== id).slice(0, 4)))
@@ -101,7 +102,7 @@ export default function ProductPage() {
 
         <div className="product-page">
           <div className="viewer card">
-            {product.modelUrl && (
+            {modelSrc(product) && (
               <div className="view-toggle" role="tablist" aria-label="Product view">
                 <button role="tab" aria-selected={view === '3d'} className={view === '3d' ? 'active' : ''} onClick={() => setView('3d')}>
                   <CubeIcon width={16} height={16} /> 3D
@@ -111,11 +112,11 @@ export default function ProductPage() {
                 </button>
               </div>
             )}
-            {view === '3d' && product.modelUrl ? (
+            {view === '3d' && modelSrc(product) ? (
               <>
                 <ModelViewer
-                  src={product.modelUrl}
-                  poster={product.image}
+                  src={modelSrc(product)}
+                  poster={photoSrc(product)}
                   alt={product.name}
                   camera-controls
                   auto-rotate
@@ -130,8 +131,8 @@ export default function ProductPage() {
                 </ModelViewer>
                 <small className="hint">Drag to rotate · Pinch or scroll to zoom</small>
               </>
-            ) : product.image ? (
-              <img src={product.image} alt={product.name} />
+            ) : photoSrc(product) ? (
+              <img src={photoSrc(product)} alt={product.name} />
             ) : (
               <div className="center muted">No photo yet</div>
             )}

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { taka } from '../api.js';
 import ModelViewer from './ModelViewer.jsx';
 import { canHover, loadModelViewer } from '../lib3d.js';
+import { imgProps, modelSrc } from '../media.js';
 
 const HOVER_DELAY = 350; // ms the mouse must rest on a card before the 3D model loads
 
@@ -10,7 +11,7 @@ export default function ProductCard({ product }) {
   const [preview, setPreview] = useState(false);
   const [modelReady, setModelReady] = useState(false);
   const timer = useRef();
-  const has3D = Boolean(product.modelUrl);
+  const has3D = Boolean(modelSrc(product));
 
   // Live 3D preview only on desktops with a mouse, so phones never download models from the grid
   function startPreview() {
@@ -36,15 +37,15 @@ export default function ProductCard({ product }) {
       onMouseLeave={stopPreview}
     >
       <div className="thumb">
-        {product.image ? (
-          <img src={product.image} alt={product.name} loading="lazy" className={modelReady ? 'hidden' : ''} />
+        {product.image || product.media?.photo ? (
+          <img {...imgProps(product)} alt={product.name} loading="lazy" className={modelReady ? 'hidden' : ''} />
         ) : (
           <span className="thumb-empty" aria-hidden="true">◆</span>
         )}
         {preview && (
           <ModelViewer
             className={`thumb-3d ${modelReady ? 'visible' : ''}`}
-            src={product.modelUrl}
+            src={modelSrc(product)}
             alt={`${product.name} 3D preview`}
             auto-rotate
             auto-rotate-delay="0"
