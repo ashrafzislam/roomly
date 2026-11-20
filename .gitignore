@@ -1,7 +1,8 @@
 node_modules/
 dist/
 .env
-.env.*
-!.env.example
+.env*
 *.log
 .vercel/
+# keep the example file in git (must come after .env*)
+!.env.example
