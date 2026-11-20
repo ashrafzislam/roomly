@@ -54,6 +54,17 @@ client/src/
 | PATCH | /api/orders/:id/status | seller |
 | POST | /api/chat | anyone |
 
+## Asset pipeline (`tools/`)
+Run `npm install` in `tools/` once. Uses your installed Chrome (no browser download).
+| Command (in `tools/`) | What it does |
+|---|---|
+| `npm run models` | Compresses every demo model (WebP textures ≤1024px + meshopt) into `client/public/models` (all under 3 MB) |
+| `npm run renders` | Renders a 1200px + 600px studio photo of each model into `client/public/products` |
+| `npm run photos` | Builds the banner/category photos in `client/public/images` and `CREDITS.md` from `tools/photos.json` |
+| `BASE=http://localhost:5173 npm run screenshots` | End-to-end test (27 checks) and screenshots into `/screenshots` (places one test order: run `npm run seed` afterwards) |
+
+Products store the optimised files in `media` (`model`, `photo`, `thumb`); the site prefers them over `image`/`modelUrl`.
+
 ## Deploy to Vercel
 One Vercel project serves both the React site (`client/dist`) and the API (`api/index.js`, see `vercel.json`).
 1. In MongoDB Atlas → Network Access, allow `0.0.0.0/0` (Vercel has no fixed IP addresses).
@@ -64,4 +75,4 @@ One Vercel project serves both the React site (`client/dist`) and the API (`api/
 Vercel Hobby (free) is for testing only; move to Pro before taking real orders.
 
 ## Credits
-3D models and screenshots in the demo data come from the [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) (licensed CC-BY 4.0 or CC0, depending on the model; see each model's folder for its author and licence).
+See [CREDITS.md](CREDITS.md): 3D models from the [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) (CC-BY 4.0 / CC0), photos from Unsplash (Unsplash License). The site also has a `/credits` page.
