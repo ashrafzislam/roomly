@@ -12,6 +12,7 @@ import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Dashboard from './pages/seller/Dashboard.jsx';
 import ProductForm from './pages/seller/ProductForm.jsx';
+import Credits from './pages/Credits.jsx';
 import { useAuth } from './context/AuthContext.jsx';
 
 function Protected({ children, role }) {
@@ -45,6 +46,7 @@ export default function App() {
             <Route path="/orders" element={<Protected><Orders /></Protected>} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/credits" element={<Credits />} />
             <Route path="/seller" element={<Protected role="seller"><Dashboard /></Protected>} />
             <Route path="/seller/new" element={<Protected role="seller"><ProductForm /></Protected>} />
             <Route path="/seller/edit/:id" element={<Protected role="seller"><ProductForm /></Protected>} />
@@ -63,13 +65,45 @@ export default function App() {
       <ChatWidget />
       <footer className="footer">
         <div className="footer-inner">
-          <Link to="/" className="logo"><span className="logo-cube">◆</span> Showroom<b>3D</b></Link>
-          <nav>
-            <Link to="/shop">Shop</Link>
-            <Link to="/orders">Track order</Link>
-            <Link to="/register?role=seller">Sell with us</Link>
-          </nav>
-          <small className="muted">bKash · Nagad · Cash on delivery · Made in Dhaka</small>
+          <div className="footer-top">
+            <p className="footer-cta">
+              See it. <em>Rotate it.</em> Own it.
+            </p>
+            <Link to="/shop" className="btn light lg">Start shopping</Link>
+          </div>
+          <div className="footer-cols">
+            <div>
+              <h4>Shop</h4>
+              <Link to="/shop">All products</Link>
+              <Link to="/cart">Cart</Link>
+              <Link to="/orders">Track my order</Link>
+            </div>
+            <div>
+              <h4>Sellers</h4>
+              <Link to="/register?role=seller">Sell on Showroom3D</Link>
+              <Link to="/seller">Seller dashboard</Link>
+            </div>
+            <div>
+              <h4>Policies</h4>
+              {/* Policy pages are planned for v1.1 (see PRD) */}
+              <span>Privacy policy <small>soon</small></span>
+              <span>Terms of service <small>soon</small></span>
+              <span>Returns &amp; refunds <small>soon</small></span>
+            </div>
+            <div>
+              <h4>Contact</h4>
+              <span>Chat with our assistant 24/7 (bottom right)</span>
+              <span>Cash on delivery · bKash · Nagad</span>
+              <span>Made in Dhaka, Bangladesh</span>
+            </div>
+          </div>
+          <p className="footer-word" aria-hidden="true">Showroom3D</p>
+          <div className="footer-bottom">
+            <span>© {new Date().getFullYear()} Showroom3D · <Link to="/credits">Photo &amp; 3D credits</Link></span>
+            <span>
+              3D models: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets" target="_blank" rel="noreferrer">Khronos glTF Sample Assets</a> (CC-BY 4.0 / CC0)
+            </span>
+          </div>
         </div>
       </footer>
     </>

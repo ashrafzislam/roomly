@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { api, taka, getShop, SHOP_DEFAULTS } from '../api.js';
 import { useCart } from '../context/CartContext.jsx';
@@ -204,7 +205,8 @@ export default function ProductPage() {
         )}
       </div>
 
-      {/* Sticky buy bar, mobile only */}
+      {/* Sticky buy bar, mobile only. Rendered into <body> so the page fade-in animation can't move it. */}
+      {createPortal(
       <div className="buy-bar">
         <div>
           <small className="muted">{product.name}</small>
@@ -215,7 +217,9 @@ export default function ProductPage() {
         ) : (
           <span className="danger">Out of stock</span>
         )}
-      </div>
+      </div>,
+      document.body
+      )}
     </>
   );
 }

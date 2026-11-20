@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { api } from '../api.js';
+import { ChatIcon, CloseIcon } from './Icons.jsx';
 
 const QUICK = ['ডেলিভারি চার্জ কত?', 'bKash e payment kivabe?', 'What products do you have?'];
 
@@ -43,7 +44,8 @@ export default function ChatWidget() {
       {open && (
         <div className="chat-box">
           <div className="chat-head">
-            <b>Shop Assistant</b>
+            <span className="chat-dot" aria-hidden="true" />
+            <b>Shop assistant</b>
             <small>বাংলা · English</small>
             <button onClick={() => setOpen(false)} aria-label="Close chat">✕</button>
           </div>
@@ -73,8 +75,8 @@ export default function ChatWidget() {
           </form>
         </div>
       )}
-      <button className="chat-fab" onClick={() => setOpen(!open)} aria-label="Open chat">
-        {open ? '✕' : '💬'}
+      <button className="chat-fab" onClick={() => setOpen(!open)} aria-label={open ? 'Close chat' : 'Open chat'}>
+        {open ? <CloseIcon /> : <ChatIcon />}
       </button>
     </div>
   );

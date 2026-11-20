@@ -8,6 +8,7 @@ import { createServer } from 'node:http';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { chromium } from 'playwright-core';
+import { CHROME } from './chrome.mjs';
 import sharp from 'sharp';
 import { sample, slugify } from '../server/src/sampleProducts.js';
 
@@ -18,10 +19,6 @@ const BG = [242, 241, 244]; // #F2F1F4
 const TARGET_FILL = 0.8;
 mkdirSync(OUT, { recursive: true });
 
-export const CHROME = [
-  'C:/Program Files/Google/Chrome/Application/chrome.exe',
-  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
-].find(existsSync);
 
 // Per-product camera angle tweaks (theta = turn around, phi = height). Default is a 3/4 view.
 const ANGLE = { default: [-35, 72] };
