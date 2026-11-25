@@ -9,3 +9,9 @@ dist/
 
 # asset pipeline downloads
 tools/.cache/
+
+.env*
+
+# Ollama prompts and raw answers (tools/catalog-copy.mjs)
+tools/prompts/
+tools/out/

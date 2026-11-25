@@ -1,0 +1,305 @@
+{
+ "ArmChair_01": {
+  "name": "Gothic Victorian Arm Chair",
+  "description": "Elegant and sturdy, this armchair features dark varnished wood, perfect for adding a touch of vintage charm to your living room. Ideal for a cozy spot by the fireplace or a stylish reading nook.",
+  "price": 25000,
+  "stock": 5,
+  "colors": [
+   "Dove Grey",
+   "Charcoal"
+  ],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "ClassicConsole_01": {
+  "name": "Gothic Vintage Console",
+  "description": "This classic console features intricate wood carvings with a gothic twist, perfect for adding a touch of elegance and history to any room. It serves as a stylish table or decorative piece, ideal for showcasing books, plants, or decorative items.",
+  "price": 32800,
+  "stock": 5,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "GothicBed_01": {
+  "name": "Gothic Wooden Bed",
+  "description": "A majestic gothic bed with intricate wood carvings, perfect for adding a touch of vintage charm to your home. Its sturdy wooden frame and elegant design make it a focal point in any bedroom.",
+  "price": 70000,
+  "stock": 5,
+  "colors": [],
+  "sizes": [
+   "Queen"
+  ],
+  "by": "qwen2.5-coder:14b"
+ },
+ "GothicCabinet_01": {
+  "name": "Gothic Wood Cabinet",
+  "description": "This Gothic Wood Cabinet adds a dramatic touch to any room with its intricate carvings and dark wood finish. Perfect for displaying collectibles or serving as a stylish table.",
+  "price": 47000,
+  "stock": 10,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "GreenChair_01": {
+  "name": "Gothic Green Chair",
+  "description": "This vintage-inspired green chair features a wooden frame with intricate gothic detailing. Perfect for adding a touch of elegance and decor to your living room or study.",
+  "price": 15000,
+  "stock": 10,
+  "colors": [
+   "Sage Green"
+  ],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "Ottoman_01": {
+  "name": "Leather Ottoman",
+  "description": "This stylish leather ottoman adds a luxurious touch to any living room. Perfect for extra seating or as a coffee table, its plush upholstery provides comfort and durability.",
+  "price": 10000,
+  "stock": 10,
+  "colors": [
+   "Espresso Brown"
+  ],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "Rockingchair_01": {
+  "name": "Vintage Wooden Rocking Chair",
+  "description": "This charming wooden rocking chair adds a touch of vintage elegance to any corner of your home. Perfect for relaxing with a good book or as a decorative piece.",
+  "price": 14900,
+  "stock": 10,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "Sofa_01": {
+  "name": "Rococo Three-Seater Sofa",
+  "description": "A three-seater sofa with a carved dark-wood frame, curved back and light grey fabric cushions. A classic centrepiece for a formal drawing room.",
+  "price": 58000,
+  "stock": 2,
+  "colors": [
+   "Pearl Grey"
+  ],
+  "sizes": [],
+  "by": "reference",
+  "why": "description"
+ },
+ "bar_chair_round_01": {
+  "name": "Classic Wooden Bar Chair",
+  "description": "This tall, round wooden bar chair adds a touch of classical charm to any home bar or pub setting. Perfect for cozy evenings, it offers a comfortable spot to relax and unwind.",
+  "price": 7400,
+  "stock": 10,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "chinese_armchair": {
+  "name": "Elegant Chinese Armchair",
+  "description": "This ornate Chinese armchair features varnished wooden craftsmanship, perfect for adding a touch of elegance and charm to any living room. Its comfortable design invites relaxation while its antique look adds a sophisticated vibe to your home.",
+  "price": 18000,
+  "stock": 5,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "chinese_cabinet": {
+  "name": "Oriental Display Cabinet",
+  "description": "An open-shelf display cabinet with fretwork panels on top and a closed cupboard below. Show off china, books and souvenirs.",
+  "price": 34000,
+  "stock": 2,
+  "colors": [],
+  "sizes": [],
+  "by": "reference",
+  "why": "description"
+ },
+ "chinese_commode": {
+  "name": "Elegant Chinese Commode",
+  "description": "This ornate wooden commode showcases traditional Asian craftsmanship, perfect for adding a touch of elegance to any home. Its spacious design makes it ideal for storing extra linens and decorative items.",
+  "price": 27000,
+  "stock": 5,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "chinese_screen_panels": {
+  "name": "Embroidered Folding Room Divider",
+  "description": "A two-panel folding screen with gold peacock and floral embroidery on black. Separates a space or hides clutter in style.",
+  "price": 21000,
+  "stock": 3,
+  "colors": [],
+  "sizes": [],
+  "by": "reference",
+  "why": "description"
+ },
+ "chinese_sofa": {
+  "name": "Wooden Daybed Settee",
+  "description": "A solid wooden daybed with low rails on three sides and a woven cane seat. Add cushions for a relaxed seat or an extra bed for guests.",
+  "price": 36000,
+  "stock": 2,
+  "colors": [],
+  "sizes": [],
+  "by": "reference",
+  "why": "description"
+ },
+ "chinese_tea_table": {
+  "name": "Ornate Chinese Tea Table",
+  "description": "This vintage wooden tea table features intricate carvings and a traditional design, perfect for adding a touch of elegance to your living room. Ideal for serving tea, snacks, or as a decorative centerpiece.",
+  "price": 12000,
+  "stock": 10,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "coffee_table_round_01": {
+  "name": "Modern Marble Coffee Table",
+  "description": "This sleek, modern marble coffee table adds a touch of elegance to your living room. Its contemporary design and metal base make it perfect for both casual coffee breaks and elegant cocktail gatherings.",
+  "price": 15000,
+  "stock": 10,
+  "colors": [
+   "White / Black"
+  ],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "dining_chair_02": {
+  "name": "Elegant Leather Dining Chair",
+  "description": "This modern dining chair features a plush leather seat, providing comfort and style for your dining area. Perfect for both casual and fancy meals.",
+  "price": 9000,
+  "stock": 10,
+  "colors": [
+   "Chocolate Brown"
+  ],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "drawer_cabinet": {
+  "name": "Modern Drawer Cabinet",
+  "description": "This sleek drawer cabinet features a combination of wood and metal, providing a modern look that complements any home decor. Perfect for storing books, decorative items, and more, it offers ample space with its spacious drawers and shelves.",
+  "price": 17500,
+  "stock": 5,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "mid_century_lounge_chair": {
+  "name": "Mid-Century Swivel Lounge Chair",
+  "description": "A retro lounge chair with a curved shell, tan leather-look cushions and a four-star swivel base. Spins 360° and looks great in any living room.",
+  "price": 27500,
+  "stock": 3,
+  "colors": [
+   "Tan Brown"
+  ],
+  "sizes": [],
+  "by": "reference",
+  "why": "description"
+ },
+ "modern_arm_chair_01": {
+  "name": "Elegant Wooden Arm Chair",
+  "description": "This modern arm chair combines sleek wooden legs with a plush leather seat, perfect for a cozy living room or office space. Its comfortable design invites relaxation.",
+  "price": 19000,
+  "stock": 10,
+  "colors": [
+   "Black / Oak"
+  ],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "modern_coffee_table_01": {
+  "name": "Contemporary Stone Coffee Table",
+  "description": "This modern rectangular coffee table features a sleek stone top paired with a minimalist wooden base, perfect for adding a touch of sophistication to any living room. Its clean design and sturdy construction make it an ideal piece for both casual and formal settings.",
+  "price": 15000,
+  "stock": 12,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "modern_coffee_table_02": {
+  "name": "Modern Rectangular Coffee Table",
+  "description": "This contemporary coffee table features a clean, modern design with a rectangular shape. Crafted from a combination of stone and wood, it adds a touch of elegance and durability to any living room. Perfect for displaying decorative items or serving as a central gathering spot.",
+  "price": 23000,
+  "stock": 10,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "modern_wooden_cabinet": {
+  "name": "Modern Wooden Cabinet",
+  "description": "A sleek, minimalist wooden cabinet perfect for enhancing your living room. Crafted from high-quality wood, it offers ample storage space with a contemporary design that fits seamlessly into any interior.",
+  "price": 24000,
+  "stock": 10,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "painted_wooden_nightstand": {
+  "name": "Vintage Wooden Nightstand",
+  "description": "This antique wooden nightstand features a rustic, aged finish with subtle wear, perfect for adding a touch of charm to your bedroom. Its sturdy design makes it ideal for holding books, lamps, and other bedside essentials.",
+  "price": 6700,
+  "stock": 12,
+  "colors": [
+   "Slate Blue"
+  ],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "round_wooden_table_01": {
+  "name": "Vintage Dark Round Wooden Table",
+  "description": "This charming wooden table features a dark finish and a circular shape, perfect for adding a touch of rustic elegance to your living room or dining area. Its sturdy design makes it ideal for everyday use.",
+  "price": 24000,
+  "stock": 5,
+  "colors": [],
+  "sizes": [
+   "4-seater"
+  ],
+  "by": "qwen2.5-coder:14b"
+ },
+ "side_table_01": {
+  "name": "Minimalist Wooden Side Table",
+  "description": "Crafted from high-quality wood, this side table offers a clean and modern look. Perfect for adding a touch of elegance to your living room or bedroom, it also serves as a practical shelf for books and decorative items.",
+  "price": 5900,
+  "stock": 12,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "side_table_tall_01": {
+  "name": "Rustic Vintage Side Table",
+  "description": "This tall wooden side table features a vintage aesthetic with worn detailing, perfect for adding a touch of charm to any room. Ideal for displaying decorative items or serving as a small workspace.",
+  "price": 4500,
+  "stock": 10,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "sofa_02": {
+  "name": "Leather Sofa",
+  "description": "Comfortable and stylish leather sofa for your living room. Perfect for relaxation and conversation.",
+  "price": 50000,
+  "stock": 5,
+  "colors": [
+   "Black"
+  ],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "sofa_03": {
+  "name": "Classic Carved Fabric Sofa",
+  "description": "A three-seater sofa with a carved wooden frame, rolled arms and patterned tapestry fabric with matching cushions.",
+  "price": 62000,
+  "stock": 2,
+  "colors": [
+   "Golden Beige"
+  ],
+  "sizes": [],
+  "by": "reference",
+  "why": "description"
+ },
+ "vintage_cabinet_01": {
+  "name": "Rustic Vintage Cabinet",
+  "description": "A charming wooden vintage cabinet with a varnished finish, perfect for farmhouse decor. Ideal for storing books, decorative items, and adding a touch of elegance to any room.",
+  "price": 55000,
+  "stock": 10,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ }
+}

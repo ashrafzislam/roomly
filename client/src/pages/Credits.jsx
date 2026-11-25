@@ -3,9 +3,14 @@ import { useEffect, useState } from 'react';
 
 export default function Credits() {
   const [photos, setPhotos] = useState([]);
+  const [models, setModels] = useState([]);
   useEffect(() => {
     fetch('/credits.json').then((r) => r.json()).then(setPhotos).catch(() => {});
+    // written by tools/credits-models.mjs
+    fetch('/model-credits.json').then((r) => r.json()).then(setModels).catch(() => {});
   }, []);
+  const polyHaven = models.filter((m) => m.source === 'Poly Haven');
+  const khronos = models.filter((m) => m.source !== 'Poly Haven');
 
   return (
     <div className="page narrow credits">
@@ -30,11 +35,33 @@ export default function Credits() {
       </ul>
       <h2>3D models and product photos</h2>
       <p className="text-2">
-        Product 3D models are from the{' '}
-        <a href="https://github.com/KhronosGroup/glTF-Sample-Assets" target="_blank" rel="noreferrer">Khronos glTF Sample Assets</a>{' '}
-        (CC-BY 4.0 or CC0). Every product photo is rendered from the same 3D model, so what you see in the photo is what you
-        see in 3D.
+        {polyHaven.length || 'Most'} products use 3D models from{' '}
+        <a href="https://polyhaven.com" target="_blank" rel="noreferrer">Poly Haven</a>, licensed{' '}
+        <a href="https://polyhaven.com/license" target="_blank" rel="noreferrer">CC0</a> (free for any use). The studio light in
+        every product photo and in the 3D viewer is Poly Haven's{' '}
+        <a href="https://polyhaven.com/a/studio_small_09" target="_blank" rel="noreferrer">Studio Small 09</a> HDRI (CC0).
+        {khronos.length > 0 && (
+          <>
+            {' '}{khronos.length} products use models from the{' '}
+            <a href="https://github.com/KhronosGroup/glTF-Sample-Assets" target="_blank" rel="noreferrer">Khronos glTF Sample Assets</a>{' '}
+            (CC-BY 4.0 or CC0).
+          </>
+        )}{' '}
+        Every product photo is rendered from the same 3D model, so what you see in the photo is what you see in 3D.
       </p>
+      {models.length > 0 && (
+        <details className="model-credits">
+          <summary>All {models.length} models</summary>
+          <ul>
+            {models.map((m) => (
+              <li key={m.url}>
+                <b>{m.product}</b>: <a href={m.url} target="_blank" rel="noreferrer">{m.model}</a>
+                {m.authors && <span className="text-2"> by {m.authors}</span>} <small className="muted">({m.source}, {m.license})</small>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
       <h2>Fonts</h2>
       <p className="text-2">Barlow Condensed, Inter and Hind Siliguri (Google Fonts, SIL Open Font License).</p>
     </div>

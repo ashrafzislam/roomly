@@ -17,6 +17,7 @@ function productLine(p) {
   return `- ${p.name} | category: ${p.category} | price: ${p.price} BDT | stock: ${p.stock}` +
     (p.colors?.length ? ` | colors: ${p.colors.join(', ')}` : '') +
     (p.sizes?.length ? ` | sizes: ${p.sizes.join(', ')}` : '') +
+    (p.dimensions ? ` | size: ${p.dimensions}` : '') +
     (p.description ? ` | ${p.description}` : '');
 }
 
@@ -135,9 +136,15 @@ router.post('/', async (req, res) => {
     if (!last || last.role !== 'user' || !last.content) {
       return res.status(400).json({ message: 'Message is required' });
     }
-    const products = await Product.find().limit(50);
-    const focusProduct = req.body.productId
-      ? products.find((p) => p._id.toString() === req.body.productId)
+    // All products (only the fields the assistant needs), so it can answer about any of them
+    const products = await Product.find()
+      .select('name category price stock colors sizes description dimensions')
+      .sort({ createdAt: -1 })
+      .limit(300)
+      .lean();
+    const productId = String(req.body.productId || '');
+    const focusProduct = /^[a-f0-9]{24}$/i.test(productId)
+      ? products.find((p) => p._id.toString() === productId) || (await Product.findById(productId).lean())
       : null;
 
     if (process.env.GEMINI_API_KEY) {

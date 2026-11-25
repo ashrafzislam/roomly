@@ -111,6 +111,9 @@ h3 { font-size: var(--fs-lg); font-weight: 600; line-height: 1.3; }
 .actions, .hero-actions { display: flex; gap: var(--s-3); flex-wrap: wrap; align-items: center; }
 .alert { padding: var(--s-3) var(--s-4); border-radius: var(--radius-sm); }
 .alert.error { color: var(--danger); background: #fdecef; }
+.model-credits { margin: var(--s-3) 0 var(--s-5); }
+.model-credits summary { cursor: pointer; font-weight: 600; }
+.model-credits ul { margin: var(--s-3) 0 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: var(--fs-sm); }
 .empty { padding: var(--s-7); text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--s-3); margin-top: var(--s-5); }
 .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; margin-bottom: var(--s-5); }
 .page > h1, .narrow > h1 { margin-bottom: var(--s-5); }

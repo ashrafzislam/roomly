@@ -30,6 +30,10 @@ for (const p of photos) {
 
 const rows = photos.map((p) =>
   `| \`client/public/images/${p.file}.webp\` | ${p.use} | [${p.title}](https://unsplash.com/photos/${p.id}) | ${p.photographer} |`);
+// keep the 3D model section written by credits-models.mjs
+const old = existsSync(join(ROOT, 'CREDITS.md')) ? readFileSync(join(ROOT, 'CREDITS.md'), 'utf8') : '';
+const m = old.match(/## 3D models and product photos[\s\S]*?(?=\n## )/);
+const modelSection = m ? m[0] + '\n' : '## 3D models and product photos\nRun `node credits-models.mjs`.\n\n';
 writeFileSync(join(ROOT, 'CREDITS.md'), `# Credits
 
 ## Photos (banners and categories)
@@ -40,13 +44,7 @@ All photos are from [Unsplash](https://unsplash.com) and used under the [Unsplas
 |---|---|---|---|
 ${rows.join('\n')}
 
-## 3D models and product photos
-Product 3D models come from the [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets)
-(CC-BY 4.0 or CC0, depending on the model; see each model's folder for its author and licence).
-They were compressed by \`tools/optimize-models.mjs\`, and every product photo in \`client/public/products\`
-was rendered from that same model by \`tools/render-products.mjs\`, so photos always match the 3D view.
-
-## Fonts
+${modelSection}## Fonts
 Barlow Condensed, Inter and Hind Siliguri from Google Fonts (SIL Open Font License).
 
 ## Code

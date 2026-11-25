@@ -2,18 +2,23 @@
   "name": "showroom3d-tools",
   "private": true,
   "type": "module",
-  "description": "Asset pipeline: compress 3D models, render product photos, process banner photos, take screenshots",
+  "description": "Asset pipeline: product copy (Ollama), Poly Haven/Khronos models to Vercel Blob, studio photos, banner photos, screenshots",
   "scripts": {
-    "models": "node optimize-models.mjs",
-    "renders": "node render-products.mjs",
+    "copy": "node catalog-copy.mjs",
+    "polyhaven": "node polyhaven.mjs",
+    "khronos": "node khronos.mjs",
+    "credits": "node credits-models.mjs",
     "photos": "node process-photos.mjs",
-    "screenshots": "node screenshots.mjs"
+    "screenshots": "node screenshots.mjs",
+    "shots": "node quick-shots.mjs"
   },
   "devDependencies": {
     "@gltf-transform/cli": "^4.5.1",
     "@gltf-transform/core": "^4.5.1",
     "@gltf-transform/extensions": "^4.5.1",
     "@gltf-transform/functions": "^4.5.1",
+    "@vercel/blob": "^2.9.0",
+    "dotenv": "^18.0.10",
     "meshoptimizer": "^1.3.0",
     "playwright-core": "^1.65.1",
     "sharp": "^0.35.5"

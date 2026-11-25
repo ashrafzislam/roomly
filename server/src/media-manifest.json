@@ -1,0 +1,402 @@
+{
+ "gothic-victorian-arm-chair": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/gothic-victorian-arm-chair.glb",
+  "size": 425480,
+  "dims": [
+   85,
+   107,
+   77
+  ],
+  "source": "ArmChair_01"
+ },
+ "gothic-vintage-console": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/gothic-vintage-console.glb",
+  "size": 341428,
+  "dims": [
+   154,
+   95,
+   59
+  ],
+  "source": "ClassicConsole_01"
+ },
+ "gothic-wooden-bed": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/gothic-wooden-bed.glb",
+  "size": 401800,
+  "dims": [
+   149,
+   153,
+   204
+  ],
+  "source": "GothicBed_01"
+ },
+ "gothic-wood-cabinet": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/gothic-wood-cabinet.glb",
+  "size": 357864,
+  "dims": [
+   172,
+   236,
+   112
+  ],
+  "source": "GothicCabinet_01"
+ },
+ "gothic-green-chair": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/gothic-green-chair.glb",
+  "size": 279756,
+  "dims": [
+   67,
+   106,
+   66
+  ],
+  "source": "GreenChair_01"
+ },
+ "leather-ottoman": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/leather-ottoman.glb",
+  "size": 318428,
+  "dims": [
+   88,
+   62,
+   62
+  ],
+  "source": "Ottoman_01"
+ },
+ "vintage-wooden-rocking-chair": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-wooden-rocking-chair.glb",
+  "size": 285540,
+  "dims": [
+   71,
+   99,
+   83
+  ],
+  "source": "Rockingchair_01"
+ },
+ "rococo-three-seater-sofa": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/rococo-three-seater-sofa.glb",
+  "size": 206700,
+  "dims": [
+   157,
+   80,
+   66
+  ],
+  "source": "Sofa_01"
+ },
+ "classic-wooden-bar-chair": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/classic-wooden-bar-chair.glb",
+  "size": 546312,
+  "dims": [
+   48,
+   75,
+   49
+  ],
+  "source": "bar_chair_round_01"
+ },
+ "elegant-chinese-armchair": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/elegant-chinese-armchair.glb",
+  "size": 206896,
+  "dims": [
+   85,
+   159,
+   79
+  ],
+  "source": "chinese_armchair"
+ },
+ "oriental-display-cabinet": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/oriental-display-cabinet.glb",
+  "size": 344932,
+  "dims": [
+   126,
+   287,
+   55
+  ],
+  "source": "chinese_cabinet"
+ },
+ "elegant-chinese-commode": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/elegant-chinese-commode.glb",
+  "size": 248104,
+  "dims": [
+   449,
+   202,
+   117
+  ],
+  "source": "chinese_commode"
+ },
+ "embroidered-folding-room-divider": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/embroidered-folding-room-divider.glb",
+  "size": 218404,
+  "dims": [
+   129,
+   160,
+   38
+  ],
+  "source": "chinese_screen_panels"
+ },
+ "wooden-daybed-settee": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/wooden-daybed-settee.glb",
+  "size": 169516,
+  "dims": [
+   229,
+   86,
+   97
+  ],
+  "source": "chinese_sofa"
+ },
+ "ornate-chinese-tea-table": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ornate-chinese-tea-table.glb",
+  "size": 150620,
+  "dims": [
+   84,
+   50,
+   84
+  ],
+  "source": "chinese_tea_table"
+ },
+ "modern-marble-coffee-table": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/modern-marble-coffee-table.glb",
+  "size": 192504,
+  "dims": [
+   130,
+   49,
+   130
+  ],
+  "source": "coffee_table_round_01"
+ },
+ "elegant-leather-dining-chair": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/elegant-leather-dining-chair.glb",
+  "size": 265040,
+  "dims": [
+   43,
+   97,
+   58
+  ],
+  "source": "dining_chair_02"
+ },
+ "modern-drawer-cabinet": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/modern-drawer-cabinet.glb",
+  "size": 247792,
+  "dims": [
+   114,
+   188,
+   49
+  ],
+  "source": "drawer_cabinet"
+ },
+ "mid-century-swivel-lounge-chair": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/mid-century-swivel-lounge-chair.glb",
+  "size": 292748,
+  "dims": [
+   101,
+   117,
+   119
+  ],
+  "source": "mid_century_lounge_chair"
+ },
+ "elegant-wooden-arm-chair": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/elegant-wooden-arm-chair.glb",
+  "size": 315264,
+  "dims": [
+   82,
+   102,
+   99
+  ],
+  "source": "modern_arm_chair_01"
+ },
+ "contemporary-stone-coffee-table": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/contemporary-stone-coffee-table.glb",
+  "size": 168436,
+  "dims": [
+   60,
+   39,
+   120
+  ],
+  "source": "modern_coffee_table_01"
+ },
+ "modern-rectangular-coffee-table": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/modern-rectangular-coffee-table.glb",
+  "size": 477740,
+  "dims": [
+   120,
+   37,
+   120
+  ],
+  "source": "modern_coffee_table_02"
+ },
+ "modern-wooden-cabinet": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/modern-wooden-cabinet.glb",
+  "size": 425932,
+  "dims": [
+   244,
+   68,
+   52
+  ],
+  "source": "modern_wooden_cabinet"
+ },
+ "vintage-wooden-nightstand": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-wooden-nightstand.glb",
+  "size": 274116,
+  "dims": [
+   50,
+   62,
+   51
+  ],
+  "source": "painted_wooden_nightstand"
+ },
+ "vintage-dark-round-wooden-table": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-dark-round-wooden-table.glb",
+  "size": 177832,
+  "dims": [
+   140,
+   101,
+   140
+  ],
+  "source": "round_wooden_table_01"
+ },
+ "minimalist-wooden-side-table": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/minimalist-wooden-side-table.glb",
+  "size": 188956,
+  "dims": [
+   55,
+   55,
+   45
+  ],
+  "source": "side_table_01"
+ },
+ "rustic-vintage-side-table": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/rustic-vintage-side-table.glb",
+  "size": 163324,
+  "dims": [
+   38,
+   76,
+   38
+  ],
+  "source": "side_table_tall_01"
+ },
+ "leather-sofa": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/leather-sofa.glb",
+  "size": 169024,
+  "dims": [
+   181,
+   71,
+   82
+  ],
+  "source": "sofa_02"
+ },
+ "classic-carved-fabric-sofa": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/classic-carved-fabric-sofa.glb",
+  "size": 296620,
+  "dims": [
+   273,
+   112,
+   92
+  ],
+  "source": "sofa_03"
+ },
+ "rustic-vintage-cabinet": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/rustic-vintage-cabinet.glb",
+  "size": 596208,
+  "dims": [
+   202,
+   224,
+   67
+  ],
+  "source": "vintage_cabinet_01"
+ },
+ "urban-runner-sneaker": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/urban-runner-sneaker.glb",
+  "size": 545844,
+  "dims": [
+   30,
+   15,
+   12
+  ],
+  "source": "khronos:MaterialsVariantsShoe"
+ },
+ "chronograph-steel-watch": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/chronograph-steel-watch.glb",
+  "size": 1515256,
+  "dims": [
+   437,
+   582,
+   618
+  ],
+  "source": "khronos:ChronographWatch"
+ },
+ "classic-sunglasses": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/classic-sunglasses.glb",
+  "size": 72828,
+  "dims": [
+   15,
+   6,
+   16
+  ],
+  "source": "khronos:SunglassesKhronos"
+ },
+ "velvet-lounge-chair": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/velvet-lounge-chair.glb",
+  "size": 742684,
+  "dims": [
+   83,
+   69,
+   57
+  ],
+  "source": "khronos:SheenChair"
+ },
+ "glam-velvet-sofa": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/glam-velvet-sofa.glb",
+  "size": 425020,
+  "dims": [
+   219,
+   79,
+   102
+  ],
+  "source": "khronos:GlamVelvetSofa"
+ },
+ "walnut-leather-sofa": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/walnut-leather-sofa.glb",
+  "size": 1247688,
+  "dims": [
+   273,
+   112,
+   92
+  ],
+  "source": "khronos:SheenWoodLeatherSofa"
+ },
+ "royal-damask-armchair": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/royal-damask-armchair.glb",
+  "size": 432560,
+  "dims": [
+   83,
+   69,
+   57
+  ],
+  "source": "khronos:ChairDamaskPurplegold"
+ },
+ "industrial-barn-lamp": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/industrial-barn-lamp.glb",
+  "size": 249480,
+  "dims": [
+   19,
+   26,
+   23
+  ],
+  "source": "khronos:AnisotropyBarnLamp"
+ },
+ "iridescent-table-lamp": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/iridescent-table-lamp.glb",
+  "size": 201340,
+  "dims": [
+   30,
+   48,
+   30
+  ],
+  "source": "khronos:IridescenceLamp"
+ },
+ "vintage-street-lantern": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-street-lantern.glb",
+  "size": 281692,
+  "dims": [
+   1549,
+   2566,
+   463
+  ],
+  "source": "khronos:Lantern"
+ }
+}
