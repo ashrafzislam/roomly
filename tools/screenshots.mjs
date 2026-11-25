@@ -77,18 +77,48 @@ const corset = products.find((p) => p.name === 'Leather Corset Top') || products
   await page.click('.menu-links a:has-text("Shop")');
   await page.waitForURL('**/shop');
   await page.waitForSelector('.product-card:not(.skeleton)');
-  check('shop: products listed', (await page.locator('.grid .product-card').count()) === products.length, `${products.length} products`);
+  const cards = () => page.locator('.grid .product-card:not(.skeleton)').count();
+  const settle = () => page.waitForTimeout(1400); // debounce + API
+  check('shop: first page of 24', (await cards()) === Math.min(24, products.length), `${await cards()} of ${products.length}`);
+  if (products.length > 24) {
+    await page.click('.load-more button');
+    await page.waitForFunction(() => document.querySelectorAll('.grid .product-card').length > 24);
+    check('shop: load more', (await cards()) === Math.min(48, products.length), `${await cards()} shown`);
+  }
+  const chipText = await page.locator('.chips .chip').nth(1).innerText();
+  const [catName, catCount] = [chipText.replace(/\s*\d+$/, '').trim(), Number(chipText.match(/(\d+)$/)?.[1])];
+  await page.locator('.chips .chip').nth(1).click();
+  await settle();
+  check('shop: category filter + count', (await page.locator('.page-head p').innerText()).startsWith(`${catCount} product`), `${catName} ${catCount}`);
+  await page.locator('.chips .chip').first().click();
   await page.selectOption('.sort-select', 'price-asc');
+  await settle();
   const prices = await page.locator('.grid .price').allInnerTexts();
   const nums = prices.map((t) => Number(t.replace(/[^\d]/g, '')));
-  check('shop: sort low→high', nums.every((n, i) => i === 0 || n >= nums[i - 1]));
+  check('shop: sort low→high', nums.length > 0 && nums.every((n, i) => i === 0 || n >= nums[i - 1]));
+  await page.fill('.price-input[aria-label="Minimum price"]', '5000');
+  await page.fill('.price-input[aria-label="Maximum price"]', '20000');
+  await settle();
+  const inRange = (await page.locator('.grid .price').allInnerTexts()).map((t) => Number(t.replace(/[^\d]/g, '')));
+  check('shop: price range', inRange.length > 0 && inRange.every((n) => n >= 5000 && n <= 20000), `${inRange.length} products`);
+  await page.click('.link-btn');
+  await page.fill('.search-input', armchair.name.split(' ').slice(-2).join(' '));
+  await settle();
+  check('shop: search', (await page.locator(`.grid .product-card:has-text("${armchair.name}")`).count()) === 1);
+  await page.click('.link-btn');
   await page.selectOption('.sort-select', 'newest');
+  await settle();
   if (!TEST_ONLY) { await page.waitForTimeout(800); await page.screenshot({ path: join(SHOTS, 'desktop-shop.png') }); }
 
   // product page: 3D, then add to cart
   await page.goto(BASE + `/product/${armchair._id}`);
   check('product: 3D model loads', await modelLoaded(page));
   check('product: related items', (await page.locator('.related .product-card').count()) > 0);
+  check('product: gallery (3D + 2 photos)', (await page.locator('.gallery-thumb').count()) >= 3);
+  await page.locator('.gallery-thumb').nth(2).click();
+  check('product: second-angle photo shows', await page.locator('.viewer img').evaluate((i) => i.complete && i.naturalWidth > 0 && /-2/.test(i.currentSrc)).catch(() => false));
+  await page.locator('.gallery-thumb.is-3d').click();
+  check('product: back to 3D', await modelLoaded(page));
   if (!TEST_ONLY) await page.screenshot({ path: join(SHOTS, 'desktop-product.png') });
   await page.click('.details button:has-text("Add to cart")');
   check('product: toast after add', await page.locator('.toast').first().isVisible());
