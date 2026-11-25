@@ -5,8 +5,8 @@
 |---|---|
 | 1. Fix the new theme (mobile hero, chat button, image fallbacks, serving dish) | ✅ done, commit `8cd086a` |
 | 2. Go live with the new theme | ✅ done: https://showroom3d-xi.vercel.app shows the light theme and sharp images |
-| 3. Poly Haven products, 4 batches (0-29, 30-59, 60-89, 90-109) + 10 kept Khronos products | ⏳ batch 1 (0-29) running |
-| 4. Shop improvements (load more, price range, counts, sort, search, gallery, home) | ✅ code done, commit `95c6359` (goes live with batch 1) |
+| 3. Poly Haven products, 4 batches (0-29, 30-59, 60-89, 90-109) + 10 kept Khronos products | ✅ batch 1 + Khronos live (40 products, commit `afd6d47`) · ⏳ batch 2 (30-59) running |
+| 4. Shop improvements (load more, price range, counts, sort, search, gallery, home) | ✅ live (commit `95c6359`) |
 | 5. Final check and report | ⬜ not started |
 
 ### How to resume a batch (in `D:\Projects\showroom3d\tools`)
