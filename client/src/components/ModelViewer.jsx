@@ -1,7 +1,7 @@
 // <model-viewer> wrapper that downloads the model-viewer library (and three.js) only when a
 // 3D view is actually shown, so the first page load stays small.
 import { useEffect, useRef, useState } from 'react';
-import { loadModelViewer } from '../lib3d.js';
+import { loadModelViewer, STUDIO_HDRI } from '../lib3d.js';
 
 export default function ModelViewer({ onLoad, children, ...props }) {
   const ref = useRef(null);
@@ -26,7 +26,8 @@ export default function ModelViewer({ onLoad, children, ...props }) {
     );
   }
   return (
-    <model-viewer ref={ref} {...props}>
+    // same studio HDRI as the product photos, so the 3D view matches the photo
+    <model-viewer ref={ref} environment-image={STUDIO_HDRI} tone-mapping="neutral" {...props}>
       {children}
     </model-viewer>
   );

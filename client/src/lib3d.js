@@ -10,3 +10,6 @@ export function loadModelViewer() {
 // true on a desktop with a mouse; false on phones and tablets
 export const canHover =
   typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+// Poly Haven "Studio Small 09" (CC0), self-hosted. The product photos are rendered with the same light.
+export const STUDIO_HDRI = '/hdri/studio_small_09_1k.hdr';

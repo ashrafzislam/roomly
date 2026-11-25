@@ -6,8 +6,8 @@ import { useCart } from '../context/CartContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import ModelViewer from '../components/ModelViewer.jsx';
 import ProductCard from '../components/ProductCard.jsx';
-import { CubeIcon, ImageIcon } from '../components/Icons.jsx';
-import { modelSrc, photoSrc } from '../media.js';
+import { CubeIcon } from '../components/Icons.jsx';
+import { galleryOf, modelSrc, photoSrc } from '../media.js';
 import ProductImage from '../components/ProductImage.jsx';
 
 function ProductSkeleton() {
@@ -36,7 +36,7 @@ export default function ProductPage() {
   const [color, setColor] = useState('');
   const [size, setSize] = useState('');
   const [qty, setQty] = useState(1);
-  const [view, setView] = useState('3d');
+  const [view, setView] = useState('3d'); // '3d' or the index of a gallery photo
   const [shop, setShop] = useState(SHOP_DEFAULTS);
 
   useEffect(() => { getShop().then(setShop); }, []);
@@ -51,10 +51,10 @@ export default function ProductPage() {
         setProduct(p);
         setColor(p.colors?.[0] || '');
         setSize(p.sizes?.[0] || '');
-        setView(modelSrc(p) ? '3d' : 'photo');
-        return api(`/products?${new URLSearchParams({ category: p.category })}`);
+        setView(modelSrc(p) ? '3d' : 0);
+        return api(`/products?${new URLSearchParams({ category: p.category, page: 1, limit: 9 })}`);
       })
-      .then((list) => list && setRelated(list.filter((x) => x._id !== id).slice(0, 4)))
+      .then((r) => r && setRelated(r.items.filter((x) => x._id !== id).slice(0, 8)))
       .catch((e) => setError(e.message));
   }, [id]);
 
@@ -75,6 +75,7 @@ export default function ProductPage() {
   if (!product) return <ProductSkeleton />;
 
   const inStock = product.stock > 0;
+  const gallery = galleryOf(product);
   const inCart = items
     .filter((i) => i.productId === product._id)
     .reduce((s, i) => s + i.quantity, 0);
@@ -103,40 +104,48 @@ export default function ProductPage() {
         </nav>
 
         <div className="product-page">
-          <div className="viewer card">
-            {modelSrc(product) && (
-              <div className="view-toggle" role="tablist" aria-label="Product view">
-                <button role="tab" aria-selected={view === '3d'} className={view === '3d' ? 'active' : ''} onClick={() => setView('3d')}>
-                  <CubeIcon width={16} height={16} /> 3D
-                </button>
-                <button role="tab" aria-selected={view === 'photo'} className={view === 'photo' ? 'active' : ''} onClick={() => setView('photo')}>
-                  <ImageIcon width={16} height={16} /> Photo
-                </button>
+          <div className="viewer-col">
+            <div className="viewer card">
+              {view === '3d' && modelSrc(product) ? (
+                <>
+                  <ModelViewer
+                    src={modelSrc(product)}
+                    poster={photoSrc(product)}
+                    alt={product.name}
+                    camera-controls
+                    auto-rotate
+                    ar
+                    ar-modes="webxr scene-viewer quick-look"
+                    ar-scale="fixed"
+                    shadow-intensity="1"
+                    exposure="1"
+                    camera-orbit="-32deg 75deg auto"
+                    touch-action="pan-y"
+                    style={{ width: '100%', height: '100%' }}
+                  >
+                    <button slot="ar-button" className="btn accent small ar-btn">📱 View in your room</button>
+                  </ModelViewer>
+                  <small className="hint">Drag to rotate · Pinch or scroll to zoom</small>
+                </>
+              ) : gallery[view] ? (
+                <ProductImage key={view} product={{ media: { photo: gallery[view].photo, thumb: gallery[view].thumb }, name: product.name }} large alt={`${product.name}, photo ${view + 1}`} />
+              ) : (
+                <ProductImage product={product} large />
+              )}
+            </div>
+            {(gallery.length > 1 || modelSrc(product)) && (
+              <div className="gallery-strip" role="tablist" aria-label="Product photos and 3D view">
+                {modelSrc(product) && (
+                  <button role="tab" aria-selected={view === '3d'} className={`gallery-thumb is-3d ${view === '3d' ? 'active' : ''}`} onClick={() => setView('3d')}>
+                    <CubeIcon width={20} height={20} /> <span>3D / AR</span>
+                  </button>
+                )}
+                {gallery.map((g, i) => (
+                  <button key={g.photo} role="tab" aria-selected={view === i} className={`gallery-thumb ${view === i ? 'active' : ''}`} onClick={() => setView(i)} aria-label={`Photo ${i + 1}`}>
+                    <img src={g.thumb} alt="" loading="lazy" />
+                  </button>
+                ))}
               </div>
-            )}
-            {view === '3d' && modelSrc(product) ? (
-              <>
-                <ModelViewer
-                  src={modelSrc(product)}
-                  poster={photoSrc(product)}
-                  alt={product.name}
-                  camera-controls
-                  auto-rotate
-                  ar
-                  ar-modes="webxr scene-viewer quick-look"
-                  shadow-intensity="1"
-                  exposure="1"
-                  touch-action="pan-y"
-                  style={{ width: '100%', height: '100%' }}
-                >
-                  <button slot="ar-button" className="btn accent small ar-btn">📱 View in your room</button>
-                </ModelViewer>
-                <small className="hint">Drag to rotate · Pinch or scroll to zoom</small>
-              </>
-            ) : photoSrc(product) ? (
-              <ProductImage product={product} large />
-            ) : (
-              <div className="center muted">No photo yet</div>
             )}
           </div>
 
@@ -193,6 +202,12 @@ export default function ProductPage() {
               <li>💳 bKash · Nagad · Cash on delivery</li>
               <li>💬 Questions? Ask the shop assistant (bottom right)</li>
             </ul>
+            {(product.dimensions || product.media?.credit) && (
+              <dl className="specs">
+                {product.dimensions && (<><dt>Size</dt><dd>{product.dimensions}</dd></>)}
+                {product.media?.credit && (<><dt>3D model</dt><dd>{product.media.credit}</dd></>)}
+              </dl>
+            )}
           </div>
         </div>
 

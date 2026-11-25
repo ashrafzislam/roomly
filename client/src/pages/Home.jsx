@@ -10,7 +10,11 @@ import ProductImage from '../components/ProductImage.jsx';
 
 // Category photos in public/images (Unsplash, see /credits). Unknown categories fall back to a product photo.
 const CATEGORY_PHOTOS = new Set(['furniture', 'lighting', 'home-decor', 'kitchen', 'accessories', 'footwear', 'fashion', 'electronics', 'collectibles', 'toys', 'lifestyle']);
-const categorySlug = (c) => c.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const PHOTO_ALIAS = { 'kitchen-dining': 'kitchen', 'fashion-accessories': 'accessories' };
+const categorySlug = (c) => {
+  const slug = c.toLowerCase().replace(/&/g, '').replace(/[^a-z0-9]+/g, '-');
+  return PHOTO_ALIAS[slug] || slug;
+};
 
 const HeroScene = lazy(() => import('../components/HeroScene.jsx'));
 
@@ -77,7 +81,7 @@ function FeaturedShowcase({ items }) {
           interaction-prompt="none"
           touch-action="pan-y"
           shadow-intensity="1"
-          exposure="1.05"
+          exposure="1"
           style={{ width: '100%', height: '100%' }}
         />
         <span className="stage-hint">Drag to rotate</span>
@@ -87,36 +91,37 @@ function FeaturedShowcase({ items }) {
 }
 
 export default function Home() {
-  const [products, setProducts] = useState(null);
+  // null = still loading
+  const [products, setProducts] = useState(null); // newest 8
+  const [featuredList, setFeaturedList] = useState([]);
+  const [categoryList, setCategoryList] = useState(null);
 
   useEffect(() => {
-    api('/products').then(setProducts).catch(() => setProducts([]));
+    api('/products?page=1&limit=8').then((r) => setProducts(r.items)).catch(() => setProducts([]));
+    api('/products?featured=1&page=1&limit=6').then((r) => setFeaturedList(r.items)).catch(() => {});
+    api('/products/categories?counts=1').then(setCategoryList).catch(() => setCategoryList([]));
   }, []);
 
   const data = useMemo(() => {
     const list = products || [];
-    const with3D = list.filter((p) => modelSrc(p));
-    const picked = with3D.filter((p) => p.featured);
-    const byCat = new Map();
-    for (const p of list) {
-      const slug = categorySlug(p.category);
-      const c = byCat.get(p.category) || { name: p.category, count: 0, photo: CATEGORY_PHOTOS.has(slug) ? slug : null, product: p };
-      c.count += 1;
-      byCat.set(p.category, c);
-    }
+    const featured = featuredList.filter((p) => modelSrc(p));
+    const total = (categoryList || []).reduce((n, c) => n + c.count, 0);
     return {
-      featured: picked.length ? picked : with3D.slice(0, 4),
-      categories: [...byCat.values()].sort((a, b) => b.count - a.count),
+      featured: featured.length ? featured : list.filter((p) => modelSrc(p)).slice(0, 4),
+      categories: (categoryList || []).map((c) => {
+        const slug = categorySlug(c.name);
+        return { ...c, photo: CATEGORY_PHOTOS.has(slug) ? slug : null, product: { media: { thumb: c.thumb, photo: c.thumb } } };
+      }),
       newest: list.slice(0, 4),
       darkPicks: list.slice(4, 8),
-      count3D: with3D.length,
-      renders: with3D.filter((p) => p.featured).concat(with3D).slice(0, 4).map(thumbSrc),
+      total,
+      renders: featured.concat(list).slice(0, 4).map(thumbSrc),
     };
-  }, [products]);
+  }, [products, featuredList, categoryList]);
 
-  const loading = products === null;
+  const loading = products === null || categoryList === null;
   const stats = [
-    { value: loading ? '…' : `${data.count3D}+`, label: 'Products in 3D' },
+    { value: loading ? '…' : `${data.total}+`, label: 'Products in 3D' },
     { value: '64', label: 'Districts delivery' },
     { value: '24/7', label: 'AI chat' },
     { value: '3-day', label: 'Returns' },
