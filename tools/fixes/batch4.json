@@ -1,0 +1,11 @@
+{
+ "vintage_video_camera": { "name": "Vintage Film Movie Camera", "description": "A retro movie camera with a three-lens turret. A display piece for film lovers and collectors that looks great on a bookshelf." },
+ "vintage_electric_kettle": { "name": "Retro Steel Electric Kettle", "description": "A chrome-finish kettle with a classic rounded body and a heat-safe handle. It boils 1.7 litres for a full pot of cha in minutes." },
+ "alarm_clock_01": { "name": "Retro Twin-Bell Alarm Clock", "description": "A teal twin-bell alarm clock with Roman numerals and a loud ring that really wakes you up. A cheerful touch for a bedside table." },
+ "wooden_crate_02": { "name": "Carved Wooden Keepsake Box", "description": "A solid wooden box with a hinged lid and carved initials on the front. Store letters, jewellery or important documents." },
+ "wooden_picnic_table": { "name": "Wooden Picnic Table with Benches", "description": "A solid wooden picnic table with attached benches that seats six. Made for rooftops, lawns and café terraces." },
+ "ceramic_pot": { "name": "Glazed Clay Cooking Pot", "description": "A glazed clay pot with a lid and two handles. It slow-cooks dal, curry and khichuri with an earthy flavour." },
+ "throw_pillows_01": { "name": "Chevron Throw Pillows (Pair)", "description": "Two cushions with a bold chevron pattern in rust, orange and cream. Hidden zips make the covers easy to wash." },
+ "electric_stove": { "name": "Electric Cooker with Oven", "description": "A freestanding electric cooker with four hot plates and an oven below. Bake, roast and cook curries at the same time." },
+ "vintage_grandfather_clock_01": { "price": 46000 }
+}

@@ -465,22 +465,22 @@
  "vintage_grandfather_clock_01": {
   "name": "Antique Grandfather Clock",
   "description": "This vintage grandfather clock adds a touch of elegance and sophistication to any room. Its large size and intricate design make it a focal point in any home.",
-  "price": 46150,
+  "price": 46000,
   "stock": 2,
   "colors": [],
   "sizes": [],
-  "by": "qwen2.5-coder:14b"
+  "by": "qwen2.5-coder:14b (edited)"
  },
  "alarm_clock_01": {
-  "name": "Nostalgic Alarm Clock",
-  "description": "This charming alarm clock features a retro 90s design, perfect for adding a touch of vintage style to your bedside. Its compact size (23x17x17 cm) makes it ideal for small spaces, and it's easy to set and use.",
+  "name": "Retro Twin-Bell Alarm Clock",
+  "description": "A teal twin-bell alarm clock with Roman numerals and a loud ring that really wakes you up. A cheerful touch for a bedside table.",
   "price": 1000,
   "stock": 15,
   "colors": [
    "Teal"
   ],
   "sizes": [],
-  "by": "qwen2.5-coder:14b"
+  "by": "qwen2.5-coder:14b (edited)"
  },
  "brass_goblets": {
   "name": "Vintage Brass Goblets",
@@ -879,5 +879,181 @@
   "colors": [],
   "sizes": [],
   "by": "qwen2.5-coder:14b"
+ },
+ "vintage_video_camera": {
+  "name": "Vintage Film Movie Camera",
+  "description": "A retro movie camera with a three-lens turret. A display piece for film lovers and collectors that looks great on a bookshelf.",
+  "price": 9000,
+  "stock": 10,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b (edited)"
+ },
+ "vintage_electric_kettle": {
+  "name": "Retro Steel Electric Kettle",
+  "description": "A chrome-finish kettle with a classic rounded body and a heat-safe handle. It boils 1.7 litres for a full pot of cha in minutes.",
+  "price": 3500,
+  "stock": 12,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b (edited)"
+ },
+ "wooden_crate_02": {
+  "name": "Carved Wooden Keepsake Box",
+  "description": "A solid wooden box with a hinged lid and carved initials on the front. Store letters, jewellery or important documents.",
+  "price": 3000,
+  "stock": 8,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b (edited)"
+ },
+ "wooden_picnic_table": {
+  "name": "Wooden Picnic Table with Benches",
+  "description": "A solid wooden picnic table with attached benches that seats six. Made for rooftops, lawns and café terraces.",
+  "price": 22000,
+  "stock": 4,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b (edited)"
+ },
+ "Ukulele_01": {
+  "name": "Vintage Ukulele",
+  "description": "A charming vintage ukulele made from wood, perfect for adding a musical touch to any room. Its compact size makes it easy to play anywhere.",
+  "price": 4300,
+  "stock": 10,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "outdoor_table_chair_set_01": {
+  "name": "Outdoor Table & Chair Set",
+  "description": "This foldable outdoor table and chair set is perfect for dining al fresco. Its compact design makes it easy to store when not in use.",
+  "price": 14500,
+  "stock": 6,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "rubber_duck_toy": {
+  "name": "Rubber Duck Toy",
+  "description": "A fun rubber duck toy, perfect for adding a splash of color to any room. Ideal for children or as a quirky decor item.",
+  "price": 550,
+  "stock": 30,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "electric_stove": {
+  "name": "Electric Cooker with Oven",
+  "description": "A freestanding electric cooker with four hot plates and an oven below. Bake, roast and cook curries at the same time.",
+  "price": 33000,
+  "stock": 2,
+  "colors": [
+   "White"
+  ],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b (edited)"
+ },
+ "throw_pillows_01": {
+  "name": "Chevron Throw Pillows (Pair)",
+  "description": "Two cushions with a bold chevron pattern in rust, orange and cream. Hidden zips make the covers easy to wash.",
+  "price": 1250,
+  "stock": 15,
+  "colors": [],
+  "sizes": [
+   "16×16 in",
+   "18×18 in"
+  ],
+  "by": "qwen2.5-coder:14b (edited)"
+ },
+ "garden_gnome": {
+  "name": "Garden Gnome",
+  "description": "This charming garden gnome adds a whimsical touch to any outdoor space. Ideal for a shed, garage, or farmhouse setting.",
+  "price": 1650,
+  "stock": 10,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "ceramic_pot": {
+  "name": "Glazed Clay Cooking Pot",
+  "description": "A glazed clay pot with a lid and two handles. It slow-cooks dal, curry and khichuri with an earthy flavour.",
+  "price": 1650,
+  "stock": 12,
+  "colors": [],
+  "sizes": [
+   "2.5 litre"
+  ],
+  "by": "qwen2.5-coder:14b (edited)"
+ },
+ "plastic_thermos": {
+  "name": "Classic Vacuum Flask 1L",
+  "description": "A 1-litre vacuum flask with a cup lid. Keeps tea hot for hours, ideal for office and travel.",
+  "price": 850,
+  "stock": 30,
+  "colors": [
+   "Olive Green"
+  ],
+  "sizes": [],
+  "by": "reference",
+  "why": "name format, brand name"
+ },
+ "pliers": {
+  "name": "Combination Pliers",
+  "description": "These combination pliers feature a metal jaw for strength and a plastic handle for comfort. Perfect for gripping and cutting wires.",
+  "price": 600,
+  "stock": 15,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "pipe_wrench": {
+  "name": "Pipe Wrench",
+  "description": "This pipe wrench is essential for tightening or loosening pipes in your home. Its adjustable jaw makes it versatile for various sizes.",
+  "price": 1400,
+  "stock": 12,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "wooden_cutting_board": {
+  "name": "Wooden Cutting Board",
+  "description": "This durable wooden cutting board is perfect for chopping and slicing. Its natural finish makes it a beautiful addition to any kitchen.",
+  "price": 700,
+  "stock": 20,
+  "colors": [],
+  "sizes": [
+   "40 × 25 cm"
+  ],
+  "by": "qwen2.5-coder:14b"
+ },
+ "wooden_spoon": {
+  "name": "Wooden Spoon",
+  "description": "This simple yet elegant wooden spoon is perfect for serving and stirring. Its natural wood finish adds a rustic charm to your kitchen.",
+  "price": 250,
+  "stock": 30,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "brass_pot_02": {
+  "name": "Polished Brass Serving Pot",
+  "description": "A shiny brass pot with side handles for serving or slow cooking. Brass is a traditional choice for festive meals.",
+  "price": 3200,
+  "stock": 8,
+  "colors": [],
+  "sizes": [],
+  "by": "reference",
+  "why": "duplicate name"
+ },
+ "wooden_bowl_02": {
+  "name": "Hand-Carved Wooden Bowl",
+  "description": "A deep bowl carved from one piece of wood with a natural uneven rim. Lovely for fruit, muri or salad.",
+  "price": 1250,
+  "stock": 15,
+  "colors": [],
+  "sizes": [],
+  "by": "reference",
+  "why": "description"
  }
 }

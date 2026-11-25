@@ -399,26 +399,6 @@
   ],
   "source": "khronos:Lantern"
  },
- "vintage-wooden-day-bed": {
-  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-wooden-day-bed.glb",
-  "size": 458992,
-  "dims": [
-   197,
-   113,
-   85
-  ],
-  "source": "vintage_day_bed"
- },
- "vintage-wooden-drawer": {
-  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-wooden-drawer.glb",
-  "size": 299460,
-  "dims": [
-   172,
-   109,
-   101
-  ],
-  "source": "vintage_wooden_drawer_01"
- },
  "ornate-chandelier": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ornate-chandelier.glb",
   "size": 418412,
@@ -441,7 +421,7 @@
  },
  "antique-metal-lantern": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/antique-metal-lantern.glb",
-  "size": 514084,
+  "size": 529484,
   "dims": [
    12,
    29,
@@ -451,7 +431,7 @@
  },
  "brass-diya-lantern": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/brass-diya-lantern.glb",
-  "size": 294564,
+  "size": 301296,
   "dims": [
    12,
    38,
@@ -521,7 +501,7 @@
  },
  "retro-digital-wrist-watch": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/retro-digital-wrist-watch.glb",
-  "size": 336068,
+  "size": 340120,
   "dims": [
    4,
    1,
@@ -681,7 +661,7 @@
  },
  "vintage-cassette-player": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-cassette-player.glb",
-  "size": 418900,
+  "size": 421600,
   "dims": [
    17,
    13,
@@ -871,7 +851,7 @@
  },
  "vintage-microscope": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-microscope.glb",
-  "size": 367128,
+  "size": 376836,
   "dims": [
    11,
    40,
@@ -1018,5 +998,205 @@
    18
   ],
   "source": "pot_enamel_01"
+ },
+ "vintage-ukulele": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-ukulele.glb",
+  "size": 321048,
+  "dims": [
+   18,
+   53,
+   5
+  ],
+  "source": "Ukulele_01"
+ },
+ "classic-vacuum-flask-1l": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/classic-vacuum-flask-1l.glb",
+  "size": 180728,
+  "dims": [
+   14,
+   32,
+   11
+  ],
+  "source": "plastic_thermos"
+ },
+ "antique-grandfather-clock": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/antique-grandfather-clock.glb",
+  "size": 367356,
+  "dims": [
+   63,
+   219,
+   43
+  ],
+  "source": "vintage_grandfather_clock_01"
+ },
+ "outdoor-table-and-chair-set": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/outdoor-table-and-chair-set.glb",
+  "size": 412388,
+  "dims": [
+   74,
+   86,
+   172
+  ],
+  "source": "outdoor_table_chair_set_01"
+ },
+ "rubber-duck-toy": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/rubber-duck-toy.glb",
+  "size": 90836,
+  "dims": [
+   21,
+   29,
+   30
+  ],
+  "source": "rubber_duck_toy"
+ },
+ "garden-gnome": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/garden-gnome.glb",
+  "size": 406348,
+  "dims": [
+   26,
+   60,
+   21
+  ],
+  "source": "garden_gnome"
+ },
+ "combination-pliers": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/combination-pliers.glb",
+  "size": 274044,
+  "dims": [
+   6,
+   18,
+   2
+  ],
+  "source": "pliers"
+ },
+ "polished-brass-serving-pot": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/polished-brass-serving-pot.glb",
+  "size": 135120,
+  "dims": [
+   37,
+   11,
+   30
+  ],
+  "source": "brass_pot_02"
+ },
+ "pipe-wrench": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/pipe-wrench.glb",
+  "size": 598524,
+  "dims": [
+   8,
+   40,
+   3
+  ],
+  "source": "pipe_wrench"
+ },
+ "wooden-cutting-board": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/wooden-cutting-board.glb",
+  "size": 274116,
+  "dims": [
+   45,
+   4,
+   25
+  ],
+  "source": "wooden_cutting_board"
+ },
+ "hand-carved-wooden-bowl": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/hand-carved-wooden-bowl.glb",
+  "size": 420016,
+  "dims": [
+   13,
+   7,
+   12
+  ],
+  "source": "wooden_bowl_02"
+ },
+ "wooden-spoon": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/wooden-spoon.glb",
+  "size": 306940,
+  "dims": [
+   9,
+   3,
+   28
+  ],
+  "source": "wooden_spoon"
+ },
+ "vintage-film-movie-camera": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-film-movie-camera.glb",
+  "size": 451368,
+  "dims": [
+   7,
+   14,
+   13
+  ],
+  "source": "vintage_video_camera"
+ },
+ "retro-steel-electric-kettle": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/retro-steel-electric-kettle.glb",
+  "size": 437652,
+  "dims": [
+   32,
+   30,
+   25
+  ],
+  "source": "vintage_electric_kettle"
+ },
+ "retro-twin-bell-alarm-clock": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/retro-twin-bell-alarm-clock.glb",
+  "size": 250132,
+  "dims": [
+   13,
+   17,
+   7
+  ],
+  "source": "alarm_clock_01"
+ },
+ "carved-wooden-keepsake-box": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/colonial-wooden-crate.glb",
+  "size": 318740,
+  "dims": [
+   53,
+   46,
+   117
+  ],
+  "source": "wooden_crate_02"
+ },
+ "wooden-picnic-table-with-benches": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-picnic-table.glb",
+  "size": 491972,
+  "dims": [
+   224,
+   75,
+   302
+  ],
+  "source": "wooden_picnic_table"
+ },
+ "glazed-clay-cooking-pot": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/aged-ceramic-pot.glb",
+  "size": 234992,
+  "dims": [
+   66,
+   37,
+   50
+  ],
+  "source": "ceramic_pot"
+ },
+ "chevron-throw-pillows-pair": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/throw-pillows.glb",
+  "size": 885056,
+  "dims": [
+   94,
+   45,
+   45
+  ],
+  "source": "throw_pillows_01"
+ },
+ "electric-cooker-with-oven": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/electric-cooker-with-oven.glb",
+  "size": 290868,
+  "dims": [
+   50,
+   86,
+   65
+  ],
+  "source": "electric_stove"
  }
 }

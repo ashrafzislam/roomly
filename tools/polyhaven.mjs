@@ -14,6 +14,7 @@ import { spawnSync } from 'node:child_process';
 import dotenv from 'dotenv';
 import { put } from '@vercel/blob';
 import { startRenderer, renderModel } from './lib/render.mjs';
+import { fixGlass } from './lib/fix-glass.mjs';
 import { catalog } from '../server/src/catalog.js'; // final names (after catalog-copy.mjs)
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -83,10 +84,14 @@ for (const p of items) {
     if (manifest[p.slug]?.model && !force) { console.log(`${p.slug}: already done`); continue; }
     const gltf = await download(p.ph);
     const glb = join(GLB, `${p.slug}.glb`);
-    const { size, tex } = compress(gltf, glb);
+    const { size: packed, tex } = compress(gltf, glb);
+    const glass = await fixGlass(glb); // opaque "glass" from JPG textures -> clear glass
+    if (glass.length) console.log(`  clear glass: ${glass.join(', ')}`);
+    const size = glass.length ? statSync(glb).size : packed;
     const { fills, dims } = await renderModel(renderer, renderer.fileUrl(glb), [
-      { theta: -32, phi: 75, out: join(PHOTOS, p.slug) },
-      { theta: 38, phi: 62, out: join(PHOTOS, `${p.slug}-2`) },
+      // turn: models that face backwards get turned around (degrees, set in catalog.js)
+      { theta: -32 + (p.turn || 0), phi: 75, out: join(PHOTOS, p.slug) },
+      { theta: 38 + (p.turn || 0), phi: 62, out: join(PHOTOS, `${p.slug}-2`) },
     ]);
     const blob = await put(`models/${p.slug}.glb`, readFileSync(glb), {
       access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'model/gltf-binary', cacheControlMaxAge: 31536000,

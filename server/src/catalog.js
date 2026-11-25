@@ -52,12 +52,12 @@ const list = [
   P('round_wooden_table_01', 'Round Pedestal Dining Table', FURNITURE, 26500, 3, 'A round dining table in dark wood on a turned pedestal with four curved feet. Seats four comfortably.', { sizes: ['4-seater'] }),
   P('side_table_01', 'Oak Side Table with Shelf', FURNITURE, 5800, 9, 'A simple square side table in light oak with a handy lower shelf. Works beside a sofa or as a bedside table.'),
   P('side_table_tall_01', 'Tall Plant Stand Table', FURNITURE, 4800, 10, 'A tall, slim round stand in dark wood with a lower shelf. Raise a plant, lamp or vase to eye level.'),
-  P('sofa_02', 'Chesterfield Leather Loveseat', FURNITURE, 49500, 2, 'A two-seater Chesterfield with deep button tufting, rolled arms and black leatherette. Timeless and easy to wipe clean.', { colors: ['Black'], featured: true }),
+  P('sofa_02', 'Chesterfield Leather Loveseat', FURNITURE, 49500, 2, 'A two-seater Chesterfield with deep button tufting, rolled arms and black leatherette. Timeless and easy to wipe clean.', { colors: ['Black'] }),
   P('sofa_03', 'Classic Carved Fabric Sofa', FURNITURE, 62000, 2, 'A three-seater sofa with a carved wooden frame, rolled arms and patterned tapestry fabric with matching cushions.', { colors: ['Golden Beige'] }),
   P('vintage_cabinet_01', 'Vintage Glass-Front Hutch', FURNITURE, 54000, 1, 'A tall hutch with glass-front doors on top, closed cupboards below and an arched crown. Display your best crockery.'),
 
   // ---------- Lighting ----------
-  P('Chandelier_01', 'Six-Arm Shaded Chandelier', LIGHTING, 16500, 4, 'A brass chandelier with six curved arms and white fabric shades. Gives a warm, even light over a dining table. Fits E14 bulbs.', { colors: ['Antique Brass'] }),
+  P('Chandelier_01', 'Six-Arm Shaded Chandelier', LIGHTING, 16500, 4, 'A brass chandelier with six curved arms and white fabric shades. Gives a warm, even light over a dining table. Fits E14 bulbs.', { colors: ['Antique Brass'], featured: true }),
   P('Chandelier_03', 'Crystal Candle Chandelier', LIGHTING, 28000, 2, 'A classic chandelier with candle-style lights and hanging glass crystals on a dark metal frame. Takes 9 E14 bulbs.'),
   P('Lantern_01', 'Hurricane Kerosene Lantern', LIGHTING, 1650, 20, 'A classic metal hurricane lantern with a glass globe and carry handle. A reliable light for load-shedding nights, camping or décor.', { colors: ['Rust Brown'] }),
   P('brass_diya_lantern', 'Brass Hanging Diya Lantern', LIGHTING, 2400, 12, 'A small brass lantern with a hanging chain that holds a diya or tea light. Beautiful for puja corners, balconies and festivals.'),
@@ -67,7 +67,7 @@ const list = [
   P('industrial_pipe_lamp', 'Industrial Pipe Table Lamp', LIGHTING, 3800, 7, 'A table lamp made from metal pipe fittings with a black dome shade and a vintage Edison bulb. Café style at home.'),
 
   // ---------- Home Decor ----------
-  P('antique_ceramic_vase_01', 'Blue & White Ceramic Vase', DECOR, 2800, 10, 'A tall ceramic vase with a hand-painted blue floral pattern on white. Lovely with fresh rajanigandha or on its own.'),
+  P('antique_ceramic_vase_01', 'Blue & White Ceramic Vase', DECOR, 2800, 10, 'A tall ceramic vase with a hand-painted blue floral pattern on white. Lovely with fresh rajanigandha or on its own.', { featured: true }),
   P('brass_vase_03', 'Engraved Copper Urn Vase', DECOR, 4200, 6, 'A large copper-tone urn vase with engraved floral bands. A traditional showpiece for a drawing room.'),
   P('ceramic_vase_01', 'White Ceramic Pitcher Vase', DECOR, 1500, 15, 'A matte white ceramic vase with a pitcher spout. Minimal and modern, pretty with pampas grass.'),
   P('bronze_whale_statue', 'Bronze Whale Sculpture', DECOR, 5600, 5, 'A dark bronze-finish whale diving over a wave on a round base. An elegant gift and desk piece.'),
@@ -83,7 +83,7 @@ const list = [
   // ---------- Kitchen & Dining ----------
   P('brass_goblets', 'Brass Goblet Set (3)', KITCHEN, 3600, 8, 'Three engraved brass goblets with a polished gold-tone finish. For special occasions, gifts or display.'),
   P('brass_pan_01', 'Hammered Brass Kadai', KITCHEN, 2900, 10, 'A wide brass cooking pan with a long wooden-grip handle. Traditional cookware that heats evenly.', { sizes: ['26 cm'] }),
-  P('brass_pot_01', 'Brass Handi Pot with Lid', KITCHEN, 5400, 6, 'A heavy brass handi with a fitted lid and knob. Slow-cook biryani, rezala and dal the traditional way.', { sizes: ['3 litre'] }),
+  P('brass_pot_01', 'Brass Handi Pot with Lid', KITCHEN, 5400, 6, 'A heavy brass handi with a fitted lid and knob. Slow-cook biryani, rezala and dal the traditional way.', { sizes: ['3 litre'], featured: true }),
   P('carved_wooden_plate', 'Hand-Carved Wooden Platter', KITCHEN, 1400, 15, 'A round wooden platter carved from one piece of wood. Serve fruit, pitha or snacks.'),
   P('jug_01', 'Tulip Ceramic Water Jug', KITCHEN, 1150, 18, 'A white ceramic jug painted with pink tulips. Holds about 1.2 litres of water, juice or borhani.'),
   P('metal_jug', 'Galvanised Milk Can', KITCHEN, 2400, 9, 'A galvanised steel milk can with side handles and a lid. Use it for storage or as a rustic flower vase.'),
@@ -138,7 +138,7 @@ const list = [
 
   // ---------- Collectibles ----------
   P('magnifying_glass_01', 'Classic Magnifying Glass', COLLECT, 650, 25, 'A large reading magnifier with a black handle and a clear glass lens. Useful for small print, stamps and coins.'),
-  P('Camera_01', 'Vintage Rangefinder Camera', COLLECT, 12500, 2, 'A black vintage film rangefinder camera with a leather strap. A collector piece and a beautiful shelf display.'),
+  P('Camera_01', 'Vintage Rangefinder Camera', COLLECT, 12500, 2, 'A black vintage film rangefinder camera with a leather strap. A collector piece and a beautiful shelf display.', { featured: true }),
   P('vintage_binocular', 'Vintage Field Binoculars', COLLECT, 4500, 5, 'Classic black binoculars with brass details. For bird-watching, travel or display.'),
   P('portable_cassette_player', 'Retro Cassette Player', COLLECT, 3800, 4, 'A portable cassette player with a tape included. For 90s music fans and collectors.'),
   P('boombox', 'Retro Stereo Boombox', COLLECT, 6800, 3, 'A classic twin-speaker boombox with a cassette deck, radio and telescopic antenna.'),
@@ -156,8 +156,8 @@ const list = [
   K('MaterialsVariantsShoe', 'Urban Runner Sneaker', FASHION, 3450, 12, 'A lightweight everyday sneaker with a cushioned sole and breathable upper. Comfortable for long days on your feet.', { colors: ['Beige', 'Midnight', 'Street'], sizes: ['40', '41', '42', '43', '44'] }),
   K('ChronographWatch', 'Chronograph Steel Watch', FASHION, 6800, 7, 'A bold chronograph watch with a gold-tone steel case, black dial and rubber strap. Stopwatch and water resistance for daily wear.', { colors: ['Gold / Black'] }),
   K('SunglassesKhronos', 'Classic Sunglasses', FASHION, 1850, 20, 'Sunglasses with UV400 protection and a lightweight frame. Comes with a soft pouch.', { colors: ['Black'] }),
-  K('SheenChair', 'Velvet Lounge Chair', FURNITURE, 14500, 4, 'A soft velvet lounge chair with solid wooden legs. Perfect for a reading corner.', { colors: ['Peach', 'Grey'], featured: true }),
-  K('GlamVelvetSofa', 'Glam Velvet Sofa', FURNITURE, 42000, 2, 'A three-seater velvet sofa with gold-finish legs and plump cushions.', { colors: ['Champagne', 'Navy'], featured: true }),
+  K('SheenChair', 'Velvet Lounge Chair', FURNITURE, 14500, 4, 'A soft velvet lounge chair with solid wooden legs. Perfect for a reading corner.', { colors: ['Peach', 'Grey'] }),
+  K('GlamVelvetSofa', 'Glam Velvet Sofa', FURNITURE, 42000, 2, 'A three-seater velvet sofa with gold-finish legs and plump cushions.', { colors: ['Champagne', 'Navy'] }),
   K('SheenWoodLeatherSofa', 'Walnut Leather Sofa', FURNITURE, 38500, 3, 'A two-seater sofa in soft full-grain leather with a solid walnut frame. Firm foam cushions keep their shape.', { colors: ['Cognac', 'Espresso'] }),
   K('ChairDamaskPurplegold', 'Royal Damask Armchair', FURNITURE, 18900, 4, 'A classic carved armchair upholstered in purple and gold damask fabric. A statement piece for a drawing room.', { colors: ['Purple Gold'] }),
   K('AnisotropyBarnLamp', 'Industrial Barn Lamp', LIGHTING, 3600, 8, 'A wall-mounted barn lamp in brushed metal. Fits an E27 bulb; great for porches, cafés and kitchens.', { colors: ['Brushed Steel'] }),
