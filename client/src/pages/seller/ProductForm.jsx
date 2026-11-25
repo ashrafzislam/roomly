@@ -72,7 +72,7 @@ export default function ProductForm() {
           <input value={form.modelUrl} onChange={set('modelUrl')} placeholder="https://…/model.glb" />
         </label>
         <small className="muted">
-          Free .glb models: Sketchfab (downloadable), Poly Pizza, or Khronos glTF Sample Assets. Keep models under 5 MB.
+          Free .glb models: Poly Haven (CC0), Sketchfab (downloadable) or Poly Pizza. Keep models under 5 MB.
         </small>
         <label className="check">
           <input type="checkbox" checked={Boolean(form.featured)} onChange={(e) => setForm({ ...form, featured: e.target.checked })} />

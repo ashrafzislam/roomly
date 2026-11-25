@@ -101,7 +101,8 @@ export default function App() {
           <div className="footer-bottom">
             <span>© {new Date().getFullYear()} Showroom3D · <Link to="/credits">Photo &amp; 3D credits</Link></span>
             <span>
-              3D models: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets" target="_blank" rel="noreferrer">Khronos glTF Sample Assets</a> (CC-BY 4.0 / CC0)
+              3D models: <a href="https://polyhaven.com" target="_blank" rel="noreferrer">Poly Haven</a> (CC0) and{' '}
+              <a href="https://github.com/KhronosGroup/glTF-Sample-Assets" target="_blank" rel="noreferrer">Khronos glTF Sample Assets</a>
             </span>
           </div>
         </div>

@@ -104,7 +104,12 @@ const corset = products.find((p) => p.name === 'Leather Corset Top') || products
   await page.click('.link-btn');
   await page.fill('.search-input', armchair.name.split(' ').slice(-2).join(' '));
   await settle();
-  check('shop: search', (await page.locator(`.grid .product-card:has-text("${armchair.name}")`).count()) === 1);
+  // wait for the search results (debounce + a slower live API), not a fixed time
+  const found = await page.waitForFunction((name) => {
+    const cards = [...document.querySelectorAll('.grid .product-card:not(.skeleton)')];
+    return cards.length > 0 && cards.length < 24 && cards.some((c) => c.textContent.includes(name));
+  }, armchair.name, { timeout: 15000 }).then(() => true, () => false);
+  check('shop: search', found);
   await page.click('.link-btn');
   await page.selectOption('.sort-select', 'newest');
   await settle();
@@ -116,7 +121,10 @@ const corset = products.find((p) => p.name === 'Leather Corset Top') || products
   check('product: related items', (await page.locator('.related .product-card').count()) > 0);
   check('product: gallery (3D + 2 photos)', (await page.locator('.gallery-thumb').count()) >= 3);
   await page.locator('.gallery-thumb').nth(2).click();
-  check('product: second-angle photo shows', await page.locator('.viewer img').evaluate((i) => i.complete && i.naturalWidth > 0 && /-2/.test(i.currentSrc)).catch(() => false));
+  check('product: second-angle photo shows', await page.waitForFunction(() => {
+    const i = document.querySelector('.viewer img');
+    return i && i.complete && i.naturalWidth > 0 && /-2/.test(i.currentSrc);
+  }, null, { timeout: 15000 }).then(() => true, () => false));
   await page.locator('.gallery-thumb.is-3d').click();
   check('product: back to 3D', await modelLoaded(page));
   if (!TEST_ONLY) await page.screenshot({ path: join(SHOTS, 'desktop-product.png') });
@@ -165,9 +173,11 @@ const corset = products.find((p) => p.name === 'Leather Corset Top') || products
   check('seller: dashboard loads', (await page.locator('tbody tr').count()) > 0);
   const select = page.locator('tbody tr').first().locator('select').last();
   await select.selectOption('confirmed');
-  await page.waitForSelector('.toast', { timeout: 10000 }).catch(() => {});
-  await page.waitForTimeout(800);
-  check('seller: status changed', (await page.locator('tbody tr').first().locator('select').last().inputValue()) === 'confirmed');
+  // the server answers, then the list reloads; check the saved value through the API too
+  await page.waitForTimeout(3000);
+  const sellerToken = (await api('/auth/login', { email: 'seller@demo.com', password: '123456' })).token;
+  const saved = await api('/orders/seller', null, sellerToken);
+  check('seller: status changed', (await select.inputValue()) === 'confirmed' && saved[0]?.status === 'confirmed', saved[0]?.status);
   if (!TEST_ONLY) await page.screenshot({ path: join(SHOTS, 'desktop-seller-dashboard.png') });
   check('seller: no page errors', page.errors.length === 0, page.errors.slice(0, 3).join(' | '));
   await page.context().close();
