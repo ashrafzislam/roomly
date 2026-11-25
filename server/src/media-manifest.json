@@ -469,26 +469,6 @@
   ],
   "source": "brass_candleholders"
  },
- "chinese-ornate-chandelier": {
-  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/chinese-ornate-chandelier.glb",
-  "size": 349380,
-  "dims": [
-   88,
-   75,
-   88
-  ],
-  "source": "chinese_chandelier"
- },
- "industrial-desk-lamp": {
-  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/industrial-desk-lamp.glb",
-  "size": 502116,
-  "dims": [
-   20,
-   89,
-   61
-  ],
-  "source": "desk_lamp_arm_01"
- },
  "industrial-pipe-lamp": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/industrial-pipe-lamp.glb",
   "size": 346068,
@@ -758,5 +738,285 @@
    66
   ],
   "source": "potted_plant_02"
+ },
+ "carved-wooden-elephant": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/carved-wooden-elephant.glb",
+  "size": 315940,
+  "dims": [
+   11,
+   10,
+   6
+  ],
+  "source": "carved_wooden_elephant"
+ },
+ "raised-wooden-garden-bed": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/raised-wooden-garden-bed.glb",
+  "size": 415844,
+  "dims": [
+   91,
+   86,
+   66
+  ],
+  "source": "planter_box_03"
+ },
+ "wooden-storage-shelf": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/wooden-storage-shelf.glb",
+  "size": 324352,
+  "dims": [
+   100,
+   208,
+   26
+  ],
+  "source": "Shelf_01"
+ },
+ "retro-stereo-boombox": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/retro-stereo-boombox.glb",
+  "size": 490044,
+  "dims": [
+   72,
+   47,
+   19
+  ],
+  "source": "boombox"
+ },
+ "metal-milk-jug": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/metal-milk-jug.glb",
+  "size": 177632,
+  "dims": [
+   20,
+   29,
+   20
+  ],
+  "source": "metal_jug"
+ },
+ "modern-wooden-display-shelves": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/modern-wooden-display-shelves.glb",
+  "size": 169284,
+  "dims": [
+   37,
+   156,
+   108
+  ],
+  "source": "wooden_display_shelves_01"
+ },
+ "rustic-metal-toolbox": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/rustic-metal-toolbox.glb",
+  "size": 450668,
+  "dims": [
+   40,
+   30,
+   27
+  ],
+  "source": "metal_toolbox"
+ },
+ "vintage-chess-set": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-chess-set.glb",
+  "size": 1194928,
+  "dims": [
+   55,
+   11,
+   55
+  ],
+  "source": "chess_set"
+ },
+ "vintage-suitcase": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-suitcase.glb",
+  "size": 498864,
+  "dims": [
+   161,
+   57,
+   24
+  ],
+  "source": "vintage_suitcase"
+ },
+ "metal-watering-can": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/metal-watering-can.glb",
+  "size": 471364,
+  "dims": [
+   19,
+   20,
+   45
+  ],
+  "source": "watering_can_metal_01"
+ },
+ "antique-tea-set": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/antique-tea-set.glb",
+  "size": 328132,
+  "dims": [
+   92,
+   16,
+   48
+  ],
+  "source": "tea_set_01"
+ },
+ "analog-wall-clock": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/analog-wall-clock.glb",
+  "size": 176820,
+  "dims": [
+   32,
+   32,
+   5
+  ],
+  "source": "wall_clock"
+ },
+ "garden-trowel": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/garden-trowel.glb",
+  "size": 287604,
+  "dims": [
+   10,
+   10,
+   35
+  ],
+  "source": "trowel_01"
+ },
+ "vintage-microscope": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-microscope.glb",
+  "size": 367128,
+  "dims": [
+   11,
+   40,
+   18
+  ],
+  "source": "vintage_microscope"
+ },
+ "wooden-fruit-bowl": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/wooden-fruit-bowl.glb",
+  "size": 317844,
+  "dims": [
+   31,
+   9,
+   31
+  ],
+  "source": "wooden_bowl_01"
+ },
+ "vintage-wooden-mantel-clock": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-wooden-mantel-clock.glb",
+  "size": 326352,
+  "dims": [
+   34,
+   16,
+   13
+  ],
+  "source": "mantel_clock_01"
+ },
+ "wooden-step-ladder": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/wooden-step-ladder.glb",
+  "size": 348096,
+  "dims": [
+   99,
+   172,
+   62
+  ],
+  "source": "wooden_ladder_02"
+ },
+ "brass-nautical-compass": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/seadogs-compass.glb",
+  "size": 497332,
+  "dims": [
+   8,
+   9,
+   14
+  ],
+  "source": "seadogs_compass"
+ },
+ "vintage-wooden-storage-box": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/wooden-cheese-box.glb",
+  "size": 228016,
+  "dims": [
+   24,
+   7,
+   11
+  ],
+  "source": "CheeseBox_01"
+ },
+ "gilded-landscape-painting": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/dutch-style-picture-frame.glb",
+  "size": 333032,
+  "dims": [
+   60,
+   46,
+   2
+  ],
+  "source": "fancy_picture_frame_01"
+ },
+ "handmade-terracotta-planter": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/mossy-clay-planter.glb",
+  "size": 199264,
+  "dims": [
+   27,
+   22,
+   26
+  ],
+  "source": "planter_pot_clay"
+ },
+ "oriental-lantern-pendant": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/chinese-ornate-chandelier.glb",
+  "size": 349380,
+  "dims": [
+   88,
+   75,
+   88
+  ],
+  "source": "chinese_chandelier"
+ },
+ "wooden-crate-planter": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/worn-wooden-planter.glb",
+  "size": 391116,
+  "dims": [
+   125,
+   45,
+   47
+  ],
+  "source": "planter_box_02"
+ },
+ "arched-gold-wall-mirror": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/fancy-ornate-mirror.glb",
+  "size": 212304,
+  "dims": [
+   49,
+   74,
+   3
+  ],
+  "source": "ornate_mirror_01"
+ },
+ "iron-bound-wooden-chest": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/treasure-chest.glb",
+  "size": 1060280,
+  "dims": [
+   96,
+   62,
+   52
+  ],
+  "source": "treasure_chest"
+ },
+ "adjustable-arm-desk-lamp": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/industrial-desk-lamp.glb",
+  "size": 502116,
+  "dims": [
+   20,
+   89,
+   61
+  ],
+  "source": "desk_lamp_arm_01"
+ },
+ "no-4-smoothing-hand-plane": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-hand-plane.glb",
+  "size": 401624,
+  "dims": [
+   33,
+   20,
+   8
+  ],
+  "source": "hand_plane_no4"
+ },
+ "enamel-cooking-pot": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/enamel-pot.glb",
+  "size": 197240,
+  "dims": [
+   26,
+   18,
+   18
+  ],
+  "source": "pot_enamel_01"
  }
 }

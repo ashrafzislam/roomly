@@ -1,0 +1,14 @@
+{
+ "seadogs_compass": { "name": "Brass Nautical Compass", "description": "A brass pocket compass that sits in a rotating ring stand. A lovely gift for travellers and a classic piece for a study desk." },
+ "CheeseBox_01": { "name": "Vintage Wooden Storage Box", "description": "A divided wooden box with a sliding lid and a retro print. Store spices, a sewing kit or small tools in style." },
+ "fancy_picture_frame_01": { "name": "Gilded Landscape Painting", "description": "A framed painting of a quiet riverside house in an ornate gold frame. It comes ready to hang and warms up a drawing room wall." },
+ "planter_pot_clay": { "name": "Handmade Terracotta Planter", "description": "A wide, handmade terracotta pot with a natural rustic finish. Clay breathes, so roots stay healthy on a balcony or windowsill." },
+ "chinese_chandelier": { "name": "Oriental Lantern Pendant", "description": "A hexagonal wooden pendant lantern with painted silk panels and red tassels. It gives soft, warm light to a living room or restaurant." },
+ "planter_box_02": { "name": "Wooden Crate Planter", "description": "A rectangular wooden crate planter with a liner inside. Grow herbs, marigolds or chillies on a rooftop or balcony." },
+ "ornate_mirror_01": { "name": "Arched Gold Wall Mirror", "description": "An arched wall mirror in an antique gold frame with a carved crest. It brightens a hallway and makes a small room feel bigger." },
+ "treasure_chest": { "name": "Iron-Bound Wooden Chest", "description": "A domed wooden chest with iron straps and a latch. Keep quilts and keepsakes inside, and use it at the foot of the bed." },
+ "desk_lamp_arm_01": { "name": "Adjustable Arm Desk Lamp", "description": "A spring-balanced desk lamp with a metal shade that moves exactly where you need light. Perfect for study tables and workbenches." },
+ "chess_set": { "description": "A full chess set with weighted black and white pieces on a checked board. Great for family evenings and for teaching children the game." },
+ "hand_plane_no4": { "name": "No. 4 Smoothing Hand Plane", "description": "A cast-iron smoothing plane with an adjustable blade for flattening and finishing wood. A classic tool for carpenters and hobby woodworkers." },
+ "pot_enamel_01": { "name": "Enamel Cooking Pot", "description": "A deep enamel pot with a lid, in dark red with a flame pattern. Easy to clean and great for curries, rice and soups." }
+}

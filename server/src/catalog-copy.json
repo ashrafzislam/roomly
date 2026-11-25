@@ -352,17 +352,17 @@
   "by": "qwen2.5-coder:14b"
  },
  "chinese_chandelier": {
-  "name": "Chinese Ornate Chandelier",
-  "description": "A traditional Chinese chandelier with an ornate wooden design. It adds a touch of cultural charm to any room.",
+  "name": "Oriental Lantern Pendant",
+  "description": "A hexagonal wooden pendant lantern with painted silk panels and red tassels. It gives soft, warm light to a living room or restaurant.",
   "price": 12000,
   "stock": 4,
   "colors": [],
   "sizes": [],
-  "by": "qwen2.5-coder:14b"
+  "by": "qwen2.5-coder:14b (edited)"
  },
  "desk_lamp_arm_01": {
-  "name": "Industrial Desk Lamp",
-  "description": "This industrial desk lamp with a fixed arm provides strong lighting for your workspace. Its modern design fits well in any office setting.",
+  "name": "Adjustable Arm Desk Lamp",
+  "description": "A spring-balanced desk lamp with a metal shade that moves exactly where you need light. Perfect for study tables and workbenches.",
   "price": 2700,
   "stock": 10,
   "colors": [
@@ -370,7 +370,7 @@
    "White"
   ],
   "sizes": [],
-  "by": "qwen2.5-coder:14b"
+  "by": "qwen2.5-coder:14b (edited)"
  },
  "industrial_pipe_lamp": {
   "name": "Industrial Pipe Lamp",
@@ -427,22 +427,22 @@
   "by": "qwen2.5-coder:14b"
  },
  "fancy_picture_frame_01": {
-  "name": "Dutch Style Picture Frame",
-  "description": "A vintage Dutch style picture frame with intricate details. Perfect for framing your favorite artwork or photo.",
+  "name": "Gilded Landscape Painting",
+  "description": "A framed painting of a quiet riverside house in an ornate gold frame. It comes ready to hang and warms up a drawing room wall.",
   "price": 7200,
   "stock": 2,
   "colors": [],
   "sizes": [],
-  "by": "qwen2.5-coder:14b"
+  "by": "qwen2.5-coder:14b (edited)"
  },
  "ornate_mirror_01": {
-  "name": "Fancy Ornate Mirror",
-  "description": "Adorn your walls with this ornate mirror, which exudes wealth and sophistication. Its intricate design and large size make it a focal point in any mansion-style home.",
+  "name": "Arched Gold Wall Mirror",
+  "description": "An arched wall mirror in an antique gold frame with a carved crest. It brightens a hallway and makes a small room feel bigger.",
   "price": 9150,
   "stock": 4,
   "colors": [],
   "sizes": [],
-  "by": "qwen2.5-coder:14b"
+  "by": "qwen2.5-coder:14b (edited)"
  },
  "wall_clock": {
   "name": "Analog Wall Clock",
@@ -686,5 +686,198 @@
   "sizes": [],
   "by": "reference",
   "why": "description"
+ },
+ "Shelf_01": {
+  "name": "Wooden Storage Shelf",
+  "description": "A sturdy wooden shelf for organizing your home. Its spacious design makes it ideal for books, decorative items, and more.",
+  "price": 8500,
+  "stock": 8,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "hand_plane_no4": {
+  "name": "No. 4 Smoothing Hand Plane",
+  "description": "A cast-iron smoothing plane with an adjustable blade for flattening and finishing wood. A classic tool for carpenters and hobby woodworkers.",
+  "price": 3800,
+  "stock": 5,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b (edited)"
+ },
+ "metal_jug": {
+  "name": "Metal Milk Jug",
+  "description": "A rustic metal jug ideal for farmhouse decor. Use it as a vase or a kitchen container for storing milk or snacks.",
+  "price": 2500,
+  "stock": 12,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "planter_pot_clay": {
+  "name": "Handmade Terracotta Planter",
+  "description": "A wide, handmade terracotta pot with a natural rustic finish. Clay breathes, so roots stay healthy on a balcony or windowsill.",
+  "price": 800,
+  "stock": 20,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b (edited)"
+ },
+ "wooden_display_shelves_01": {
+  "name": "Modern Wooden Display Shelves",
+  "description": "These modern wooden shelves are perfect for displaying your favorite items. Their pine finish adds a clean, contemporary look to any room.",
+  "price": 9500,
+  "stock": 6,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "metal_toolbox": {
+  "name": "Rustic Metal Toolbox",
+  "description": "A vintage metal toolbox for your garage or workshop. Its rustic design makes it a unique addition to any space.",
+  "price": 2500,
+  "stock": 10,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "chess_set": {
+  "name": "Vintage Chess Set",
+  "description": "A full chess set with weighted black and white pieces on a checked board. Great for family evenings and for teaching children the game.",
+  "price": 2500,
+  "stock": 15,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b (edited)"
+ },
+ "pot_enamel_01": {
+  "name": "Enamel Cooking Pot",
+  "description": "A deep enamel pot with a lid, in dark red with a flame pattern. Easy to clean and great for curries, rice and soups.",
+  "price": 2200,
+  "stock": 20,
+  "colors": [],
+  "sizes": [
+   "4 litre"
+  ],
+  "by": "qwen2.5-coder:14b (edited)"
+ },
+ "planter_box_02": {
+  "name": "Wooden Crate Planter",
+  "description": "A rectangular wooden crate planter with a liner inside. Grow herbs, marigolds or chillies on a rooftop or balcony.",
+  "price": 2300,
+  "stock": 15,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b (edited)"
+ },
+ "vintage_suitcase": {
+  "name": "Vintage Suitcase",
+  "description": "A unique vintage suitcase with stickers and a hand-made finish. It's perfect for adding a touch of character to your home.",
+  "price": 7500,
+  "stock": 5,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "planter_box_03": {
+  "name": "Raised Wooden Garden Bed",
+  "description": "A raised wooden planter on legs, at a comfortable height for gardening on a rooftop or balcony.",
+  "price": 4900,
+  "stock": 5,
+  "colors": [],
+  "sizes": [],
+  "by": "reference",
+  "why": "duplicate name"
+ },
+ "boombox": {
+  "name": "Retro Stereo Boombox",
+  "description": "A classic twin-speaker boombox with a cassette deck, radio and telescopic antenna.",
+  "price": 6800,
+  "stock": 3,
+  "colors": [],
+  "sizes": [],
+  "by": "reference",
+  "why": "name format, name has a code"
+ },
+ "watering_can_metal_01": {
+  "name": "Metal Watering Can",
+  "description": "A sturdy metal watering can, perfect for your garden. Its ergonomic design makes watering plants easy and efficient.",
+  "price": 1400,
+  "stock": 15,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "seadogs_compass": {
+  "name": "Brass Nautical Compass",
+  "description": "A brass pocket compass that sits in a rotating ring stand. A lovely gift for travellers and a classic piece for a study desk.",
+  "price": 2800,
+  "stock": 5,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b (edited)"
+ },
+ "tea_set_01": {
+  "name": "Antique Tea Set",
+  "description": "An ornate English tea set, perfect for elegant tea ceremonies. Its antique design adds a touch of sophistication to your dining table.",
+  "price": 5000,
+  "stock": 3,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "CheeseBox_01": {
+  "name": "Vintage Wooden Storage Box",
+  "description": "A divided wooden box with a sliding lid and a retro print. Store spices, a sewing kit or small tools in style.",
+  "price": 1500,
+  "stock": 8,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b (edited)"
+ },
+ "trowel_01": {
+  "name": "Garden Trowel",
+  "description": "A compact garden trowel, perfect for digging and planting. Its lightweight design makes it easy to use in the garden.",
+  "price": 300,
+  "stock": 20,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "vintage_microscope": {
+  "name": "Vintage Microscope",
+  "description": "A brass vintage microscope, perfect for scientific enthusiasts. Its optical design allows for clear and detailed observation.",
+  "price": 9200,
+  "stock": 2,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "wooden_bowl_01": {
+  "name": "Wooden Fruit Bowl",
+  "description": "A carved wooden fruit bowl, perfect for displaying fresh fruits. Its simple yet elegant design adds a rustic charm to your dining table.",
+  "price": 1300,
+  "stock": 10,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "treasure_chest": {
+  "name": "Iron-Bound Wooden Chest",
+  "description": "A domed wooden chest with iron straps and a latch. Keep quilts and keepsakes inside, and use it at the foot of the bed.",
+  "price": 9700,
+  "stock": 2,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b (edited)"
+ },
+ "wooden_ladder_02": {
+  "name": "Wooden Step Ladder",
+  "description": "A traditional wooden step ladder, perfect for reaching high places. Its sturdy design makes it safe and reliable for home use.",
+  "price": 5300,
+  "stock": 5,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
  }
 }
