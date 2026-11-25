@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { taka } from '../api.js';
 import ModelViewer from './ModelViewer.jsx';
 import { canHover, loadModelViewer } from '../lib3d.js';
-import { imgProps, modelSrc } from '../media.js';
+import { modelSrc } from '../media.js';
+import ProductImage from './ProductImage.jsx';
 
 const HOVER_DELAY = 350; // ms the mouse must rest on a card before the 3D model loads
 
@@ -37,11 +38,7 @@ export default function ProductCard({ product }) {
       onMouseLeave={stopPreview}
     >
       <div className="thumb">
-        {product.image || product.media?.photo ? (
-          <img {...imgProps(product)} alt={product.name} loading="lazy" className={modelReady ? 'hidden' : ''} />
-        ) : (
-          <span className="thumb-empty" aria-hidden="true">◆</span>
-        )}
+        <ProductImage product={product} loading="lazy" className={modelReady ? 'hidden' : ''} />
         {preview && (
           <ModelViewer
             className={`thumb-3d ${modelReady ? 'visible' : ''}`}

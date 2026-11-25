@@ -3,12 +3,13 @@
 //   output : client/public/models/<slug>.glb  (WebP textures ≤1024px, meshopt geometry, target < 3 MB)
 // If a model is still over 3 MB, it is retried with smaller textures (768px, then 512px).
 // Run: cd tools && npm run models
+import { fileURLToPath } from 'node:url';
 import { existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { sample, remoteModel, slugify } from '../server/src/sampleProducts.js';
 
-const ROOT = new URL('..', import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1');
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const CACHE = join(ROOT, 'tools/.cache/originals');
 const OUT = join(ROOT, 'client/public/models');
 const CLI = join(ROOT, 'tools/node_modules/@gltf-transform/cli/bin/cli.js');

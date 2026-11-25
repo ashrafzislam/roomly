@@ -235,6 +235,7 @@ label.check input { width: 20px; min-height: 20px; height: 20px; margin: 0; acce
 .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
 .product-card:hover .thumb img { transform: scale(1.04); }
 .thumb-empty { font-size: 2.5rem; color: #c8c5d2; }
+.img-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #b9b5c6; background: var(--card-2); }
 .thumb-3d { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.35s; background: radial-gradient(circle at 50% 40%, #fff, var(--lav-1)); --poster-color: transparent; }
 .thumb-3d.visible { opacity: 1; }
 .thumb-loading { position: absolute; bottom: 12px; right: 12px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(0, 0, 0, 0.15); border-top-color: var(--accent); animation: spin 0.8s linear infinite; }
@@ -293,6 +294,8 @@ label.check input { width: 20px; min-height: 20px; height: 20px; margin: 0; acce
 .trust { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); font-size: var(--fs-sm); font-weight: 500; }
 .trust li { display: flex; align-items: center; gap: var(--s-4); }
 .trust li:not(:last-child)::after { content: '·'; opacity: 0.7; }
+.trust abbr { text-decoration: none; }
+.short-label { display: none; }
 
 /* ---------- home: sections ---------- */
 .section { max-width: var(--max); margin: 0 auto; padding: var(--s-9) var(--s-5) 0; }
@@ -530,8 +533,9 @@ td a { font-weight: 600; }
   .menu-open .menu-overlay { clip-path: circle(150% at calc(100% - 39px) 32px); }
   .menu-note { margin-left: 0; width: 100%; }
 
-  .hero-panel { padding: var(--s-7) var(--s-5) var(--s-5); border-radius: var(--radius-lg); min-height: max(600px, calc(100svh - var(--nav-h) - 12px)); }
-  .hero-bottom { flex-wrap: wrap; gap: var(--s-4); }
+  /* the hero fits its content on phones and tablets (no empty space below the buttons) */
+  .hero-panel { padding: var(--s-7) var(--s-5) var(--s-5); border-radius: var(--radius-lg); min-height: 0; justify-content: flex-start; }
+  .hero-bottom { flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-6); }
   .hero-line { min-width: 40%; }
   .trust { width: 100%; }
   .section { padding-top: var(--s-8); }
@@ -577,9 +581,14 @@ td a { font-weight: 600; }
   .hero-bn { font-size: var(--fs-lg); }
   .hero .actions { flex-direction: column; align-items: stretch; }
   .hero .actions .btn { width: 100%; }
-  .scroll-btn { width: 50px; height: 50px; }
-  .trust { font-size: var(--fs-xs); gap: 6px 10px; }
-  .trust li { gap: 10px; }
+  /* one short line, kept clear of the chat button (.hero-bottom keeps 76px free on the right) */
+  .scroll-btn { display: none; }
+  .hero-bottom { margin-top: var(--s-5); flex-wrap: nowrap; gap: var(--s-3); }
+  .hero-line { min-width: 16px; }
+  .trust { width: auto; flex: none; flex-wrap: nowrap; font-size: var(--fs-xs); gap: 6px; white-space: nowrap; }
+  .trust li { gap: 6px; }
+  .long-label { display: none; }
+  .short-label { display: inline; }
   .lang-pill button { padding: 5px 9px; min-height: 32px; font-size: 12px; }
   .icon-btn { width: 42px; height: 42px; }
   .nav-actions { gap: 6px; }

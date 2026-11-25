@@ -2,11 +2,12 @@
 //   output: client/public/images/<file>.webp (1600px wide, WebP q80) and CREDITS.md in the project root
 // Photos are downloaded once into tools/.cache/photos (Unsplash's public download link).
 // Run: cd tools && npm run photos
+import { fileURLToPath } from 'node:url';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 
-const ROOT = new URL('..', import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1');
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const CACHE = join(ROOT, 'tools/.cache/photos');
 const OUT = join(ROOT, 'client/public/images');
 const photos = JSON.parse(readFileSync(join(ROOT, 'tools/photos.json'), 'utf8'));

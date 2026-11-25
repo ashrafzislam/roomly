@@ -5,7 +5,8 @@ import ProductCard, { SkeletonCard } from '../components/ProductCard.jsx';
 import ModelViewer from '../components/ModelViewer.jsx';
 import Reveal from '../components/Reveal.jsx';
 import { CubeIcon } from '../components/Icons.jsx';
-import { imgProps, modelSrc, photoSrc, thumbSrc } from '../media.js';
+import { modelSrc, photoSrc, thumbSrc } from '../media.js';
+import ProductImage from '../components/ProductImage.jsx';
 
 // Category photos in public/images (Unsplash, see /credits). Unknown categories fall back to a product photo.
 const CATEGORY_PHOTOS = new Set(['furniture', 'lighting', 'home-decor', 'kitchen', 'accessories', 'footwear', 'fashion', 'electronics', 'collectibles', 'toys', 'lifestyle']);
@@ -13,7 +14,8 @@ const categorySlug = (c) => c.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 const HeroScene = lazy(() => import('../components/HeroScene.jsx'));
 
-const TRUST = ['Cash on delivery', 'bKash', 'Nagad', '3-day returns'];
+// [desktop label, short label for phones]
+const TRUST = [['Cash on delivery', 'COD'], ['bKash'], ['Nagad'], ['3-day returns']];
 const MARQUEE = ['Rotate', 'Zoom', 'View in your room', 'Bangla AI chat'];
 const STEPS = [
   { title: 'Browse in 3D', text: 'Rotate every product 360°, zoom in on the details and see it in your room with AR.' },
@@ -55,7 +57,7 @@ function FeaturedShowcase({ items }) {
                 onClick={() => setIndex(i)}
                 title={item.name}
               >
-                <img src={thumbSrc(item)} alt={item.name} loading="lazy" />
+                <ProductImage product={item} sizes="60px" loading="lazy" />
               </button>
             ))}
           </div>
@@ -149,7 +151,11 @@ export default function Home() {
             </a>
             <span className="hero-line" aria-hidden="true" />
             <ul className="trust">
-              {TRUST.map((t) => <li key={t}>{t}</li>)}
+              {TRUST.map(([long, short]) => (
+                <li key={long}>
+                  {short ? <><span className="long-label">{long}</span><abbr className="short-label" title={long}>{short}</abbr></> : long}
+                </li>
+              ))}
             </ul>
           </div>
         </div>
@@ -179,7 +185,7 @@ export default function Home() {
                         loading="lazy"
                       />
                     ) : (
-                      <img {...imgProps(c.product, '(max-width: 560px) 50vw, 25vw')} alt="" loading="lazy" />
+                      <ProductImage product={c.product} sizes="(max-width: 560px) 50vw, 25vw" alt="" loading="lazy" />
                     )}
                     <span className="category-meta">
                       <b>{c.name}</b>

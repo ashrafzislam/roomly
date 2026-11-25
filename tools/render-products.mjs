@@ -4,6 +4,7 @@
 // Look: plain #F2F1F4 background, soft studio light + soft shadow, 3/4 angle, product fills ~80% of the frame.
 // Uses <model-viewer> in your installed Chrome via playwright-core (no browser download).
 // Run: cd tools && npm run renders   (or: node render-products.mjs <slug> <slug> ...)
+import { fileURLToPath } from 'node:url';
 import { createServer } from 'node:http';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
@@ -12,7 +13,7 @@ import { CHROME } from './chrome.mjs';
 import sharp from 'sharp';
 import { sample, slugify } from '../server/src/sampleProducts.js';
 
-const ROOT = new URL('..', import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1');
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const OUT = join(ROOT, 'client/public/products');
 const SIZE = 1200;
 const BG = [242, 241, 244]; // #F2F1F4

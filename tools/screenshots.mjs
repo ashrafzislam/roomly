@@ -3,6 +3,7 @@
 //   BASE=https://... node screenshots.mjs --test-only         test only (no screenshots)
 // It places one COD order as the demo customer and changes its status as the demo seller;
 // run `npm run seed` afterwards to clean up.
+import { fileURLToPath } from 'node:url';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright-core';
@@ -10,7 +11,7 @@ import { CHROME } from './chrome.mjs';
 
 const BASE = process.env.BASE || 'http://localhost:4180';
 const TEST_ONLY = process.argv.includes('--test-only');
-const ROOT = new URL('..', import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1');
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SHOTS = join(ROOT, 'screenshots');
 mkdirSync(SHOTS, { recursive: true });
 

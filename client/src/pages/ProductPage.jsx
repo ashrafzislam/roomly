@@ -8,6 +8,7 @@ import ModelViewer from '../components/ModelViewer.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { CubeIcon, ImageIcon } from '../components/Icons.jsx';
 import { modelSrc, photoSrc } from '../media.js';
+import ProductImage from '../components/ProductImage.jsx';
 
 function ProductSkeleton() {
   return (
@@ -133,7 +134,7 @@ export default function ProductPage() {
                 <small className="hint">Drag to rotate · Pinch or scroll to zoom</small>
               </>
             ) : photoSrc(product) ? (
-              <img src={photoSrc(product)} alt={product.name} />
+              <ProductImage product={product} large />
             ) : (
               <div className="center muted">No photo yet</div>
             )}
