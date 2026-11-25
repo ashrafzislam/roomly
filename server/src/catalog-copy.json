@@ -301,5 +301,185 @@
   "colors": [],
   "sizes": [],
   "by": "qwen2.5-coder:14b"
+ },
+ "Chandelier_01": {
+  "name": "Ornate Chandelier",
+  "description": "This ornate chandelier adds a luxurious touch to your ceiling. Its intricate design casts a beautiful glow in any room.",
+  "price": 16000,
+  "stock": 8,
+  "colors": [
+   "Antique Brass"
+  ],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "Chandelier_03": {
+  "name": "Elegant Chandelier",
+  "description": "An elegant chandelier with a sophisticated design. It's perfect for adding a touch of glamour to your home decor.",
+  "price": 27000,
+  "stock": 6,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "Lantern_01": {
+  "name": "Antique Metal Lantern",
+  "description": "This antique metal lantern is a charming addition to any room. Its simple yet elegant design is perfect for a rustic look.",
+  "price": 1600,
+  "stock": 15,
+  "colors": [
+   "Rust Brown"
+  ],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "brass_diya_lantern": {
+  "name": "Brass Diya Lantern",
+  "description": "A beautiful brass diya lantern that adds a warm glow to your home. Ideal for creating a cozy atmosphere.",
+  "price": 2400,
+  "stock": 12,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "brass_candleholders": {
+  "name": "Ornate Brass Candleholders",
+  "description": "These ornate brass candleholders add a touch of elegance to any table setting. Their intricate patterns make them a focal point.",
+  "price": 4000,
+  "stock": 7,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "chinese_chandelier": {
+  "name": "Chinese Ornate Chandelier",
+  "description": "A traditional Chinese chandelier with an ornate wooden design. It adds a touch of cultural charm to any room.",
+  "price": 12000,
+  "stock": 4,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "desk_lamp_arm_01": {
+  "name": "Industrial Desk Lamp",
+  "description": "This industrial desk lamp with a fixed arm provides strong lighting for your workspace. Its modern design fits well in any office setting.",
+  "price": 2700,
+  "stock": 10,
+  "colors": [
+   "Orange",
+   "White"
+  ],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "industrial_pipe_lamp": {
+  "name": "Industrial Pipe Lamp",
+  "description": "A stylish industrial pipe lamp that adds a mechanical feel to your desk. Perfect for a modern office or workshop.",
+  "price": 3400,
+  "stock": 9,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "antique_ceramic_vase_01": {
+  "name": "Antique Ceramic Vase",
+  "description": "This elegant antique ceramic vase features intricate patterns. Display it on a mantle or coffee table for a touch of sophistication.",
+  "price": 2700,
+  "stock": 6,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "brass_vase_03": {
+  "name": "Ornate Brass Vase",
+  "description": "This ornate brass vase is a decorative masterpiece. Ideal for a modern or antique setting, it adds a touch of luxury to any room.",
+  "price": 4300,
+  "stock": 4,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "ceramic_vase_01": {
+  "name": "Modern Ceramic Vase",
+  "description": "A clean and modern ceramic vase with a tall design. Perfect for adding a touch of elegance to your home decor.",
+  "price": 1500,
+  "stock": 15,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "bronze_whale_statue": {
+  "name": "Bronze Whale Statue",
+  "description": "A majestic bronze whale statue with intricate details. Perfect for adding a touch of ornate beauty to your home.",
+  "price": 5700,
+  "stock": 3,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "carved_wooden_elephant": {
+  "name": "Carved Wooden Elephant",
+  "description": "A beautifully carved wooden elephant statue. Perfect for adding a touch of charm to your home decor.",
+  "price": 2300,
+  "stock": 7,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "fancy_picture_frame_01": {
+  "name": "Dutch Style Picture Frame",
+  "description": "A vintage Dutch style picture frame with intricate details. Perfect for framing your favorite artwork or photo.",
+  "price": 7200,
+  "stock": 2,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "ornate_mirror_01": {
+  "name": "Fancy Ornate Mirror",
+  "description": "Adorn your walls with this ornate mirror, which exudes wealth and sophistication. Its intricate design and large size make it a focal point in any mansion-style home.",
+  "price": 9150,
+  "stock": 4,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "wall_clock": {
+  "name": "Analog Wall Clock",
+  "description": "Add a touch of elegance to your home with this analog wall clock. Its classic design and easy-to-read face make it a timeless addition to any wall.",
+  "price": 1800,
+  "stock": 20,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "mantel_clock_01": {
+  "name": "Vintage Wooden Mantel Clock",
+  "description": "This vintage mantel clock brings a touch of old-world charm to your home. Its wooden construction and classic design make it a perfect addition to any mantel.",
+  "price": 4750,
+  "stock": 10,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "vintage_grandfather_clock_01": {
+  "name": "Antique Grandfather Clock",
+  "description": "This vintage grandfather clock adds a touch of elegance and sophistication to any room. Its large size and intricate design make it a focal point in any home.",
+  "price": 46150,
+  "stock": 2,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "alarm_clock_01": {
+  "name": "Nostalgic Alarm Clock",
+  "description": "This charming alarm clock features a retro 90s design, perfect for adding a touch of vintage style to your bedside. Its compact size (23x17x17 cm) makes it ideal for small spaces, and it's easy to set and use.",
+  "price": 1000,
+  "stock": 15,
+  "colors": [
+   "Teal"
+  ],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
  }
 }

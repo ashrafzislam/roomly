@@ -7,13 +7,6 @@
   "page": "https://polyhaven.com/a/ArmChair_01"
  },
  {
-  "id": "BarberShopChair_01",
-  "category": "Furniture",
-  "source": "Barber Shop Chair 01",
-  "polycount": 4280,
-  "page": "https://polyhaven.com/a/BarberShopChair_01"
- },
- {
   "id": "ClassicConsole_01",
   "category": "Furniture",
   "source": "Classic Console 01",
@@ -217,20 +210,6 @@
   "page": "https://polyhaven.com/a/vintage_cabinet_01"
  },
  {
-  "id": "vintage_day_bed",
-  "category": "Furniture",
-  "source": "Vintage Day Bed",
-  "polycount": 2715,
-  "page": "https://polyhaven.com/a/vintage_day_bed"
- },
- {
-  "id": "vintage_wooden_drawer_01",
-  "category": "Furniture",
-  "source": "Vintage Wooden Drawer 01",
-  "polycount": 5184,
-  "page": "https://polyhaven.com/a/vintage_wooden_drawer_01"
- },
- {
   "id": "Chandelier_01",
   "category": "Lighting",
   "source": "Chandelier 01",
@@ -287,46 +266,11 @@
   "page": "https://polyhaven.com/a/industrial_pipe_lamp"
  },
  {
-  "id": "lantern_chandelier_01",
-  "category": "Lighting",
-  "source": "Lantern Chandelier 01",
-  "polycount": 5971,
-  "page": "https://polyhaven.com/a/lantern_chandelier_01"
- },
- {
-  "id": "modern_ceiling_lamp_01",
-  "category": "Lighting",
-  "source": "Modern Ceiling Lamp 01",
-  "polycount": 5602,
-  "page": "https://polyhaven.com/a/modern_ceiling_lamp_01"
- },
- {
-  "id": "vintage_oil_lamp",
-  "category": "Lighting",
-  "source": "Vintage Oil Lamp",
-  "polycount": 7208,
-  "page": "https://polyhaven.com/a/vintage_oil_lamp"
- },
- {
-  "id": "wooden_lantern_01",
-  "category": "Lighting",
-  "source": "Wooden Lantern 01",
-  "polycount": 8321,
-  "page": "https://polyhaven.com/a/wooden_lantern_01"
- },
- {
   "id": "antique_ceramic_vase_01",
   "category": "Home Decor",
   "source": "Antique Ceramic Vase 01",
   "polycount": 9408,
   "page": "https://polyhaven.com/a/antique_ceramic_vase_01"
- },
- {
-  "id": "brass_vase_01",
-  "category": "Home Decor",
-  "source": "Brass Vase 01",
-  "polycount": 21440,
-  "page": "https://polyhaven.com/a/brass_vase_01"
  },
  {
   "id": "brass_vase_03",
@@ -341,20 +285,6 @@
   "source": "Ceramic Vase 01",
   "polycount": 2548,
   "page": "https://polyhaven.com/a/ceramic_vase_01"
- },
- {
-  "id": "ceramic_vase_02",
-  "category": "Home Decor",
-  "source": "Ceramic Vase 02",
-  "polycount": 2756,
-  "page": "https://polyhaven.com/a/ceramic_vase_02"
- },
- {
-  "id": "ceramic_vase_04",
-  "category": "Home Decor",
-  "source": "Ceramic Vase 04",
-  "polycount": 2224,
-  "page": "https://polyhaven.com/a/ceramic_vase_04"
  },
  {
   "id": "bronze_whale_statue",
@@ -376,20 +306,6 @@
   "source": "Fancy Picture Frame 01",
   "polycount": 938,
   "page": "https://polyhaven.com/a/fancy_picture_frame_01"
- },
- {
-  "id": "hanging_picture_frame_01",
-  "category": "Home Decor",
-  "source": "Hanging Picture Frame 01",
-  "polycount": 2586,
-  "page": "https://polyhaven.com/a/hanging_picture_frame_01"
- },
- {
-  "id": "standing_picture_frame_01",
-  "category": "Home Decor",
-  "source": "Standing Picture Frame 01",
-  "polycount": 1634,
-  "page": "https://polyhaven.com/a/standing_picture_frame_01"
  },
  {
   "id": "ornate_mirror_01",
@@ -425,20 +341,6 @@
   "source": "Vintage Grandfather Clock 01",
   "polycount": 12604,
   "page": "https://polyhaven.com/a/vintage_grandfather_clock_01"
- },
- {
-  "id": "horse_statue_01",
-  "category": "Home Decor",
-  "source": "Horse Statue 01",
-  "polycount": 22388,
-  "page": "https://polyhaven.com/a/horse_statue_01"
- },
- {
-  "id": "marble_bust_01",
-  "category": "Home Decor",
-  "source": "Marble Bust 01",
-  "polycount": 17456,
-  "page": "https://polyhaven.com/a/marble_bust_01"
  },
  {
   "id": "throw_pillows_01",
@@ -588,13 +490,6 @@
   "page": "https://polyhaven.com/a/wooden_crate_01"
  },
  {
-  "id": "plastic_container",
-  "category": "Storage",
-  "source": "Plastic Container",
-  "polycount": 4070,
-  "page": "https://polyhaven.com/a/plastic_container"
- },
- {
   "id": "steel_frame_shelves_03",
   "category": "Storage",
   "source": "Steel Frame Shelves 03",
@@ -663,13 +558,6 @@
   "source": "Metal Toolbox",
   "polycount": 14228,
   "page": "https://polyhaven.com/a/metal_toolbox"
- },
- {
-  "id": "garden_sprinkler_01",
-  "category": "Tools & Outdoor",
-  "source": "Garden Sprinkler 01",
-  "polycount": 8192,
-  "page": "https://polyhaven.com/a/garden_sprinkler_01"
  },
  {
   "id": "watering_can_metal_01",
@@ -784,13 +672,6 @@
   "page": "https://polyhaven.com/a/Ukulele_01"
  },
  {
-  "id": "sungka_board_02",
-  "category": "Collectibles",
-  "source": "Sungka Board 02",
-  "polycount": 42558,
-  "page": "https://polyhaven.com/a/sungka_board_02"
- },
- {
   "id": "rubber_duck_toy",
   "category": "Collectibles",
   "source": "Rubber Duck Toy",
@@ -798,17 +679,94 @@
   "page": "https://polyhaven.com/a/rubber_duck_toy"
  },
  {
-  "id": "vintage_telephone_wall_clock",
-  "category": "Collectibles",
-  "source": "Vintage Telephone Wall Clock",
-  "polycount": 15864,
-  "page": "https://polyhaven.com/a/vintage_telephone_wall_clock"
- },
- {
   "id": "digital_wrist_watch",
   "category": "Fashion & Accessories",
   "source": "Digital Wrist Watch",
   "polycount": 10390,
   "page": "https://polyhaven.com/a/digital_wrist_watch"
+ },
+ {
+  "id": "planter_pot_clay",
+  "category": "Plants",
+  "source": "Planter Pot Clay",
+  "polycount": 3080,
+  "page": "https://polyhaven.com/a/planter_pot_clay"
+ },
+ {
+  "id": "planter_box_02",
+  "category": "Plants",
+  "source": "Planter Box 02",
+  "polycount": 10944,
+  "page": "https://polyhaven.com/a/planter_box_02"
+ },
+ {
+  "id": "ceramic_pot",
+  "category": "Kitchen",
+  "source": "Ceramic Pot",
+  "polycount": 3592,
+  "page": "https://polyhaven.com/a/ceramic_pot"
+ },
+ {
+  "id": "brass_pot_02",
+  "category": "Kitchen",
+  "source": "Brass Pot 02",
+  "polycount": 3344,
+  "page": "https://polyhaven.com/a/brass_pot_02"
+ },
+ {
+  "id": "wooden_cutting_board",
+  "category": "Kitchen",
+  "source": "Wooden Cutting Board",
+  "polycount": 3520,
+  "page": "https://polyhaven.com/a/wooden_cutting_board"
+ },
+ {
+  "id": "wooden_bowl_02",
+  "category": "Kitchen",
+  "source": "Wooden Bowl 02",
+  "polycount": 4666,
+  "page": "https://polyhaven.com/a/wooden_bowl_02"
+ },
+ {
+  "id": "wooden_spoon",
+  "category": "Kitchen",
+  "source": "Wooden Spoon",
+  "polycount": 6576,
+  "page": "https://polyhaven.com/a/wooden_spoon"
+ },
+ {
+  "id": "CheeseBox_01",
+  "category": "Storage",
+  "source": "CheeseBox_01",
+  "polycount": 884,
+  "page": "https://polyhaven.com/a/CheeseBox_01"
+ },
+ {
+  "id": "treasure_chest",
+  "category": "Storage",
+  "source": "Treasure Chest",
+  "polycount": 103330,
+  "page": "https://polyhaven.com/a/treasure_chest"
+ },
+ {
+  "id": "wooden_crate_02",
+  "category": "Storage",
+  "source": "Wooden Crate 02",
+  "polycount": 5176,
+  "page": "https://polyhaven.com/a/wooden_crate_02"
+ },
+ {
+  "id": "pliers",
+  "category": "Tools & Outdoor",
+  "source": "Pliers",
+  "polycount": 4540,
+  "page": "https://polyhaven.com/a/pliers"
+ },
+ {
+  "id": "pipe_wrench",
+  "category": "Tools & Outdoor",
+  "source": "Pipe Wrench",
+  "polycount": 10746,
+  "page": "https://polyhaven.com/a/pipe_wrench"
  }
 ]

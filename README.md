@@ -55,15 +55,24 @@ client/src/
 | POST | /api/chat | anyone |
 
 ## Asset pipeline (`tools/`)
-Run `npm install` in `tools/` once. Uses your installed Chrome (no browser download).
+Run `npm install` in `tools/` once. Uses your installed Chrome (no browser download). Products come from
+`server/src/catalog.js` (Poly Haven CC0 models + a few Khronos sample models).
 | Command (in `tools/`) | What it does |
 |---|---|
-| `npm run models` | Compresses every demo model (WebP textures ≤1024px + meshopt) into `client/public/models` (all under 3 MB) |
-| `npm run renders` | Renders a 1200px + 600px studio photo of each model into `client/public/products` |
-| `npm run photos` | Builds the banner/category photos in `client/public/images` and `CREDITS.md` from `tools/photos.json` |
-| `BASE=http://localhost:5173 npm run screenshots` | End-to-end test (27 checks) and screenshots into `/screenshots` (places one test order: run `npm run seed` afterwards) |
+| `node catalog-copy.mjs 0 30` | Drafts names, descriptions, prices and stock with Ollama (`qwen2.5-coder:14b`, ~12 products per call), validates them, saves `server/src/catalog-copy.json` |
+| `node polyhaven.mjs 0 30` | Poly Haven API → 1k glTF → .glb (WebP ≤1024 px + meshopt, < 3 MB) → 2 studio photos (1200/600 px WebP) → model uploaded to Vercel Blob (`server/src/media-manifest.json`) |
+| `node khronos.mjs` | Same for the kept Khronos sample products |
+| `node credits-models.mjs` | Writes the model credits (CREDITS.md and `client/public/model-credits.json` for /credits) |
+| `node process-photos.mjs` | Builds the banner/category photos in `client/public/images` from `tools/photos.json` |
+| `BASE=http://localhost:5173 node screenshots.mjs` | End-to-end test and screenshots into `/screenshots` (places a test order: run `npm run seed:clean` afterwards) |
+| `BASE=... node quick-shots.mjs out / /shop` | Quick 375 px + 1440 px screenshots and a broken-image check |
 
-Products store the optimised files in `media` (`model`, `photo`, `thumb`); the site prefers them over `image`/`modelUrl`.
+The photos use Poly Haven's *Studio Small 09* HDRI (`client/public/hdri`), the same light the product page 3D viewer uses.
+Models are stored in **Vercel Blob** (the Vercel Hobby CLI upload limit is 100 MB); the token is in `.env.local`
+(created by `vercel blob create-store`, git-ignored). Photos are normal static files.
+
+Then `npm run seed` (in the project root) adds every product whose model and photos are ready. It upserts by slug,
+so product ids stay the same, and it never deletes real customers' orders.
 
 ## Deploy to Vercel
 One Vercel project serves both the React site (`client/dist`) and the API (`api/index.js`, see `vercel.json`).
@@ -75,4 +84,4 @@ One Vercel project serves both the React site (`client/dist`) and the API (`api/
 Vercel Hobby (free) is for testing only; move to Pro before taking real orders.
 
 ## Credits
-See [CREDITS.md](CREDITS.md): 3D models from the [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) (CC-BY 4.0 / CC0), photos from Unsplash (Unsplash License). The site also has a `/credits` page.
+See [CREDITS.md](CREDITS.md): 3D models from [Poly Haven](https://polyhaven.com) (CC0) and the [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) (CC-BY 4.0 / CC0), photos from Unsplash (Unsplash License). The site also has a `/credits` page.

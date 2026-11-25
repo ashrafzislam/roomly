@@ -55,8 +55,6 @@ const list = [
   P('sofa_02', 'Chesterfield Leather Loveseat', FURNITURE, 49500, 2, 'A two-seater Chesterfield with deep button tufting, rolled arms and black leatherette. Timeless and easy to wipe clean.', { colors: ['Black'], featured: true }),
   P('sofa_03', 'Classic Carved Fabric Sofa', FURNITURE, 62000, 2, 'A three-seater sofa with a carved wooden frame, rolled arms and patterned tapestry fabric with matching cushions.', { colors: ['Golden Beige'] }),
   P('vintage_cabinet_01', 'Vintage Glass-Front Hutch', FURNITURE, 54000, 1, 'A tall hutch with glass-front doors on top, closed cupboards below and an arched crown. Display your best crockery.'),
-  P('vintage_day_bed', 'Vintage Floral Day Bed', FURNITURE, 31000, 2, 'A wooden day bed with a floral cushion and a padded backrest. A cosy reading spot by day, a guest bed by night.'),
-  P('vintage_wooden_drawer_01', 'Vintage Six-Drawer Chest', FURNITURE, 18500, 3, 'A low chest with six drawers, brass card-holder pulls and a warm wood finish. Inspired by old library filing cabinets.'),
 
   // ---------- Lighting ----------
   P('Chandelier_01', 'Six-Arm Shaded Chandelier', LIGHTING, 16500, 4, 'A brass chandelier with six curved arms and white fabric shades. Gives a warm, even light over a dining table. Fits E14 bulbs.', { colors: ['Antique Brass'] }),
@@ -67,29 +65,19 @@ const list = [
   P('chinese_chandelier', 'Oriental Lantern Pendant', LIGHTING, 12500, 3, 'A hexagonal wooden pendant lantern with painted silk panels and red tassels. Soft, warm light for a restaurant or a living room.'),
   P('desk_lamp_arm_01', 'Adjustable Arm Desk Lamp', LIGHTING, 2600, 14, 'A spring-balanced desk lamp with a metal shade that moves where you need it. Perfect for study tables and workbenches.', { colors: ['Orange', 'White'] }),
   P('industrial_pipe_lamp', 'Industrial Pipe Table Lamp', LIGHTING, 3800, 7, 'A table lamp made from metal pipe fittings with a black dome shade and a vintage Edison bulb. Café style at home.'),
-  P('lantern_chandelier_01', 'Wrought Iron Lantern Chandelier', LIGHTING, 9800, 4, 'A hand-forged iron lantern chandelier with leaf details and frosted glass panels. Great for a porch, stairs or entrance.'),
-  P('modern_ceiling_lamp_01', 'Opal Globe Pendant Light', LIGHTING, 2900, 15, 'A white opal glass globe pendant with a brushed metal cap. Gentle, glare-free light for kitchens and bedrooms.'),
-  P('vintage_oil_lamp', 'Floral Porcelain Oil Lamp', LIGHTING, 3200, 6, 'A vintage oil lamp with a hand-painted floral porcelain body, brass base and glass chimney. Works with lamp oil, or as a decoration.'),
-  P('wooden_lantern_01', 'Rustic Wooden Candle Lantern', LIGHTING, 1900, 12, 'A wooden lantern with glass sides and a metal handle that holds a pillar candle. Cosy on a table, shelf or balcony.'),
 
   // ---------- Home Decor ----------
   P('antique_ceramic_vase_01', 'Blue & White Ceramic Vase', DECOR, 2800, 10, 'A tall ceramic vase with a hand-painted blue floral pattern on white. Lovely with fresh rajanigandha or on its own.'),
-  P('brass_vase_01', 'Slim Brass Bud Vase', DECOR, 1850, 14, 'A slim polished brass vase with a flared mouth and a stepped foot. Holds a single stem or a few dried grasses.'),
   P('brass_vase_03', 'Engraved Copper Urn Vase', DECOR, 4200, 6, 'A large copper-tone urn vase with engraved floral bands. A traditional showpiece for a drawing room.'),
   P('ceramic_vase_01', 'White Ceramic Pitcher Vase', DECOR, 1500, 15, 'A matte white ceramic vase with a pitcher spout. Minimal and modern, pretty with pampas grass.'),
-  P('ceramic_vase_02', 'Wide Matte Ceramic Vase', DECOR, 1700, 12, 'A wide-mouth white ceramic vase with a soft matte glaze. Fill it with branches or flowers for a fresh corner.'),
-  P('ceramic_vase_04', 'Ceramic Handle Jug Vase', DECOR, 1600, 12, 'A white ceramic jug-shaped vase with a loop handle. Works as a vase or a serving jug.'),
   P('bronze_whale_statue', 'Bronze Whale Sculpture', DECOR, 5600, 5, 'A dark bronze-finish whale diving over a wave on a round base. An elegant gift and desk piece.'),
   P('carved_wooden_elephant', 'Hand-Carved Wooden Elephant', DECOR, 2200, 10, 'A hand-carved wooden elephant with a smooth polished finish. A traditional symbol of good luck for any shelf.'),
   P('fancy_picture_frame_01', 'Gilded Landscape Painting', DECOR, 7500, 4, 'A framed landscape painting of a quiet riverside house in an ornate gold frame. Ready to hang.'),
-  P('hanging_picture_frame_01', 'Silver Wall Photo Frame', DECOR, 1250, 20, 'A slim silver wall frame with a white mount. Fits an A4 photo or print.', { sizes: ['A4'] }),
-  P('standing_picture_frame_01', 'Black Standing Photo Frame', DECOR, 950, 25, 'A black wooden photo frame with a white mount and a stand at the back, for desks and shelves.', { sizes: ['5×7 in'] }),
   P('ornate_mirror_01', 'Arched Gold Wall Mirror', DECOR, 8900, 4, 'An arched wall mirror in an antique gold frame with a carved crest. Makes a small room look bigger.'),
   P('wall_clock', 'Modern Silver Wall Clock', DECOR, 1800, 18, 'A 30 cm wall clock with a silver rim, clear numbers and a silent sweep movement. No ticking at night.'),
   P('mantel_clock_01', 'Wooden Mantel Clock', DECOR, 4600, 5, 'A classic arched mantel clock in dark wood with a brass bezel. Sits beautifully on a shelf or a desk.'),
   P('alarm_clock_01', 'Retro Twin-Bell Alarm Clock', DECOR, 1100, 22, 'A teal twin-bell alarm clock with Roman numerals and a loud ring that really wakes you up.', { colors: ['Teal'] }),
   P('vintage_grandfather_clock_01', 'Walnut Grandfather Clock', DECOR, 45000, 1, 'A tall floor-standing clock in walnut-finish wood with a moon-phase dial and a pendulum. An heirloom piece for a hallway.'),
-  P('horse_statue_01', 'Porcelain Rearing Horse Statue', DECOR, 3400, 7, 'A white porcelain horse rearing up on a wooden base. A symbol of energy and success for a shelf or office.'),
   P('throw_pillows_01', 'Chevron Cushion Covers (Pair)', DECOR, 1200, 30, 'Two cushion covers with a bold chevron pattern in rust, orange and cream. Hidden zip, cushions included.', { sizes: ['16×16 in', '18×18 in'] }),
 
   // ---------- Kitchen & Dining ----------
@@ -105,6 +93,11 @@ const list = [
   P('vintage_electric_kettle', 'Retro Steel Electric Kettle', KITCHEN, 3900, 8, 'A chrome-finish kettle with a classic shape and a wooden handle. Boils 1.7 litres for tea in minutes.'),
   P('plastic_thermos', 'Classic Vacuum Flask 1L', KITCHEN, 850, 30, 'A 1-litre vacuum flask with a cup lid. Keeps tea hot for hours, ideal for office and travel.', { colors: ['Olive Green'] }),
   P('electric_stove', 'Electric Cooker with Oven', KITCHEN, 32000, 3, 'A freestanding electric cooker with four hot plates and an oven below. Bake, roast and cook at the same time.', { colors: ['White'] }),
+  P('ceramic_pot', 'Glazed Clay Cooking Pot', KITCHEN, 1650, 12, 'A glazed clay pot with a lid and two handles. Slow-cooks dal, curry and khichuri with an earthy flavour.', { sizes: ['2.5 litre'] }),
+  P('brass_pot_02', 'Polished Brass Serving Pot', KITCHEN, 3200, 8, 'A shiny brass pot with side handles for serving or slow cooking. Brass is a traditional choice for festive meals.'),
+  P('wooden_cutting_board', 'Wooden Chopping Board', KITCHEN, 750, 30, 'A thick wooden chopping board for vegetables, fish and meat. Kind to knife edges and easy to wash.', { sizes: ['40 × 25 cm'] }),
+  P('wooden_bowl_02', 'Hand-Carved Wooden Bowl', KITCHEN, 1250, 15, 'A deep bowl carved from one piece of wood with a natural uneven rim. Lovely for fruit, muri or salad.'),
+  P('wooden_spoon', 'Wooden Cooking Spoon', KITCHEN, 250, 50, 'A long wooden spoon that will not scratch non-stick pans. Stir curries, dal and payesh.'),
 
   // ---------- Plants & Planters ----------
   P('potted_plant_01', 'Ficus Plant in Terracotta Pot', PLANTS, 1350, 12, 'A young ficus with fresh green leaves in a terracotta pot. Grows well in bright indirect light.'),
@@ -112,6 +105,8 @@ const list = [
   P('potted_plant_04', 'Zebra Haworthia Succulent', PLANTS, 650, 20, 'A striped haworthia succulent in a white pot. Needs water only every 2-3 weeks, perfect for desks.'),
   P('planter_box_01', 'Long Wooden Planter Box', PLANTS, 2600, 8, 'A long rectangular wooden planter with a liner. Grow herbs, flowers or chillies on a balcony railing.'),
   P('planter_box_03', 'Raised Wooden Garden Bed', PLANTS, 4900, 5, 'A raised wooden planter on legs, at a comfortable height for gardening on a rooftop or balcony.'),
+  P('planter_pot_clay', 'Handmade Terracotta Planter', PLANTS, 850, 25, 'A wide, handmade terracotta pot with a natural rustic finish. Clay breathes, so roots stay healthy on a balcony or windowsill.'),
+  P('planter_box_02', 'Wooden Crate Planter', PLANTS, 2200, 10, 'A rectangular wooden crate planter with a liner inside. Grow herbs, marigolds or chillies on a rooftop or balcony.'),
 
   // ---------- Storage ----------
   P('wicker_basket_01', 'Wicker Storage Basket', STORAGE, 1100, 20, 'A rectangular woven wicker basket. Tidy toys, towels or magazines.'),
@@ -121,6 +116,9 @@ const list = [
   P('Shelf_01', 'Tall Narrow Bookshelf', STORAGE, 8200, 6, 'A slim six-tier bookshelf in grey wood. Fits in tight corners and holds plenty of books.'),
   P('wooden_display_shelves_01', 'Cube Display Shelf with Bins', STORAGE, 9800, 5, 'A nine-cube wooden shelf with three fabric bins on the bottom row. Organises a kids room or living room.'),
   P('vintage_suitcase', 'Vintage Travel Suitcase Pair', STORAGE, 7200, 4, 'Two retro hard-shell suitcases with sticker designs. Stack them as decorative storage or a side table.'),
+  P('CheeseBox_01', 'Vintage Wooden Storage Box', STORAGE, 1450, 12, 'A divided wooden box with a sliding lid and a retro print. Store spices, sewing kit or small tools.'),
+  P('treasure_chest', 'Iron-Bound Wooden Chest', STORAGE, 9500, 3, 'A domed wooden chest with iron straps and a latch. Keeps quilts and keepsakes and looks great at the foot of a bed.'),
+  P('wooden_crate_02', 'Carved Wooden Keepsake Box', STORAGE, 3400, 6, 'A solid wooden box with a hinged lid and carved initials on the front. Store letters, jewellery or documents.'),
 
   // ---------- Tools & Outdoor ----------
   P('Drill_01', '18V Cordless Drill', TOOLS, 6500, 8, 'A cordless drill/driver with an 18V lithium-ion battery and two speeds. Hang curtains, shelves and frames easily.'),
@@ -135,6 +133,8 @@ const list = [
   P('wooden_picnic_table', 'Wooden Picnic Table with Benches', TOOLS, 22000, 2, 'A solid wooden picnic table with attached benches. Seats six on a rooftop, lawn or café terrace.'),
   P('outdoor_table_chair_set_01', 'Folding Bistro Set (Table + 2 Chairs)', TOOLS, 14500, 4, 'A folding wooden table with two slatted chairs on black metal frames. Perfect for a small balcony.'),
   P('garden_gnome', 'Garden Gnome with Lantern', TOOLS, 1600, 10, 'A cheerful painted garden gnome holding a lantern. Adds fun to a garden or a balcony.'),
+  P('pliers', 'Combination Pliers', TOOLS, 550, 30, 'Steel combination pliers with insulated grips for gripping, bending and cutting wire. A must-have in every home toolbox.'),
+  P('pipe_wrench', 'Heavy-Duty Pipe Wrench', TOOLS, 1350, 12, 'An adjustable cast-iron pipe wrench for plumbing jobs and tight nuts. Strong jaws that grip round pipes.'),
 
   // ---------- Collectibles ----------
   P('magnifying_glass_01', 'Classic Magnifying Glass', COLLECT, 650, 25, 'A large reading magnifier with a black handle and a clear glass lens. Useful for small print, stamps and coins.'),
@@ -165,8 +165,21 @@ const list = [
   K('Lantern', 'Vintage Street Lantern', LIGHTING, 1450, 15, 'A street-lamp style lantern with an antique black finish. Lights up a garden path or a gate.', { colors: ['Antique Black'] }),
 ];
 
+// Batch order: batch 1 (the first 30 Poly Haven items) was furniture; after that the Poly Haven products are
+// interleaved by category, so every batch mixes Kitchen, Home Decor, Plants, Storage, Tools & Outdoor and Collectibles.
+const BATCH1 = 30;
+const ROTATION = [KITCHEN, DECOR, PLANTS, STORAGE, TOOLS, COLLECT, LIGHTING, FASHION, FURNITURE];
+function interleave(items) {
+  const queues = ROTATION.map((c) => items.filter((p) => p.category === c));
+  const outList = [];
+  while (queues.some((q) => q.length)) for (const q of queues) if (q.length) outList.push(q.shift());
+  return outList;
+}
+const ph = list.filter((p) => p.ph);
+const ordered = [...ph.slice(0, BATCH1), ...interleave(ph.slice(BATCH1)), ...list.filter((p) => !p.ph)];
+
 // hand-written reference list (category, reference price, featured flag)
-export const reference = list.map((p) => ({ colors: [], sizes: [], featured: false, ...p, slug: slugify(p.name) }));
+export const reference = ordered.map((p) => ({ colors: [], sizes: [], featured: false, ...p, slug: slugify(p.name) }));
 
 const COPY_FILE = new URL('./catalog-copy.json', import.meta.url);
 const copy = existsSync(COPY_FILE) ? JSON.parse(readFileSync(COPY_FILE, 'utf8')) : {};
