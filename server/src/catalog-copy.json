@@ -481,5 +481,210 @@
   ],
   "sizes": [],
   "by": "qwen2.5-coder:14b"
+ },
+ "brass_goblets": {
+  "name": "Vintage Brass Goblets",
+  "description": "These elegant brass goblets add a touch of old-world charm to your dining table. Perfect for serving drinks or as a decorative centerpiece.",
+  "price": 3500,
+  "stock": 10,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "potted_plant_01": {
+  "name": "Ficus Plant in Terracotta Pot",
+  "description": "A young ficus with fresh green leaves in a terracotta pot. It grows well in bright, indirect light and brings life to a living room corner.",
+  "price": 1300,
+  "stock": 15,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b (edited)"
+ },
+ "wicker_basket_01": {
+  "name": "Outdoor Wicker Basket",
+  "description": "Crafted from wicker and twine, this basket is perfect for outdoor use. Ideal for picnics or as a stylish storage solution.",
+  "price": 1000,
+  "stock": 20,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "magnifying_glass_01": {
+  "name": "Magnifying Glass",
+  "description": "This magnifying glass is perfect for detailed inspections. Its compact size makes it easy to carry and use.",
+  "price": 600,
+  "stock": 25,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "brass_pan_01": {
+  "name": "Old Brass Pan",
+  "description": "This brass pan is a vintage piece that adds a rustic charm to your kitchen. Perfect for cooking and decorative purposes.",
+  "price": 2700,
+  "stock": 8,
+  "colors": [],
+  "sizes": [
+   "26 cm"
+  ],
+  "by": "qwen2.5-coder:14b"
+ },
+ "potted_plant_02": {
+  "name": "Syngonium in Clay Pot",
+  "description": "A leafy arrowhead plant in a round clay pot. Easy to care for and great for beginners; water it when the top soil feels dry.",
+  "price": 900,
+  "stock": 18,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b (edited)"
+ },
+ "wicker_basket_02": {
+  "name": "Handwoven Wicker Basket",
+  "description": "Crafted from handwoven rattan, this basket is a perfect blend of style and functionality. Ideal for both indoor and outdoor use.",
+  "price": 2700,
+  "stock": 10,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "measuring_tape_01": {
+  "name": "Compact Measuring Tape",
+  "description": "This compact measuring tape is perfect for quick measurements around the house. Ideal for woodworking and DIY projects.",
+  "price": 400,
+  "stock": 30,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "Camera_01": {
+  "name": "Vintage Camera",
+  "description": "This ornate vintage camera is a collectible piece that adds a touch of nostalgia to your home. Perfect for photography enthusiasts.",
+  "price": 12800,
+  "stock": 3,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "brass_pot_01": {
+  "name": "Brass Cooking Pot",
+  "description": "This brass pot is a versatile piece for your kitchen. Its metal construction ensures durability and functionality.",
+  "price": 5500,
+  "stock": 6,
+  "colors": [],
+  "sizes": [
+   "3 litre"
+  ],
+  "by": "qwen2.5-coder:14b"
+ },
+ "Drill_01": {
+  "name": "18V Cordless Drill",
+  "description": "A cordless drill and driver with an 18V lithium-ion battery and two speeds. Hang curtains, shelves and frames without calling a mistri.",
+  "price": 6200,
+  "stock": 15,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b (edited)"
+ },
+ "digital_wrist_watch": {
+  "name": "Retro Digital Wrist Watch",
+  "description": "A retro-style digital watch with a stainless-steel band, alarm, stopwatch and backlight. Light, water resistant and easy to read.",
+  "price": 2400,
+  "stock": 20,
+  "colors": [
+   "Silver"
+  ],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b (edited)"
+ },
+ "potted_plant_04": {
+  "name": "Zebra Haworthia Succulent",
+  "description": "A striped zebra haworthia succulent in a white ceramic pot. It needs water only every two to three weeks, so it is perfect for a desk or a sunny windowsill.",
+  "price": 600,
+  "stock": 20,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b (edited)"
+ },
+ "wooden_crate_01": {
+  "name": "Vintage Wooden Crate",
+  "description": "This vintage wooden crate adds a rustic charm to your home. Perfect for storage, decor, or as a unique gift.",
+  "price": 6500,
+  "stock": 10,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "vintage_binocular": {
+  "name": "Leather Binoculars",
+  "description": "These vintage leather binoculars offer a classic optical experience. Perfect for bird watching, travel, or simply enjoying the view.",
+  "price": 4500,
+  "stock": 5,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "carved_wooden_plate": {
+  "name": "Antique Wooden Plate",
+  "description": "A beautifully carved wooden plate, perfect for serving dishes or as a decorative piece. Handmade with care, it adds a touch of elegance to your dining table.",
+  "price": 1400,
+  "stock": 15,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "planter_box_01": {
+  "name": "Wooden Planter Box",
+  "description": "This farmhouse-style wooden planter box is ideal for outdoor gardening. Its rustic design complements any garden setting and is easy to maintain.",
+  "price": 2500,
+  "stock": 8,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "steel_frame_shelves_03": {
+  "name": "Steel Frame Shelves",
+  "description": "Elegant steel frame shelves for modern storage solutions. Perfect for displaying books, decorative items, or organizing your home office.",
+  "price": 12500,
+  "stock": 4,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "handsaw_wood": {
+  "name": "Wooden Handsaw",
+  "description": "A durable wooden handsaw, perfect for woodworking projects. Its worn look adds character and functionality to any workshop.",
+  "price": 800,
+  "stock": 25,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "portable_cassette_player": {
+  "name": "Vintage Cassette Player",
+  "description": "This portable cassette player brings back the retro sound of the 80s and 90s. Ideal for nostalgic listening or as a unique decorative piece.",
+  "price": 3500,
+  "stock": 7,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "jug_01": {
+  "name": "Milk Jug",
+  "description": "A classic white milk jug with a vintage look. Perfect for serving milk, tea, or as a decorative vase in your kitchen.",
+  "price": 1200,
+  "stock": 18,
+  "colors": [],
+  "sizes": [],
+  "by": "qwen2.5-coder:14b"
+ },
+ "screwdrivers_02": {
+  "name": "Screwdriver Set (2)",
+  "description": "One flat and one Phillips screwdriver with comfortable wooden handles.",
+  "price": 450,
+  "stock": 40,
+  "colors": [],
+  "sizes": [],
+  "by": "reference",
+  "why": "description"
  }
 }

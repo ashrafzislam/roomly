@@ -24,6 +24,9 @@ const info = JSON.parse(readFileSync(INFO, 'utf8'));
 const lo = (p) => Math.round((p * 0.75) / 100) * 100;
 const hi = (p) => Math.round((p * 1.3) / 100) * 100;
 
+// real brand names must not appear in our listings
+const BRANDS = /\b(casio|rolex|seiko|ikea|nike|adidas|puma|sony|samsung|apple|philips|bosch|makita|dewalt|stanley|black ?& ?decker|leica|nikon|canon|kodak|polaroid|zippo|walkman|thermos|pyrex|tupperware|le creuset|singer|hatil|otobi|regal)\b/i;
+
 const SYSTEM = 'You write product listings for an online furniture and home shop in Bangladesh. Answer with JSON only.';
 
 function line(ref) {
@@ -39,7 +42,7 @@ function promptFor(refs) {
     ...refs.map(line),
     '',
     'Return JSON: {"products": [{"id": same id, "name": 2-5 words, no numbers or codes, all names different,',
-    ' "description": 2-3 plain sentences about look, material and how to use it at home (do not start with "Elevate", "Introducing" or "Discover"),',
+    ' "description": 2-3 plain sentences about look, material and how to use it at home (do not start with "Elevate", "Introducing" or "Discover"; no brand names),',
     ' "price": whole BDT number inside the fair price range, "stock": 1-40, fewer for big furniture}]}',
   ].join('\n');
 }
@@ -57,6 +60,7 @@ function validate(j, ref, used) {
   if (sentences < 2 || sentences > 3 || description.length < 70 || description.length > 420) errors.push('description');
   if (/polyhaven|poly haven|3d model|cc0|render/i.test(description)) errors.push('mentions source');
   if (/^(elevate|introducing|discover)\b/i.test(description)) errors.push('stock opener');
+  if (BRANDS.test(name) || BRANDS.test(description)) errors.push('brand name');
   const price = Math.round(Number(j?.price) / 50) * 50;
   if (!(price >= lo(ref.price) && price <= hi(ref.price))) errors.push(`price ${j?.price}`);
   const stock = Math.round(Number(j?.stock));

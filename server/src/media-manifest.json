@@ -398,5 +398,365 @@
    463
   ],
   "source": "khronos:Lantern"
+ },
+ "vintage-wooden-day-bed": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-wooden-day-bed.glb",
+  "size": 458992,
+  "dims": [
+   197,
+   113,
+   85
+  ],
+  "source": "vintage_day_bed"
+ },
+ "vintage-wooden-drawer": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-wooden-drawer.glb",
+  "size": 299460,
+  "dims": [
+   172,
+   109,
+   101
+  ],
+  "source": "vintage_wooden_drawer_01"
+ },
+ "ornate-chandelier": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ornate-chandelier.glb",
+  "size": 418412,
+  "dims": [
+   75,
+   80,
+   82
+  ],
+  "source": "Chandelier_01"
+ },
+ "elegant-chandelier": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/elegant-chandelier.glb",
+  "size": 498264,
+  "dims": [
+   78,
+   104,
+   79
+  ],
+  "source": "Chandelier_03"
+ },
+ "antique-metal-lantern": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/antique-metal-lantern.glb",
+  "size": 514084,
+  "dims": [
+   12,
+   29,
+   10
+  ],
+  "source": "Lantern_01"
+ },
+ "brass-diya-lantern": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/brass-diya-lantern.glb",
+  "size": 294564,
+  "dims": [
+   12,
+   38,
+   12
+  ],
+  "source": "brass_diya_lantern"
+ },
+ "ornate-brass-candleholders": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ornate-brass-candleholders.glb",
+  "size": 1905300,
+  "dims": [
+   105,
+   84,
+   36
+  ],
+  "source": "brass_candleholders"
+ },
+ "chinese-ornate-chandelier": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/chinese-ornate-chandelier.glb",
+  "size": 349380,
+  "dims": [
+   88,
+   75,
+   88
+  ],
+  "source": "chinese_chandelier"
+ },
+ "industrial-desk-lamp": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/industrial-desk-lamp.glb",
+  "size": 502116,
+  "dims": [
+   20,
+   89,
+   61
+  ],
+  "source": "desk_lamp_arm_01"
+ },
+ "industrial-pipe-lamp": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/industrial-pipe-lamp.glb",
+  "size": 346068,
+  "dims": [
+   18,
+   36,
+   26
+  ],
+  "source": "industrial_pipe_lamp"
+ },
+ "vintage-brass-goblets": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-brass-goblets.glb",
+  "size": 646592,
+  "dims": [
+   45,
+   27,
+   30
+  ],
+  "source": "brass_goblets"
+ },
+ "antique-ceramic-vase": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/antique-ceramic-vase.glb",
+  "size": 177072,
+  "dims": [
+   26,
+   44,
+   26
+  ],
+  "source": "antique_ceramic_vase_01"
+ },
+ "outdoor-wicker-basket": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/outdoor-wicker-basket.glb",
+  "size": 473684,
+  "dims": [
+   38,
+   12,
+   30
+  ],
+  "source": "wicker_basket_01"
+ },
+ "magnifying-glass": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/magnifying-glass.glb",
+  "size": 120012,
+  "dims": [
+   13,
+   27,
+   3
+  ],
+  "source": "magnifying_glass_01"
+ },
+ "retro-digital-wrist-watch": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/retro-digital-wrist-watch.glb",
+  "size": 336068,
+  "dims": [
+   4,
+   1,
+   22
+  ],
+  "source": "digital_wrist_watch"
+ },
+ "old-brass-pan": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/old-brass-pan.glb",
+  "size": 182680,
+  "dims": [
+   19,
+   5,
+   45
+  ],
+  "source": "brass_pan_01"
+ },
+ "ornate-brass-vase": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ornate-brass-vase.glb",
+  "size": 183312,
+  "dims": [
+   8,
+   20,
+   8
+  ],
+  "source": "brass_vase_03"
+ },
+ "handwoven-wicker-basket": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/handwoven-wicker-basket.glb",
+  "size": 631268,
+  "dims": [
+   35,
+   20,
+   25
+  ],
+  "source": "wicker_basket_02"
+ },
+ "compact-measuring-tape": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/compact-measuring-tape.glb",
+  "size": 173552,
+  "dims": [
+   4,
+   7,
+   17
+  ],
+  "source": "measuring_tape_01"
+ },
+ "vintage-camera": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-camera.glb",
+  "size": 929992,
+  "dims": [
+   21,
+   8,
+   26
+  ],
+  "source": "Camera_01"
+ },
+ "brass-cooking-pot": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/brass-cooking-pot.glb",
+  "size": 168708,
+  "dims": [
+   30,
+   29,
+   30
+  ],
+  "source": "brass_pot_01"
+ },
+ "modern-ceramic-vase": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/modern-ceramic-vase.glb",
+  "size": 102108,
+  "dims": [
+   20,
+   40,
+   20
+  ],
+  "source": "ceramic_vase_01"
+ },
+ "vintage-wooden-crate": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-wooden-crate.glb",
+  "size": 322376,
+  "dims": [
+   83,
+   35,
+   41
+  ],
+  "source": "wooden_crate_01"
+ },
+ "screwdriver-set-2": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/screwdriver-set-2.glb",
+  "size": 318032,
+  "dims": [
+   10,
+   3,
+   27
+  ],
+  "source": "screwdrivers_02"
+ },
+ "leather-binoculars": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/leather-binoculars.glb",
+  "size": 477544,
+  "dims": [
+   19,
+   7,
+   20
+  ],
+  "source": "vintage_binocular"
+ },
+ "antique-wooden-plate": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/antique-wooden-plate.glb",
+  "size": 163188,
+  "dims": [
+   27,
+   4,
+   27
+  ],
+  "source": "carved_wooden_plate"
+ },
+ "bronze-whale-statue": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/bronze-whale-statue.glb",
+  "size": 351680,
+  "dims": [
+   93,
+   107,
+   137
+  ],
+  "source": "bronze_whale_statue"
+ },
+ "wooden-planter-box": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/wooden-planter-box.glb",
+  "size": 349824,
+  "dims": [
+   91,
+   42,
+   41
+  ],
+  "source": "planter_box_01"
+ },
+ "steel-frame-shelves": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/steel-frame-shelves.glb",
+  "size": 395020,
+  "dims": [
+   235,
+   231,
+   72
+  ],
+  "source": "steel_frame_shelves_03"
+ },
+ "wooden-handsaw": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/wooden-handsaw.glb",
+  "size": 459336,
+  "dims": [
+   4,
+   17,
+   63
+  ],
+  "source": "handsaw_wood"
+ },
+ "vintage-cassette-player": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-cassette-player.glb",
+  "size": 418900,
+  "dims": [
+   17,
+   13,
+   4
+  ],
+  "source": "portable_cassette_player"
+ },
+ "milk-jug": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/milk-jug.glb",
+  "size": 124940,
+  "dims": [
+   28,
+   21,
+   17
+  ],
+  "source": "jug_01"
+ },
+ "zebra-haworthia-succulent": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/cactus-potted-plant.glb",
+  "size": 399032,
+  "dims": [
+   17,
+   27,
+   18
+  ],
+  "source": "potted_plant_04"
+ },
+ "18v-cordless-drill": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/powerful-metal-drill.glb",
+  "size": 202492,
+  "dims": [
+   18,
+   19,
+   5
+  ],
+  "source": "Drill_01"
+ },
+ "ficus-plant-in-terracotta-pot": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/terracotta-pot-plant.glb",
+  "size": 1626900,
+  "dims": [
+   59,
+   134,
+   63
+  ],
+  "source": "potted_plant_01"
+ },
+ "syngonium-in-clay-pot": {
+  "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/leafy-pot-plant.glb",
+  "size": 888380,
+  "dims": [
+   70,
+   84,
+   66
+  ],
+  "source": "potted_plant_02"
  }
 }

@@ -393,9 +393,11 @@ label.check input { width: 20px; min-height: 20px; height: 20px; margin: 0; acce
 .search-input { flex: 1; max-width: 480px; background: var(--card); border-color: transparent; }
 .sort-select { width: auto; min-width: 200px; margin-left: auto; }
 .price-row { align-items: center; flex-wrap: wrap; gap: var(--s-2); }
-.price-label { font-size: var(--fs-sm); font-weight: 600; color: var(--text-2); }
+.price-label { font-size: var(--fs-sm); font-weight: 600; color: var(--text-2); white-space: nowrap; }
+.price-label small { font-weight: 500; }
 .filter-row .price-input { width: 130px; padding: 10px 14px; background: var(--card); border-color: transparent; -moz-appearance: textfield; }
 .price-input::-webkit-outer-spin-button, .price-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.link-btn { background: none; border: none; padding: 0; font: inherit; color: var(--text); text-decoration: underline; cursor: pointer; }
 .chip-count { font-size: 0.78em; opacity: 0.6; margin-left: 2px; }
 .load-more { display: flex; flex-direction: column; align-items: center; gap: var(--s-3); margin-top: var(--s-6); }
 

@@ -42,6 +42,7 @@ export default function Shop() {
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState('');
   const request = useRef(0);
+  const chipsRef = useRef(null);
 
   function update(changes) {
     const next = new URLSearchParams(params);
@@ -96,6 +97,13 @@ export default function Shop() {
     setParams(new URLSearchParams(), { replace: true });
   }
 
+  // scroll the selected category chip into view (e.g. when the page opens with ?category=Kitchen)
+  useEffect(() => {
+    const row = chipsRef.current;
+    const chip = row?.querySelector('.chip.active');
+    if (row && chip) row.scrollTo({ left: chip.offsetLeft - row.offsetLeft - 16, behavior: 'smooth' });
+  }, [category, categories]);
+
   const totalAll = categories.reduce((s, c) => s + c.count, 0);
   const { items, total, priceRange } = result;
   const filtered = q || min || max || category !== 'All';
@@ -107,6 +115,7 @@ export default function Shop() {
         <p className="muted" aria-live="polite">
           {loading ? 'Loading…' : `${total} ${total === 1 ? 'product' : 'products'}`}
           {category !== 'All' && ` in ${category}`}
+          {filtered && <> · <button className="link-btn" onClick={clearAll}>Clear filters</button></>}
         </p>
       </div>
 
@@ -125,21 +134,22 @@ export default function Shop() {
           </select>
         </div>
         <div className="filter-row price-row">
-          <span className="price-label">Price ৳</span>
+          <span className="price-label">
+            Price ৳{priceRange.max > 0 && <small className="muted"> ({priceRange.min.toLocaleString('en-IN')}–{priceRange.max.toLocaleString('en-IN')})</small>}
+          </span>
           <input
             type="number" inputMode="numeric" min="0" className="price-input" aria-label="Minimum price"
-            placeholder={priceRange.min ? `Min ${priceRange.min}` : 'Min'}
+            placeholder="Min"
             value={minInput} onChange={(e) => setMinInput(e.target.value)}
           />
           <span aria-hidden="true">–</span>
           <input
             type="number" inputMode="numeric" min="0" className="price-input" aria-label="Maximum price"
-            placeholder={priceRange.max ? `Max ${priceRange.max}` : 'Max'}
+            placeholder="Max"
             value={maxInput} onChange={(e) => setMaxInput(e.target.value)}
           />
-          {filtered && <button className="btn ghost small" onClick={clearAll}>Clear all</button>}
         </div>
-        <div className="chips scroll-x" role="group" aria-label="Categories">
+        <div className="chips scroll-x" role="group" aria-label="Categories" ref={chipsRef}>
           {[{ name: 'All', count: totalAll }, ...categories].map((c) => (
             <button
               key={c.name}
