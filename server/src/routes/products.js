@@ -108,7 +108,11 @@ router.put('/:id', requireAuth, requireSeller, async (req, res) => {
       product.set('media.thumb', undefined);
       product.set('media.gallery', []);
     }
-    if (data.modelUrl !== undefined && data.modelUrl !== product.modelUrl) product.set('media.model', undefined);
+    if (data.modelUrl !== undefined && data.modelUrl !== product.modelUrl) {
+      product.set('media.model', undefined);
+      product.set('arModelUrl', '');
+      product.set('iosModelUrl', '');
+    }
     product.set(data);
     await product.save();
     res.json(product);

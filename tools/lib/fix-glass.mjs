@@ -5,7 +5,7 @@
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
-import sharp from 'sharp';
+import { alphaMin } from './alpha.mjs';
 
 const GLASS = /glass|lens/i;
 
@@ -20,11 +20,8 @@ export async function fixGlass(file) {
     if (m.getExtension('KHR_materials_transmission')) continue;
     const tex = m.getBaseColorTexture();
     if (tex) {
-      const meta = await sharp(Buffer.from(tex.getImage())).metadata().catch(() => ({}));
-      if (meta.hasAlpha) {
-        const { data } = await sharp(Buffer.from(tex.getImage())).extractChannel('alpha').stats().then((s) => ({ data: s })).catch(() => ({}));
-        if (data && data.channels?.[0]?.min < 250) continue; // the texture really is see-through
-      }
+      const min = await alphaMin(Buffer.from(tex.getImage())).catch(() => 255);
+      if (min < 250) continue; // the texture really is see-through
     }
     m.setBaseColorTexture(null);
     m.setBaseColorFactor([0.92, 0.95, 1, 0.14]);

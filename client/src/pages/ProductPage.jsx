@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { api, taka, getShop, SHOP_DEFAULTS } from '../api.js';
 import { useCart } from '../context/CartContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import ModelViewer from '../components/ModelViewer.jsx';
+import ArButton from '../components/ArButton.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { CubeIcon } from '../components/Icons.jsx';
 import { galleryOf, modelSrc, photoSrc } from '../media.js';
@@ -38,6 +39,8 @@ export default function ProductPage() {
   const [qty, setQty] = useState(1);
   const [view, setView] = useState('3d'); // '3d' or the index of a gallery photo
   const [shop, setShop] = useState(SHOP_DEFAULTS);
+  const mvRef = useRef(null);
+  const [arActive, setArActive] = useState(false); // viewer switched to the AR-friendly .glb
 
   useEffect(() => { getShop().then(setShop); }, []);
 
@@ -46,6 +49,7 @@ export default function ProductPage() {
     setRelated([]);
     setError('');
     setQty(1);
+    setArActive(false);
     api(`/products/${id}`)
       .then((p) => {
         setProduct(p);
@@ -109,7 +113,9 @@ export default function ProductPage() {
               {view === '3d' && modelSrc(product) ? (
                 <>
                   <ModelViewer
-                    src={modelSrc(product)}
+                    elRef={mvRef}
+                    src={arActive && product.arModelUrl ? product.arModelUrl : modelSrc(product)}
+                    ios-src={product.iosModelUrl || undefined}
                     poster={photoSrc(product)}
                     alt={product.name}
                     camera-controls
@@ -123,7 +129,9 @@ export default function ProductPage() {
                     touch-action="pan-y"
                     style={{ width: '100%', height: '100%' }}
                   >
-                    <button slot="ar-button" className="btn accent small ar-btn">📱 View in your room</button>
+                    {/* hides model-viewer's own AR button; ArButton below starts AR and explains when it can't */}
+                    <span slot="ar-button" hidden />
+                    <ArButton mvRef={mvRef} arSrc={product.arModelUrl} arActive={arActive} switchToArSrc={() => setArActive(true)} />
                   </ModelViewer>
                   <small className="hint">Drag to rotate · Pinch or scroll to zoom</small>
                 </>

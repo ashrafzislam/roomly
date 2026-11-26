@@ -58,6 +58,8 @@ async function run() {
       dimensions: m.dims ? `${m.dims.join(' × ')} cm (W × D × H)` : '',
       image: photo,
       modelUrl: m.model,
+      arModelUrl: m.arModel || '',
+      iosModelUrl: m.iosModel || '',
       media: {
         model: m.model,
         photo,

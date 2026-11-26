@@ -12,6 +12,11 @@ const productSchema = new mongoose.Schema(
     sizes: [{ type: String }],
     image: { type: String, default: '' }, // thumbnail image URL
     modelUrl: { type: String, default: '' }, // .glb 3D model URL
+    // AR copies of the model ("View in your room"): a plain .glb for Android Scene Viewer (no meshopt, no WebP)
+    // and a .usdz for iPhone Quick Look. Made by tools/ar-models.mjs and tools/usdz-models.mjs.
+    // Cleared when the seller changes modelUrl, so AR never shows an old model.
+    arModelUrl: { type: String, default: '' },
+    iosModelUrl: { type: String, default: '' },
     featured: { type: Boolean, default: false }, // shown on the home page (keep these models small)
     dimensions: { type: String, default: '' }, // e.g. "85 × 77 × 107 cm (W × D × H)"
     // Optimised files served by the website itself (compressed .glb + studio photos rendered from it).

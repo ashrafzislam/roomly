@@ -425,7 +425,12 @@ label.check input { width: 20px; min-height: 20px; height: 20px; margin: 0; acce
 .view-toggle button { display: inline-flex; align-items: center; gap: 6px; border: none; background: transparent; color: var(--text-2); font: inherit; font-size: var(--fs-sm); font-weight: 600; padding: 6px 14px; min-height: 36px; border-radius: 999px; cursor: pointer; }
 .view-toggle button.active { background: var(--text); color: #fff; }
 .hint { position: absolute; bottom: var(--s-4); left: 50%; transform: translateX(-50%); padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.75); color: var(--text-2); pointer-events: none; font-size: var(--fs-xs); font-weight: 500; white-space: nowrap; }
-.ar-btn { position: absolute; bottom: 52px; left: 50%; transform: translateX(-50%); }
+/* centred with margins, not transform: .btn:hover sets transform, which made the button jump after a tap */
+.ar-btn { position: absolute; bottom: 52px; left: 0; right: 0; width: max-content; margin: 0 auto; white-space: nowrap; }
+.ar-btn:disabled { opacity: 0.75; cursor: progress; }
+.ar-msg { position: absolute; left: 12px; right: 12px; bottom: 100px; display: flex; gap: 8px; align-items: flex-start; padding: 12px 8px 12px 14px; background: #fff; border-radius: var(--radius-sm); box-shadow: var(--shadow-soft); font-size: var(--fs-sm); line-height: 1.45; color: var(--text); z-index: 2; }
+.ar-msg p { margin: 0; flex: 1; }
+.ar-msg-close { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; font-size: 1.3rem; line-height: 1; cursor: pointer; color: var(--text-2); }
 .details { display: flex; flex-direction: column; gap: var(--s-3); padding-top: var(--s-2); }
 .details h1 { font-size: clamp(36px, 4.5vw, 64px); }
 .details .muted { color: var(--text-2); }

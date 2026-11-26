@@ -62,6 +62,9 @@ Run `npm install` in `tools/` once. Uses your installed Chrome (no browser downl
 | `node catalog-copy.mjs 0 30` | Drafts names, descriptions, prices and stock with Ollama (`qwen2.5-coder:14b`, ~12 products per call), validates them, saves `server/src/catalog-copy.json` |
 | `node polyhaven.mjs 0 30` | Poly Haven API → 1k glTF → .glb (WebP ≤1024 px + meshopt, < 3 MB) → 2 studio photos (1200/600 px WebP) → model uploaded to Vercel Blob (`server/src/media-manifest.json`) |
 | `node khronos.mjs` | Same for the kept Khronos sample products |
+| `node ar-models.mjs` | AR copy of each model for Android Scene Viewer: no meshopt/quantization, JPEG (PNG if see-through) textures ≤1024 px, validated → Blob `models/ar/` (`arModel` in the manifest, `arModelUrl` in the database) |
+| `node usdz-models.mjs` | iPhone Quick Look file: runs model-viewer's own USDZ export on the AR copy in headless Chrome → Blob `models/usdz/` (`iosModel` → `iosModelUrl`). Run after `ar-models.mjs` |
+| `node ar-check.mjs <site> slug1 slug2` | Checks AR for those products: files online with the right type/CORS/contents, the Android Scene Viewer intent (emulated), and the "doesn't support AR" message |
 | `node credits-models.mjs` | Writes the model credits (CREDITS.md and `client/public/model-credits.json` for /credits) |
 | `node process-photos.mjs` | Builds the banner/category photos in `client/public/images` from `tools/photos.json` |
 | `BASE=http://localhost:5173 node screenshots.mjs` | End-to-end test and screenshots into `/screenshots` (places a test order: run `npm run seed:clean` afterwards) |

@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { loadModelViewer, STUDIO_HDRI } from '../lib3d.js';
 
-export default function ModelViewer({ onLoad, children, ...props }) {
+// elRef (optional) receives the <model-viewer> element, e.g. to call activateAR()
+export default function ModelViewer({ onLoad, elRef, children, ...props }) {
   const ref = useRef(null);
   const [ready, setReady] = useState(() => !!window.customElements?.get('model-viewer'));
 
@@ -27,7 +28,7 @@ export default function ModelViewer({ onLoad, children, ...props }) {
   }
   return (
     // same studio HDRI as the product photos, so the 3D view matches the photo
-    <model-viewer ref={ref} environment-image={STUDIO_HDRI} tone-mapping="neutral" {...props}>
+    <model-viewer ref={(el) => { ref.current = el; if (elRef) elRef.current = el; }} environment-image={STUDIO_HDRI} tone-mapping="neutral" {...props}>
       {children}
     </model-viewer>
   );

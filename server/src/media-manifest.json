@@ -7,7 +7,11 @@
    107,
    77
   ],
-  "source": "ArmChair_01"
+  "source": "ArmChair_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/gothic-victorian-arm-chair.glb",
+  "arSize": 613908,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/gothic-victorian-arm-chair.usdz",
+  "iosSize": 953618
  },
  "gothic-vintage-console": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/gothic-vintage-console.glb",
@@ -17,7 +21,11 @@
    95,
    59
   ],
-  "source": "ClassicConsole_01"
+  "source": "ClassicConsole_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/gothic-vintage-console.glb",
+  "arSize": 586784,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/gothic-vintage-console.usdz",
+  "iosSize": 1071520
  },
  "gothic-wooden-bed": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/gothic-wooden-bed.glb",
@@ -27,7 +35,11 @@
    153,
    204
   ],
-  "source": "GothicBed_01"
+  "source": "GothicBed_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/gothic-wooden-bed.glb",
+  "arSize": 1010756,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/gothic-wooden-bed.usdz",
+  "iosSize": 2438225
  },
  "gothic-wood-cabinet": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/gothic-wood-cabinet.glb",
@@ -37,7 +49,11 @@
    236,
    112
   ],
-  "source": "GothicCabinet_01"
+  "source": "GothicCabinet_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/gothic-wood-cabinet.glb",
+  "arSize": 869132,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/gothic-wood-cabinet.usdz",
+  "iosSize": 1930425
  },
  "gothic-green-chair": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/gothic-green-chair.glb",
@@ -47,7 +63,11 @@
    106,
    66
   ],
-  "source": "GreenChair_01"
+  "source": "GreenChair_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/gothic-green-chair.glb",
+  "arSize": 465276,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/gothic-green-chair.usdz",
+  "iosSize": 715513
  },
  "leather-ottoman": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/leather-ottoman.glb",
@@ -57,7 +77,11 @@
    62,
    62
   ],
-  "source": "Ottoman_01"
+  "source": "Ottoman_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/leather-ottoman.glb",
+  "arSize": 455808,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/leather-ottoman.usdz",
+  "iosSize": 700652
  },
  "vintage-wooden-rocking-chair": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-wooden-rocking-chair.glb",
@@ -67,7 +91,11 @@
    99,
    83
   ],
-  "source": "Rockingchair_01"
+  "source": "Rockingchair_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/vintage-wooden-rocking-chair.glb",
+  "arSize": 649716,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/vintage-wooden-rocking-chair.usdz",
+  "iosSize": 1458074
  },
  "rococo-three-seater-sofa": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/rococo-three-seater-sofa.glb",
@@ -77,7 +105,11 @@
    80,
    66
   ],
-  "source": "Sofa_01"
+  "source": "Sofa_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/rococo-three-seater-sofa.glb",
+  "arSize": 371560,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/rococo-three-seater-sofa.usdz",
+  "iosSize": 608139
  },
  "classic-wooden-bar-chair": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/classic-wooden-bar-chair.glb",
@@ -87,7 +119,11 @@
    75,
    49
   ],
-  "source": "bar_chair_round_01"
+  "source": "bar_chair_round_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/classic-wooden-bar-chair.glb",
+  "arSize": 1399600,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/classic-wooden-bar-chair.usdz",
+  "iosSize": 3675467
  },
  "elegant-chinese-armchair": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/elegant-chinese-armchair.glb",
@@ -97,7 +133,11 @@
    159,
    79
   ],
-  "source": "chinese_armchair"
+  "source": "chinese_armchair",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/elegant-chinese-armchair.glb",
+  "arSize": 414388,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/elegant-chinese-armchair.usdz",
+  "iosSize": 590875
  },
  "oriental-display-cabinet": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/oriental-display-cabinet.glb",
@@ -107,7 +147,11 @@
    287,
    55
   ],
-  "source": "chinese_cabinet"
+  "source": "chinese_cabinet",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/oriental-display-cabinet.glb",
+  "arSize": 856168,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/oriental-display-cabinet.usdz",
+  "iosSize": 1897360
  },
  "elegant-chinese-commode": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/elegant-chinese-commode.glb",
@@ -117,7 +161,11 @@
    202,
    117
   ],
-  "source": "chinese_commode"
+  "source": "chinese_commode",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/elegant-chinese-commode.glb",
+  "arSize": 545920,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/elegant-chinese-commode.usdz",
+  "iosSize": 959224
  },
  "embroidered-folding-room-divider": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/embroidered-folding-room-divider.glb",
@@ -127,7 +175,11 @@
    160,
    38
   ],
-  "source": "chinese_screen_panels"
+  "source": "chinese_screen_panels",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/embroidered-folding-room-divider.glb",
+  "arSize": 370080,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/embroidered-folding-room-divider.usdz",
+  "iosSize": 447145
  },
  "wooden-daybed-settee": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/wooden-daybed-settee.glb",
@@ -137,7 +189,11 @@
    86,
    97
   ],
-  "source": "chinese_sofa"
+  "source": "chinese_sofa",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/wooden-daybed-settee.glb",
+  "arSize": 331752,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/wooden-daybed-settee.usdz",
+  "iosSize": 395598
  },
  "ornate-chinese-tea-table": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ornate-chinese-tea-table.glb",
@@ -147,7 +203,11 @@
    50,
    84
   ],
-  "source": "chinese_tea_table"
+  "source": "chinese_tea_table",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/ornate-chinese-tea-table.glb",
+  "arSize": 309480,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/ornate-chinese-tea-table.usdz",
+  "iosSize": 479122
  },
  "modern-marble-coffee-table": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/modern-marble-coffee-table.glb",
@@ -157,7 +217,11 @@
    49,
    130
   ],
-  "source": "coffee_table_round_01"
+  "source": "coffee_table_round_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/modern-marble-coffee-table.glb",
+  "arSize": 348508,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/modern-marble-coffee-table.usdz",
+  "iosSize": 623607
  },
  "elegant-leather-dining-chair": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/elegant-leather-dining-chair.glb",
@@ -167,7 +231,11 @@
    97,
    58
   ],
-  "source": "dining_chair_02"
+  "source": "dining_chair_02",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/elegant-leather-dining-chair.glb",
+  "arSize": 677712,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/elegant-leather-dining-chair.usdz",
+  "iosSize": 1649155
  },
  "modern-drawer-cabinet": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/modern-drawer-cabinet.glb",
@@ -177,7 +245,11 @@
    188,
    49
   ],
-  "source": "drawer_cabinet"
+  "source": "drawer_cabinet",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/modern-drawer-cabinet.glb",
+  "arSize": 692944,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/modern-drawer-cabinet.usdz",
+  "iosSize": 1714294
  },
  "mid-century-swivel-lounge-chair": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/mid-century-swivel-lounge-chair.glb",
@@ -187,7 +259,11 @@
    117,
    119
   ],
-  "source": "mid_century_lounge_chair"
+  "source": "mid_century_lounge_chair",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/mid-century-swivel-lounge-chair.glb",
+  "arSize": 489808,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/mid-century-swivel-lounge-chair.usdz",
+  "iosSize": 853105
  },
  "elegant-wooden-arm-chair": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/elegant-wooden-arm-chair.glb",
@@ -197,7 +273,11 @@
    102,
    99
   ],
-  "source": "modern_arm_chair_01"
+  "source": "modern_arm_chair_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/elegant-wooden-arm-chair.glb",
+  "arSize": 632808,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/elegant-wooden-arm-chair.usdz",
+  "iosSize": 1064927
  },
  "contemporary-stone-coffee-table": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/contemporary-stone-coffee-table.glb",
@@ -207,7 +287,11 @@
    39,
    120
   ],
-  "source": "modern_coffee_table_01"
+  "source": "modern_coffee_table_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/contemporary-stone-coffee-table.glb",
+  "arSize": 317560,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/contemporary-stone-coffee-table.usdz",
+  "iosSize": 615860
  },
  "modern-rectangular-coffee-table": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/modern-rectangular-coffee-table.glb",
@@ -217,7 +301,11 @@
    37,
    120
   ],
-  "source": "modern_coffee_table_02"
+  "source": "modern_coffee_table_02",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/modern-rectangular-coffee-table.glb",
+  "arSize": 1176532,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/modern-rectangular-coffee-table.usdz",
+  "iosSize": 3025532
  },
  "modern-wooden-cabinet": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/modern-wooden-cabinet.glb",
@@ -227,7 +315,11 @@
    68,
    52
   ],
-  "source": "modern_wooden_cabinet"
+  "source": "modern_wooden_cabinet",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/modern-wooden-cabinet.glb",
+  "arSize": 1286468,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/modern-wooden-cabinet.usdz",
+  "iosSize": 3556261
  },
  "vintage-wooden-nightstand": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-wooden-nightstand.glb",
@@ -237,7 +329,11 @@
    62,
    51
   ],
-  "source": "painted_wooden_nightstand"
+  "source": "painted_wooden_nightstand",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/vintage-wooden-nightstand.glb",
+  "arSize": 396216,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/vintage-wooden-nightstand.usdz",
+  "iosSize": 437571
  },
  "vintage-dark-round-wooden-table": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-dark-round-wooden-table.glb",
@@ -247,7 +343,11 @@
    101,
    140
   ],
-  "source": "round_wooden_table_01"
+  "source": "round_wooden_table_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/vintage-dark-round-wooden-table.glb",
+  "arSize": 426800,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/vintage-dark-round-wooden-table.usdz",
+  "iosSize": 924756
  },
  "minimalist-wooden-side-table": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/minimalist-wooden-side-table.glb",
@@ -257,7 +357,11 @@
    55,
    45
   ],
-  "source": "side_table_01"
+  "source": "side_table_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/minimalist-wooden-side-table.glb",
+  "arSize": 368488,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/minimalist-wooden-side-table.usdz",
+  "iosSize": 601616
  },
  "rustic-vintage-side-table": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/rustic-vintage-side-table.glb",
@@ -267,7 +371,11 @@
    76,
    38
   ],
-  "source": "side_table_tall_01"
+  "source": "side_table_tall_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/rustic-vintage-side-table.glb",
+  "arSize": 393404,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/rustic-vintage-side-table.usdz",
+  "iosSize": 759538
  },
  "leather-sofa": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/leather-sofa.glb",
@@ -277,7 +385,11 @@
    71,
    82
   ],
-  "source": "sofa_02"
+  "source": "sofa_02",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/leather-sofa.glb",
+  "arSize": 314572,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/leather-sofa.usdz",
+  "iosSize": 478938
  },
  "classic-carved-fabric-sofa": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/classic-carved-fabric-sofa.glb",
@@ -287,7 +399,11 @@
    112,
    92
   ],
-  "source": "sofa_03"
+  "source": "sofa_03",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/classic-carved-fabric-sofa.glb",
+  "arSize": 543528,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/classic-carved-fabric-sofa.usdz",
+  "iosSize": 1044981
  },
  "rustic-vintage-cabinet": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/rustic-vintage-cabinet.glb",
@@ -297,7 +413,11 @@
    224,
    67
   ],
-  "source": "vintage_cabinet_01"
+  "source": "vintage_cabinet_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/rustic-vintage-cabinet.glb",
+  "arSize": 2027612,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/rustic-vintage-cabinet.usdz",
+  "iosSize": 4754479
  },
  "urban-runner-sneaker": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/urban-runner-sneaker.glb",
@@ -307,7 +427,11 @@
    15,
    12
   ],
-  "source": "khronos:MaterialsVariantsShoe"
+  "source": "khronos:MaterialsVariantsShoe",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/urban-runner-sneaker.glb",
+  "arSize": 865652,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/urban-runner-sneaker.usdz",
+  "iosSize": 2051853
  },
  "chronograph-steel-watch": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/chronograph-steel-watch.glb",
@@ -317,7 +441,11 @@
    582,
    618
   ],
-  "source": "khronos:ChronographWatch"
+  "source": "khronos:ChronographWatch",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/chronograph-steel-watch.glb",
+  "arSize": 4461188,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/chronograph-steel-watch.usdz",
+  "iosSize": 12782687
  },
  "classic-sunglasses": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/classic-sunglasses.glb",
@@ -327,7 +455,11 @@
    6,
    16
   ],
-  "source": "khronos:SunglassesKhronos"
+  "source": "khronos:SunglassesKhronos",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/classic-sunglasses.glb",
+  "arSize": 267080,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/classic-sunglasses.usdz",
+  "iosSize": 778105
  },
  "velvet-lounge-chair": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/velvet-lounge-chair.glb",
@@ -337,7 +469,11 @@
    69,
    57
   ],
-  "source": "khronos:SheenChair"
+  "source": "khronos:SheenChair",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/velvet-lounge-chair.glb",
+  "arSize": 1224552,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/velvet-lounge-chair.usdz",
+  "iosSize": 3452080
  },
  "glam-velvet-sofa": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/glam-velvet-sofa.glb",
@@ -347,7 +483,11 @@
    79,
    102
   ],
-  "source": "khronos:GlamVelvetSofa"
+  "source": "khronos:GlamVelvetSofa",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/glam-velvet-sofa.glb",
+  "arSize": 472484,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/glam-velvet-sofa.usdz",
+  "iosSize": 767216
  },
  "walnut-leather-sofa": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/walnut-leather-sofa.glb",
@@ -357,7 +497,11 @@
    112,
    92
   ],
-  "source": "khronos:SheenWoodLeatherSofa"
+  "source": "khronos:SheenWoodLeatherSofa",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/walnut-leather-sofa.glb",
+  "arSize": 2460092,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/walnut-leather-sofa.usdz",
+  "iosSize": 5285129
  },
  "royal-damask-armchair": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/royal-damask-armchair.glb",
@@ -367,7 +511,11 @@
    69,
    57
   ],
-  "source": "khronos:ChairDamaskPurplegold"
+  "source": "khronos:ChairDamaskPurplegold",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/royal-damask-armchair.glb",
+  "arSize": 660744,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/royal-damask-armchair.usdz",
+  "iosSize": 1314644
  },
  "industrial-barn-lamp": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/industrial-barn-lamp.glb",
@@ -377,7 +525,11 @@
    26,
    23
   ],
-  "source": "khronos:AnisotropyBarnLamp"
+  "source": "khronos:AnisotropyBarnLamp",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/industrial-barn-lamp.glb",
+  "arSize": 663564,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/industrial-barn-lamp.usdz",
+  "iosSize": 1127110
  },
  "iridescent-table-lamp": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/iridescent-table-lamp.glb",
@@ -387,7 +539,11 @@
    48,
    30
   ],
-  "source": "khronos:IridescenceLamp"
+  "source": "khronos:IridescenceLamp",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/iridescent-table-lamp.glb",
+  "arSize": 551884,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/iridescent-table-lamp.usdz",
+  "iosSize": 1403028
  },
  "vintage-street-lantern": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-street-lantern.glb",
@@ -397,7 +553,11 @@
    2566,
    463
   ],
-  "source": "khronos:Lantern"
+  "source": "khronos:Lantern",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/vintage-street-lantern.glb",
+  "arSize": 1441176,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/vintage-street-lantern.usdz",
+  "iosSize": 1973043
  },
  "ornate-chandelier": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ornate-chandelier.glb",
@@ -407,7 +567,11 @@
    80,
    82
   ],
-  "source": "Chandelier_01"
+  "source": "Chandelier_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/ornate-chandelier.glb",
+  "arSize": 1165280,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/ornate-chandelier.usdz",
+  "iosSize": 3094636
  },
  "elegant-chandelier": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/elegant-chandelier.glb",
@@ -417,7 +581,11 @@
    104,
    79
   ],
-  "source": "Chandelier_03"
+  "source": "Chandelier_03",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/elegant-chandelier.glb",
+  "arSize": 1213272,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/elegant-chandelier.usdz",
+  "iosSize": 3032065
  },
  "antique-metal-lantern": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/antique-metal-lantern.glb",
@@ -427,7 +595,11 @@
    29,
    10
   ],
-  "source": "Lantern_01"
+  "source": "Lantern_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/antique-metal-lantern.glb",
+  "arSize": 1180628,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/antique-metal-lantern.usdz",
+  "iosSize": 3003270
  },
  "brass-diya-lantern": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/brass-diya-lantern.glb",
@@ -437,7 +609,11 @@
    38,
    12
   ],
-  "source": "brass_diya_lantern"
+  "source": "brass_diya_lantern",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/brass-diya-lantern.glb",
+  "arSize": 844892,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/brass-diya-lantern.usdz",
+  "iosSize": 1818024
  },
  "ornate-brass-candleholders": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ornate-brass-candleholders.glb",
@@ -447,7 +623,11 @@
    84,
    36
   ],
-  "source": "brass_candleholders"
+  "source": "brass_candleholders",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/ornate-brass-candleholders.glb",
+  "arSize": 3076772,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/ornate-brass-candleholders.usdz",
+  "iosSize": 5568077
  },
  "industrial-pipe-lamp": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/industrial-pipe-lamp.glb",
@@ -457,7 +637,11 @@
    36,
    26
   ],
-  "source": "industrial_pipe_lamp"
+  "source": "industrial_pipe_lamp",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/industrial-pipe-lamp.glb",
+  "arSize": 602380,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/industrial-pipe-lamp.usdz",
+  "iosSize": 1138428
  },
  "vintage-brass-goblets": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-brass-goblets.glb",
@@ -467,7 +651,11 @@
    27,
    30
   ],
-  "source": "brass_goblets"
+  "source": "brass_goblets",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/vintage-brass-goblets.glb",
+  "arSize": 1185160,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/vintage-brass-goblets.usdz",
+  "iosSize": 1772743
  },
  "antique-ceramic-vase": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/antique-ceramic-vase.glb",
@@ -477,7 +665,11 @@
    44,
    26
   ],
-  "source": "antique_ceramic_vase_01"
+  "source": "antique_ceramic_vase_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/antique-ceramic-vase.glb",
+  "arSize": 416008,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/antique-ceramic-vase.usdz",
+  "iosSize": 880490
  },
  "outdoor-wicker-basket": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/outdoor-wicker-basket.glb",
@@ -487,7 +679,11 @@
    12,
    30
   ],
-  "source": "wicker_basket_01"
+  "source": "wicker_basket_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/outdoor-wicker-basket.glb",
+  "arSize": 1012092,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/outdoor-wicker-basket.usdz",
+  "iosSize": 2412390
  },
  "magnifying-glass": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/magnifying-glass.glb",
@@ -497,7 +693,11 @@
    27,
    3
   ],
-  "source": "magnifying_glass_01"
+  "source": "magnifying_glass_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/magnifying-glass.glb",
+  "arSize": 289756,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/magnifying-glass.usdz",
+  "iosSize": 608467
  },
  "retro-digital-wrist-watch": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/retro-digital-wrist-watch.glb",
@@ -507,7 +707,11 @@
    1,
    22
   ],
-  "source": "digital_wrist_watch"
+  "source": "digital_wrist_watch",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/retro-digital-wrist-watch.glb",
+  "arSize": 774708,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/retro-digital-wrist-watch.usdz",
+  "iosSize": 1645078
  },
  "old-brass-pan": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/old-brass-pan.glb",
@@ -517,7 +721,11 @@
    5,
    45
   ],
-  "source": "brass_pan_01"
+  "source": "brass_pan_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/old-brass-pan.glb",
+  "arSize": 342020,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/old-brass-pan.usdz",
+  "iosSize": 576912
  },
  "ornate-brass-vase": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ornate-brass-vase.glb",
@@ -527,7 +735,11 @@
    20,
    8
   ],
-  "source": "brass_vase_03"
+  "source": "brass_vase_03",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/ornate-brass-vase.glb",
+  "arSize": 316984,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/ornate-brass-vase.usdz",
+  "iosSize": 462911
  },
  "handwoven-wicker-basket": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/handwoven-wicker-basket.glb",
@@ -537,7 +749,11 @@
    20,
    25
   ],
-  "source": "wicker_basket_02"
+  "source": "wicker_basket_02",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/handwoven-wicker-basket.glb",
+  "arSize": 1015940,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/handwoven-wicker-basket.usdz",
+  "iosSize": 1979548
  },
  "compact-measuring-tape": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/compact-measuring-tape.glb",
@@ -547,7 +763,11 @@
    7,
    17
   ],
-  "source": "measuring_tape_01"
+  "source": "measuring_tape_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/compact-measuring-tape.glb",
+  "arSize": 326496,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/compact-measuring-tape.usdz",
+  "iosSize": 512239
  },
  "vintage-camera": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-camera.glb",
@@ -557,7 +777,11 @@
    8,
    26
   ],
-  "source": "Camera_01"
+  "source": "Camera_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/vintage-camera.glb",
+  "arSize": 1906244,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/vintage-camera.usdz",
+  "iosSize": 3616475
  },
  "brass-cooking-pot": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/brass-cooking-pot.glb",
@@ -567,7 +791,11 @@
    29,
    30
   ],
-  "source": "brass_pot_01"
+  "source": "brass_pot_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/brass-cooking-pot.glb",
+  "arSize": 308016,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/brass-cooking-pot.usdz",
+  "iosSize": 523657
  },
  "modern-ceramic-vase": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/modern-ceramic-vase.glb",
@@ -577,7 +805,11 @@
    40,
    20
   ],
-  "source": "ceramic_vase_01"
+  "source": "ceramic_vase_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/modern-ceramic-vase.glb",
+  "arSize": 337820,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/modern-ceramic-vase.usdz",
+  "iosSize": 928213
  },
  "vintage-wooden-crate": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-wooden-crate.glb",
@@ -587,7 +819,11 @@
    35,
    41
   ],
-  "source": "wooden_crate_01"
+  "source": "wooden_crate_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/vintage-wooden-crate.glb",
+  "arSize": 568472,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/vintage-wooden-crate.usdz",
+  "iosSize": 976525
  },
  "screwdriver-set-2": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/screwdriver-set-2.glb",
@@ -597,7 +833,11 @@
    3,
    27
   ],
-  "source": "screwdrivers_02"
+  "source": "screwdrivers_02",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/screwdriver-set-2.glb",
+  "arSize": 489720,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/screwdriver-set-2.usdz",
+  "iosSize": 714418
  },
  "leather-binoculars": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/leather-binoculars.glb",
@@ -607,7 +847,11 @@
    7,
    20
   ],
-  "source": "vintage_binocular"
+  "source": "vintage_binocular",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/leather-binoculars.glb",
+  "arSize": 1092000,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/leather-binoculars.usdz",
+  "iosSize": 2518670
  },
  "antique-wooden-plate": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/antique-wooden-plate.glb",
@@ -617,7 +861,11 @@
    4,
    27
   ],
-  "source": "carved_wooden_plate"
+  "source": "carved_wooden_plate",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/antique-wooden-plate.glb",
+  "arSize": 273456,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/antique-wooden-plate.usdz",
+  "iosSize": 387394
  },
  "bronze-whale-statue": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/bronze-whale-statue.glb",
@@ -627,7 +875,11 @@
    107,
    137
   ],
-  "source": "bronze_whale_statue"
+  "source": "bronze_whale_statue",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/bronze-whale-statue.glb",
+  "arSize": 490400,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/bronze-whale-statue.usdz",
+  "iosSize": 715768
  },
  "wooden-planter-box": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/wooden-planter-box.glb",
@@ -637,7 +889,11 @@
    42,
    41
   ],
-  "source": "planter_box_01"
+  "source": "planter_box_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/wooden-planter-box.glb",
+  "arSize": 623456,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/wooden-planter-box.usdz",
+  "iosSize": 1104362
  },
  "steel-frame-shelves": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/steel-frame-shelves.glb",
@@ -647,7 +903,11 @@
    231,
    72
   ],
-  "source": "steel_frame_shelves_03"
+  "source": "steel_frame_shelves_03",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/steel-frame-shelves.glb",
+  "arSize": 741816,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/steel-frame-shelves.usdz",
+  "iosSize": 1199175
  },
  "wooden-handsaw": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/wooden-handsaw.glb",
@@ -657,7 +917,11 @@
    17,
    63
   ],
-  "source": "handsaw_wood"
+  "source": "handsaw_wood",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/wooden-handsaw.glb",
+  "arSize": 616020,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/wooden-handsaw.usdz",
+  "iosSize": 805145
  },
  "vintage-cassette-player": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-cassette-player.glb",
@@ -667,7 +931,11 @@
    13,
    4
   ],
-  "source": "portable_cassette_player"
+  "source": "portable_cassette_player",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/vintage-cassette-player.glb",
+  "arSize": 909964,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/vintage-cassette-player.usdz",
+  "iosSize": 1874460
  },
  "milk-jug": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/milk-jug.glb",
@@ -677,7 +945,11 @@
    21,
    17
   ],
-  "source": "jug_01"
+  "source": "jug_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/milk-jug.glb",
+  "arSize": 256752,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/milk-jug.usdz",
+  "iosSize": 559325
  },
  "zebra-haworthia-succulent": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/cactus-potted-plant.glb",
@@ -687,7 +959,11 @@
    27,
    18
   ],
-  "source": "potted_plant_04"
+  "source": "potted_plant_04",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/zebra-haworthia-succulent.glb",
+  "arSize": 662464,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/zebra-haworthia-succulent.usdz",
+  "iosSize": 1187913
  },
  "18v-cordless-drill": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/powerful-metal-drill.glb",
@@ -697,7 +973,11 @@
    19,
    5
   ],
-  "source": "Drill_01"
+  "source": "Drill_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/18v-cordless-drill.glb",
+  "arSize": 380840,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/18v-cordless-drill.usdz",
+  "iosSize": 574050
  },
  "ficus-plant-in-terracotta-pot": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/terracotta-pot-plant.glb",
@@ -707,7 +987,11 @@
    134,
    63
   ],
-  "source": "potted_plant_01"
+  "source": "potted_plant_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/ficus-plant-in-terracotta-pot.glb",
+  "arSize": 4858224,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/ficus-plant-in-terracotta-pot.usdz",
+  "iosSize": 14609800
  },
  "syngonium-in-clay-pot": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/leafy-pot-plant.glb",
@@ -717,7 +1001,11 @@
    84,
    66
   ],
-  "source": "potted_plant_02"
+  "source": "potted_plant_02",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/syngonium-in-clay-pot.glb",
+  "arSize": 2364728,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/syngonium-in-clay-pot.usdz",
+  "iosSize": 6546405
  },
  "carved-wooden-elephant": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/carved-wooden-elephant.glb",
@@ -727,7 +1015,11 @@
    10,
    6
   ],
-  "source": "carved_wooden_elephant"
+  "source": "carved_wooden_elephant",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/carved-wooden-elephant.glb",
+  "arSize": 423164,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/carved-wooden-elephant.usdz",
+  "iosSize": 580108
  },
  "raised-wooden-garden-bed": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/raised-wooden-garden-bed.glb",
@@ -737,7 +1029,11 @@
    86,
    66
   ],
-  "source": "planter_box_03"
+  "source": "planter_box_03",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/raised-wooden-garden-bed.glb",
+  "arSize": 829612,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/raised-wooden-garden-bed.usdz",
+  "iosSize": 1680825
  },
  "wooden-storage-shelf": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/wooden-storage-shelf.glb",
@@ -747,7 +1043,11 @@
    208,
    26
   ],
-  "source": "Shelf_01"
+  "source": "Shelf_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/wooden-storage-shelf.glb",
+  "arSize": 420128,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/wooden-storage-shelf.usdz",
+  "iosSize": 448606
  },
  "retro-stereo-boombox": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/retro-stereo-boombox.glb",
@@ -757,7 +1057,11 @@
    47,
    19
   ],
-  "source": "boombox"
+  "source": "boombox",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/retro-stereo-boombox.glb",
+  "arSize": 948512,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/retro-stereo-boombox.usdz",
+  "iosSize": 1625772
  },
  "metal-milk-jug": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/metal-milk-jug.glb",
@@ -767,7 +1071,11 @@
    29,
    20
   ],
-  "source": "metal_jug"
+  "source": "metal_jug",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/metal-milk-jug.glb",
+  "arSize": 341784,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/metal-milk-jug.usdz",
+  "iosSize": 622344
  },
  "modern-wooden-display-shelves": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/modern-wooden-display-shelves.glb",
@@ -777,7 +1085,11 @@
    156,
    108
   ],
-  "source": "wooden_display_shelves_01"
+  "source": "wooden_display_shelves_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/modern-wooden-display-shelves.glb",
+  "arSize": 326324,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/modern-wooden-display-shelves.usdz",
+  "iosSize": 543371
  },
  "rustic-metal-toolbox": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/rustic-metal-toolbox.glb",
@@ -787,7 +1099,11 @@
    30,
    27
   ],
-  "source": "metal_toolbox"
+  "source": "metal_toolbox",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/rustic-metal-toolbox.glb",
+  "arSize": 822696,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/rustic-metal-toolbox.usdz",
+  "iosSize": 1732775
  },
  "vintage-chess-set": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-chess-set.glb",
@@ -797,7 +1113,11 @@
    11,
    55
   ],
-  "source": "chess_set"
+  "source": "chess_set",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/vintage-chess-set.glb",
+  "arSize": 2890588,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/vintage-chess-set.usdz",
+  "iosSize": 7210465
  },
  "vintage-suitcase": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-suitcase.glb",
@@ -807,7 +1127,11 @@
    57,
    24
   ],
-  "source": "vintage_suitcase"
+  "source": "vintage_suitcase",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/vintage-suitcase.glb",
+  "arSize": 867144,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/vintage-suitcase.usdz",
+  "iosSize": 1395919
  },
  "metal-watering-can": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/metal-watering-can.glb",
@@ -817,7 +1141,11 @@
    20,
    45
   ],
-  "source": "watering_can_metal_01"
+  "source": "watering_can_metal_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/metal-watering-can.glb",
+  "arSize": 750176,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/metal-watering-can.usdz",
+  "iosSize": 1323689
  },
  "antique-tea-set": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/antique-tea-set.glb",
@@ -827,7 +1155,11 @@
    16,
    48
   ],
-  "source": "tea_set_01"
+  "source": "tea_set_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/antique-tea-set.glb",
+  "arSize": 916288,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/antique-tea-set.usdz",
+  "iosSize": 2486589
  },
  "analog-wall-clock": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/analog-wall-clock.glb",
@@ -837,7 +1169,11 @@
    32,
    5
   ],
-  "source": "wall_clock"
+  "source": "wall_clock",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/analog-wall-clock.glb",
+  "arSize": 401640,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/analog-wall-clock.usdz",
+  "iosSize": 694036
  },
  "garden-trowel": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/garden-trowel.glb",
@@ -847,7 +1183,11 @@
    10,
    35
   ],
-  "source": "trowel_01"
+  "source": "trowel_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/garden-trowel.glb",
+  "arSize": 435512,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/garden-trowel.usdz",
+  "iosSize": 672032
  },
  "vintage-microscope": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-microscope.glb",
@@ -857,7 +1197,11 @@
    40,
    18
   ],
-  "source": "vintage_microscope"
+  "source": "vintage_microscope",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/vintage-microscope.glb",
+  "arSize": 1026296,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/vintage-microscope.usdz",
+  "iosSize": 2490254
  },
  "wooden-fruit-bowl": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/wooden-fruit-bowl.glb",
@@ -867,7 +1211,11 @@
    9,
    31
   ],
-  "source": "wooden_bowl_01"
+  "source": "wooden_bowl_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/wooden-fruit-bowl.glb",
+  "arSize": 596348,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/wooden-fruit-bowl.usdz",
+  "iosSize": 1318852
  },
  "vintage-wooden-mantel-clock": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-wooden-mantel-clock.glb",
@@ -877,7 +1225,11 @@
    16,
    13
   ],
-  "source": "mantel_clock_01"
+  "source": "mantel_clock_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/vintage-wooden-mantel-clock.glb",
+  "arSize": 747964,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/vintage-wooden-mantel-clock.usdz",
+  "iosSize": 1647254
  },
  "wooden-step-ladder": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/wooden-step-ladder.glb",
@@ -887,7 +1239,11 @@
    172,
    62
   ],
-  "source": "wooden_ladder_02"
+  "source": "wooden_ladder_02",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/wooden-step-ladder.glb",
+  "arSize": 533032,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/wooden-step-ladder.usdz",
+  "iosSize": 848259
  },
  "brass-nautical-compass": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/seadogs-compass.glb",
@@ -897,7 +1253,11 @@
    9,
    14
   ],
-  "source": "seadogs_compass"
+  "source": "seadogs_compass",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/brass-nautical-compass.glb",
+  "arSize": 892108,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/brass-nautical-compass.usdz",
+  "iosSize": 1712203
  },
  "vintage-wooden-storage-box": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/wooden-cheese-box.glb",
@@ -907,7 +1267,11 @@
    7,
    11
   ],
-  "source": "CheeseBox_01"
+  "source": "CheeseBox_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/vintage-wooden-storage-box.glb",
+  "arSize": 342680,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/vintage-wooden-storage-box.usdz",
+  "iosSize": 409826
  },
  "gilded-landscape-painting": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/dutch-style-picture-frame.glb",
@@ -917,7 +1281,11 @@
    46,
    2
   ],
-  "source": "fancy_picture_frame_01"
+  "source": "fancy_picture_frame_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/gilded-landscape-painting.glb",
+  "arSize": 494856,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/gilded-landscape-painting.usdz",
+  "iosSize": 524854
  },
  "handmade-terracotta-planter": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/mossy-clay-planter.glb",
@@ -927,7 +1295,11 @@
    22,
    26
   ],
-  "source": "planter_pot_clay"
+  "source": "planter_pot_clay",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/handmade-terracotta-planter.glb",
+  "arSize": 323584,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/handmade-terracotta-planter.usdz",
+  "iosSize": 496559
  },
  "oriental-lantern-pendant": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/chinese-ornate-chandelier.glb",
@@ -937,7 +1309,11 @@
    75,
    88
   ],
-  "source": "chinese_chandelier"
+  "source": "chinese_chandelier",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/oriental-lantern-pendant.glb",
+  "arSize": 736536,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/oriental-lantern-pendant.usdz",
+  "iosSize": 1366224
  },
  "wooden-crate-planter": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/worn-wooden-planter.glb",
@@ -947,7 +1323,11 @@
    45,
    47
   ],
-  "source": "planter_box_02"
+  "source": "planter_box_02",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/wooden-crate-planter.glb",
+  "arSize": 762712,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/wooden-crate-planter.usdz",
+  "iosSize": 1501780
  },
  "arched-gold-wall-mirror": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/fancy-ornate-mirror.glb",
@@ -957,7 +1337,11 @@
    74,
    3
   ],
-  "source": "ornate_mirror_01"
+  "source": "ornate_mirror_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/arched-gold-wall-mirror.glb",
+  "arSize": 506756,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/arched-gold-wall-mirror.usdz",
+  "iosSize": 1132105
  },
  "iron-bound-wooden-chest": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/treasure-chest.glb",
@@ -967,7 +1351,11 @@
    62,
    52
   ],
-  "source": "treasure_chest"
+  "source": "treasure_chest",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/iron-bound-wooden-chest.glb",
+  "arSize": 2832864,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/iron-bound-wooden-chest.usdz",
+  "iosSize": 7973966
  },
  "adjustable-arm-desk-lamp": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/industrial-desk-lamp.glb",
@@ -977,7 +1365,11 @@
    89,
    61
   ],
-  "source": "desk_lamp_arm_01"
+  "source": "desk_lamp_arm_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/adjustable-arm-desk-lamp.glb",
+  "arSize": 1100572,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/adjustable-arm-desk-lamp.usdz",
+  "iosSize": 2545252
  },
  "no-4-smoothing-hand-plane": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-hand-plane.glb",
@@ -987,7 +1379,11 @@
    20,
    8
   ],
-  "source": "hand_plane_no4"
+  "source": "hand_plane_no4",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/no-4-smoothing-hand-plane.glb",
+  "arSize": 603236,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/no-4-smoothing-hand-plane.usdz",
+  "iosSize": 986339
  },
  "enamel-cooking-pot": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/enamel-pot.glb",
@@ -997,7 +1393,11 @@
    18,
    18
   ],
-  "source": "pot_enamel_01"
+  "source": "pot_enamel_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/enamel-cooking-pot.glb",
+  "arSize": 444240,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/enamel-cooking-pot.usdz",
+  "iosSize": 1013909
  },
  "vintage-ukulele": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-ukulele.glb",
@@ -1007,7 +1407,11 @@
    53,
    5
   ],
-  "source": "Ukulele_01"
+  "source": "Ukulele_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/vintage-ukulele.glb",
+  "arSize": 659888,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/vintage-ukulele.usdz",
+  "iosSize": 1345397
  },
  "classic-vacuum-flask-1l": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/classic-vacuum-flask-1l.glb",
@@ -1017,7 +1421,11 @@
    32,
    11
   ],
-  "source": "plastic_thermos"
+  "source": "plastic_thermos",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/classic-vacuum-flask-1l.glb",
+  "arSize": 373116,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/classic-vacuum-flask-1l.usdz",
+  "iosSize": 708225
  },
  "antique-grandfather-clock": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/antique-grandfather-clock.glb",
@@ -1027,7 +1435,11 @@
    219,
    43
   ],
-  "source": "vintage_grandfather_clock_01"
+  "source": "vintage_grandfather_clock_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/antique-grandfather-clock.glb",
+  "arSize": 768612,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/antique-grandfather-clock.usdz",
+  "iosSize": 1442776
  },
  "outdoor-table-and-chair-set": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/outdoor-table-and-chair-set.glb",
@@ -1037,7 +1449,11 @@
    86,
    172
   ],
-  "source": "outdoor_table_chair_set_01"
+  "source": "outdoor_table_chair_set_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/outdoor-table-and-chair-set.glb",
+  "arSize": 961916,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/outdoor-table-and-chair-set.usdz",
+  "iosSize": 1984716
  },
  "rubber-duck-toy": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/rubber-duck-toy.glb",
@@ -1047,7 +1463,11 @@
    29,
    30
   ],
-  "source": "rubber_duck_toy"
+  "source": "rubber_duck_toy",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/rubber-duck-toy.glb",
+  "arSize": 205252,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/rubber-duck-toy.usdz",
+  "iosSize": 429772
  },
  "garden-gnome": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/garden-gnome.glb",
@@ -1057,7 +1477,11 @@
    60,
    21
   ],
-  "source": "garden_gnome"
+  "source": "garden_gnome",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/garden-gnome.glb",
+  "arSize": 1023924,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/garden-gnome.usdz",
+  "iosSize": 2502084
  },
  "combination-pliers": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/combination-pliers.glb",
@@ -1067,7 +1491,11 @@
    18,
    2
   ],
-  "source": "pliers"
+  "source": "pliers",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/combination-pliers.glb",
+  "arSize": 485572,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/combination-pliers.usdz",
+  "iosSize": 796504
  },
  "polished-brass-serving-pot": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/polished-brass-serving-pot.glb",
@@ -1077,7 +1505,11 @@
    11,
    30
   ],
-  "source": "brass_pot_02"
+  "source": "brass_pot_02",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/polished-brass-serving-pot.glb",
+  "arSize": 275384,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/polished-brass-serving-pot.usdz",
+  "iosSize": 447862
  },
  "pipe-wrench": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/pipe-wrench.glb",
@@ -1087,7 +1519,11 @@
    40,
    3
   ],
-  "source": "pipe_wrench"
+  "source": "pipe_wrench",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/pipe-wrench.glb",
+  "arSize": 812196,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/pipe-wrench.usdz",
+  "iosSize": 1231114
  },
  "wooden-cutting-board": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/wooden-cutting-board.glb",
@@ -1097,7 +1533,11 @@
    4,
    25
   ],
-  "source": "wooden_cutting_board"
+  "source": "wooden_cutting_board",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/wooden-cutting-board.glb",
+  "arSize": 379484,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/wooden-cutting-board.usdz",
+  "iosSize": 562934
  },
  "hand-carved-wooden-bowl": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/hand-carved-wooden-bowl.glb",
@@ -1107,7 +1547,11 @@
    7,
    12
   ],
-  "source": "wooden_bowl_02"
+  "source": "wooden_bowl_02",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/hand-carved-wooden-bowl.glb",
+  "arSize": 608736,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/hand-carved-wooden-bowl.usdz",
+  "iosSize": 863504
  },
  "wooden-spoon": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/wooden-spoon.glb",
@@ -1117,7 +1561,11 @@
    3,
    28
   ],
-  "source": "wooden_spoon"
+  "source": "wooden_spoon",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/wooden-spoon.glb",
+  "arSize": 433824,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/wooden-spoon.usdz",
+  "iosSize": 700963
  },
  "vintage-film-movie-camera": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-film-movie-camera.glb",
@@ -1127,7 +1575,11 @@
    14,
    13
   ],
-  "source": "vintage_video_camera"
+  "source": "vintage_video_camera",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/vintage-film-movie-camera.glb",
+  "arSize": 1086636,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/vintage-film-movie-camera.usdz",
+  "iosSize": 2628855
  },
  "retro-steel-electric-kettle": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/retro-steel-electric-kettle.glb",
@@ -1137,7 +1589,11 @@
    30,
    25
   ],
-  "source": "vintage_electric_kettle"
+  "source": "vintage_electric_kettle",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/retro-steel-electric-kettle.glb",
+  "arSize": 826760,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/retro-steel-electric-kettle.usdz",
+  "iosSize": 1706752
  },
  "retro-twin-bell-alarm-clock": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/retro-twin-bell-alarm-clock.glb",
@@ -1147,7 +1603,11 @@
    17,
    7
   ],
-  "source": "alarm_clock_01"
+  "source": "alarm_clock_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/retro-twin-bell-alarm-clock.glb",
+  "arSize": 579340,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/retro-twin-bell-alarm-clock.usdz",
+  "iosSize": 1192409
  },
  "carved-wooden-keepsake-box": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/colonial-wooden-crate.glb",
@@ -1157,7 +1617,11 @@
    46,
    117
   ],
-  "source": "wooden_crate_02"
+  "source": "wooden_crate_02",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/carved-wooden-keepsake-box.glb",
+  "arSize": 538344,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/carved-wooden-keepsake-box.usdz",
+  "iosSize": 853219
  },
  "wooden-picnic-table-with-benches": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/vintage-picnic-table.glb",
@@ -1167,7 +1631,11 @@
    75,
    302
   ],
-  "source": "wooden_picnic_table"
+  "source": "wooden_picnic_table",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/wooden-picnic-table-with-benches.glb",
+  "arSize": 803204,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/wooden-picnic-table-with-benches.usdz",
+  "iosSize": 1309557
  },
  "glazed-clay-cooking-pot": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/aged-ceramic-pot.glb",
@@ -1177,7 +1645,11 @@
    37,
    50
   ],
-  "source": "ceramic_pot"
+  "source": "ceramic_pot",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/glazed-clay-cooking-pot.glb",
+  "arSize": 394432,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/glazed-clay-cooking-pot.usdz",
+  "iosSize": 588213
  },
  "chevron-throw-pillows-pair": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/throw-pillows.glb",
@@ -1187,7 +1659,11 @@
    45,
    45
   ],
-  "source": "throw_pillows_01"
+  "source": "throw_pillows_01",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/chevron-throw-pillows-pair.glb",
+  "arSize": 964132,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/chevron-throw-pillows-pair.usdz",
+  "iosSize": 1290223
  },
  "electric-cooker-with-oven": {
   "model": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/electric-cooker-with-oven.glb",
@@ -1197,6 +1673,10 @@
    86,
    65
   ],
-  "source": "electric_stove"
+  "source": "electric_stove",
+  "arModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/ar/electric-cooker-with-oven.glb",
+  "arSize": 743412,
+  "iosModel": "https://m1sfctzviyuhqffg.public.blob.vercel-storage.com/models/usdz/electric-cooker-with-oven.usdz",
+  "iosSize": 1669398
  }
 }
