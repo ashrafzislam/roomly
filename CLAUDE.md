@@ -1,7 +1,7 @@
 # CLAUDE.md: notes for Claude Code
 
 ## Project
-Showroom3D: a full-stack 3D product showroom shop for Bangladeshi Facebook sellers. **Read PRD.md** for the goals and the release plan. Work on the release marked NEXT unless the owner asks for something else.
+Roomly (formerly Showroom3D; tagline "See it in your room before you buy."): a full-stack 3D product showroom shop for Bangladeshi Facebook sellers. **Read PRD.md** for the goals and the release plan. Work on the release marked NEXT unless the owner asks for something else.
 
 ## Owner
 Ashraf, a university student on Windows. Explain steps simply, give exact commands, and ask before anything risky.
@@ -20,7 +20,7 @@ Ashraf, a university student on Windows. Explain steps simply, give exact comman
 - After changes: run the client build and start the server, then test the affected flow before saying it's done.
 - Commit to git after each finished task with a clear message.
 - Don't stop processes or delete data the owner didn't create in this session without asking.
-- Atlas: the database is `showroom3d`. Don't touch other databases on the cluster.
+- Atlas: the database is `showroom3d` (old name, keep it). Don't touch other databases on the cluster.
 - Vercel Hobby is for testing only; tell the owner to move to Pro before taking real orders.
 
 ## Saving Claude tokens: delegate simple work to Ollama

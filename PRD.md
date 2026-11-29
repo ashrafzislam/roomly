@@ -1,9 +1,9 @@
-# Showroom3D: Product Requirements Document
+# Roomly: Product Requirements Document
 
 **Owner:** Ashraful Islam · **Status:** v1 built, moving to production · **Last updated:** 21 Nov 2026
 
 ## 1. Summary
-Showroom3D is an online shop platform for Bangladeshi Facebook and Instagram sellers. Every product can be viewed in 3D (and in AR on phones), an AI assistant answers customers in Bangla, English or Banglish, and customers pay with bKash, Nagad or cash on delivery. Sellers manage products and orders from one dashboard instead of Messenger and notebooks.
+Roomly (tagline: "See it in your room before you buy.", formerly Showroom3D) is an online shop platform for Bangladeshi Facebook and Instagram sellers. Every product can be viewed in 3D (and in AR on phones), an AI assistant answers customers in Bangla, English or Banglish, and customers pay with bKash, Nagad or cash on delivery. Sellers manage products and orders from one dashboard instead of Messenger and notebooks.
 
 It starts as a Web Engineering lab project and becomes the first product of the startup.
 
@@ -37,7 +37,7 @@ It starts as a Web Engineering lab project and becomes the first product of the 
 - Security: helmet, rate limits (login, register, chat), input validation, CORS restricted to known domains, mongo sanitising
 - Admin role: approve or suspend sellers, hide products, view all orders (`ADMIN_EMAIL` in env)
 - Sellers start as "pending" until approved
-- Dedicated Atlas project and cluster for Showroom3D, with a least-privilege DB user (readWrite on `showroom3d` only)
+- Dedicated Atlas project and cluster for Roomly, with a least-privilege DB user (readWrite on `showroom3d` only)
 - Error handling, error logging (Sentry or similar), and health checks
 - Policy pages: Privacy Policy, Terms, Return and Refund Policy, Contact
 - Deployed on Vercel (Hobby for testing; Pro before any commercial use)

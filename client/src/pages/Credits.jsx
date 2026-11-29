@@ -15,6 +15,7 @@ export default function Credits() {
   return (
     <div className="page narrow credits">
       <h1>Credits</h1>
+      <p className="text-2">Roomly is built with free photos and 3D models. Thank you to everyone who made and shared them.</p>
       <h2>Photos</h2>
       <p className="text-2">
         Banner and category photos are from <a href="https://unsplash.com" target="_blank" rel="noreferrer">Unsplash</a>,

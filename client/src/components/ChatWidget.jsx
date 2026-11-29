@@ -11,7 +11,7 @@ export default function ChatWidget() {
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
   const [messages, setMessages] = useState([
-    { role: 'assistant', content: 'আসসালামু আলাইকুম! Hi! 👋 Ask me about any product, price, delivery or payment.' },
+    { role: 'assistant', content: "আসসালামু আলাইকুম! Hi! 👋 I'm the Roomly assistant. Ask me about any product, price, delivery or payment." },
   ]);
   const bottomRef = useRef(null);
   const location = useLocation();
@@ -45,7 +45,7 @@ export default function ChatWidget() {
         <div className="chat-box">
           <div className="chat-head">
             <span className="chat-dot" aria-hidden="true" />
-            <b>Shop assistant</b>
+            <b>Roomly assistant</b>
             <small>বাংলা · English</small>
             <button onClick={() => setOpen(false)} aria-label="Close chat">✕</button>
           </div>

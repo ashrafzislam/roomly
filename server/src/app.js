@@ -17,7 +17,7 @@ app.get('/api/health', (req, res) => res.json({ ok: true }));
 // Public shop settings (delivery charges, bKash/Nagad numbers) so the website shows the real values from .env
 app.get('/api/shop', (req, res) =>
   res.json({
-    name: process.env.SHOP_NAME || 'Showroom3D',
+    name: process.env.SHOP_NAME || 'Roomly',
     deliveryDhaka: Number(process.env.DELIVERY_DHAKA || 70),
     deliveryOutside: Number(process.env.DELIVERY_OUTSIDE || 130),
     bkash: process.env.BKASH_NUMBER || '01XXXXXXXXX',

@@ -19,7 +19,7 @@ import { catalog } from '../server/src/catalog.js'; // final names (after catalo
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 dotenv.config({ path: join(ROOT, '.env.local'), quiet: true });
-const UA = 'Showroom3D-AssetPipeline/1.0';
+const UA = 'Roomly-AssetPipeline/1.0';
 const API = 'https://api.polyhaven.com';
 const SRC = join(ROOT, 'tools/.cache/polyhaven/src');
 const GLB = join(ROOT, 'tools/.cache/glb');

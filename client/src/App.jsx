@@ -80,7 +80,7 @@ export default function App() {
             </div>
             <div>
               <h4>Sellers</h4>
-              <Link to="/register?role=seller">Sell on Showroom3D</Link>
+              <Link to="/register?role=seller">Sell on Roomly</Link>
               <Link to="/seller">Seller dashboard</Link>
             </div>
             <div>
@@ -97,9 +97,9 @@ export default function App() {
               <span>Made in Dhaka, Bangladesh</span>
             </div>
           </div>
-          <p className="footer-word" aria-hidden="true">Showroom3D</p>
+          <p className="footer-word" aria-hidden="true">Roomly</p>
           <div className="footer-bottom">
-            <span>© {new Date().getFullYear()} Showroom3D · <Link to="/credits">Photo &amp; 3D credits</Link></span>
+            <span>© {new Date().getFullYear()} Roomly · See it in your room before you buy · <Link to="/credits">Photo &amp; 3D credits</Link></span>
             <span>
               3D models: <a href="https://polyhaven.com" target="_blank" rel="noreferrer">Poly Haven</a> (CC0) and{' '}
               <a href="https://github.com/KhronosGroup/glTF-Sample-Assets" target="_blank" rel="noreferrer">Khronos glTF Sample Assets</a>

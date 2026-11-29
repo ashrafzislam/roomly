@@ -5,7 +5,7 @@ const router = Router();
 
 function shopInfo() {
   return {
-    name: process.env.SHOP_NAME || 'Showroom3D',
+    name: process.env.SHOP_NAME || 'Roomly',
     deliveryDhaka: Number(process.env.DELIVERY_DHAKA || 70),
     deliveryOutside: Number(process.env.DELIVERY_OUTSIDE || 130),
     bkash: process.env.BKASH_NUMBER || '01XXXXXXXXX',
@@ -24,7 +24,7 @@ function productLine(p) {
 // ---------- Option 1: Gemini LLM ----------
 async function askGemini(messages, products, focusProduct) {
   const shop = shopInfo();
-  const system = `You are the friendly sales assistant of "${shop.name}", an online shop in Bangladesh.
+  const system = `You are the friendly sales assistant of "${shop.name}" (tagline: "See it in your room before you buy."), an online shop in Bangladesh where every product can be seen in 3D and AR.
 Reply in the same language the customer uses: Bangla (বাংলা), English, or Banglish (Bangla written in English letters).
 Keep answers short (1-4 sentences). Only use the facts below. If you don't know, say the seller will reply soon.
 Never invent products, prices or stock.

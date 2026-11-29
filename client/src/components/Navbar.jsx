@@ -61,8 +61,8 @@ export default function Navbar() {
   return (
     <header className={`nav ${open ? 'menu-open' : ''}`}>
       <div className="nav-inner">
-        <Link to="/" className="logo" aria-label="Showroom3D home">
-          Showroom<span>3D</span>
+        <Link to="/" className="logo" aria-label="Roomly home">
+          Room<span>ly</span>
         </Link>
 
         <div className="nav-actions">

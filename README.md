@@ -1,4 +1,6 @@
-# Showroom3D — 3D Product Showroom Shop
+# Roomly — See it in your room before you buy
+
+> Formerly Showroom3D. The GitHub repo, folder and database keep the old `showroom3d` name.
 
 A full-stack shop for Bangladeshi online sellers. Customers rotate products in 3D (and see them in their room with AR), chat with a Bangla/English AI assistant, and pay with bKash, Nagad or cash on delivery. Sellers manage products and orders from a dashboard.
 

@@ -138,16 +138,16 @@ export default function Home() {
             </Suspense>
           </div>
           <div className="hero-content">
-            <p className="hero-kicker"><CubeIcon width={16} height={16} /> 3D &amp; AR shopping · Bangladesh</p>
+            <p className="hero-kicker"><CubeIcon width={16} height={16} /> Roomly · 3D &amp; AR shopping · Bangladesh</p>
             <h1 className="hero-title">
-              <span>Shop in</span>
-              <span><em>3D</em></span>
+              <span>See it in</span>
+              <span>your <em>room</em></span>
               <span>before you buy</span>
             </h1>
             <p className="bn hero-bn">কেনার আগে পণ্যটি ঘুরিয়ে দেখুন, নিজের ঘরেও।</p>
             <div className="actions">
               <Link to="/shop" className="btn light lg">Start shopping</Link>
-              <Link to="/register?role=seller" className="btn outline-light lg">Sell on Showroom3D</Link>
+              <Link to="/register?role=seller" className="btn outline-light lg">Sell on Roomly</Link>
             </div>
           </div>
           <div className="hero-bottom">
