@@ -189,9 +189,6 @@ label.check input { width: 20px; min-height: 20px; height: 20px; margin: 0; acce
 .logo { font-family: var(--font-display); font-weight: 800; font-size: 28px; text-transform: uppercase; letter-spacing: 0.01em; text-decoration: none; color: var(--text); transition: color 0.3s; }
 .logo span { color: var(--accent); }
 .nav-actions { display: flex; align-items: center; gap: var(--s-2); }
-.lang-pill { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
-.lang-pill button { border: none; background: transparent; color: var(--text-2); font: inherit; font-size: var(--fs-sm); font-weight: 600; padding: 6px 12px; min-height: 34px; border-radius: 999px; cursor: pointer; }
-.lang-pill button.active { background: var(--text); color: #fff; }
 .badge { position: absolute; top: -2px; right: -2px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent-strong); color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; }
 .menu-btn { width: 52px; height: 52px; border-radius: 50%; border: none; background: var(--text); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.3s var(--ease), background 0.3s, color 0.3s; }
 .menu-btn:hover { transform: scale(1.06); }
@@ -206,9 +203,6 @@ label.check input { width: 20px; min-height: 20px; height: 20px; margin: 0; acce
 .menu-open .menu-overlay { clip-path: circle(150% at calc(100% - 52px) 36px); visibility: visible; transition: clip-path 0.7s var(--ease), visibility 0s; }
 .menu-open::before { opacity: 0; }
 .menu-open .logo { color: #fff; }
-.menu-open .lang-pill { background: transparent; border-color: rgba(255, 255, 255, 0.25); }
-.menu-open .lang-pill button { color: #c9c9c9; }
-.menu-open .lang-pill button.active { background: #fff; color: var(--text); }
 .menu-open .icon-btn { background: rgba(255, 255, 255, 0.1); color: #fff; }
 .menu-open .menu-btn { background: #fff; color: var(--text); transform: rotate(90deg); }
 .menu-links { max-width: var(--max); width: 100%; margin: 0 auto; display: flex; flex-direction: column; }
@@ -616,7 +610,6 @@ td a { font-weight: 600; }
   .trust li { gap: 6px; }
   .long-label { display: none; }
   .short-label { display: inline; }
-  .lang-pill button { padding: 5px 9px; min-height: 32px; font-size: 12px; }
   .icon-btn { width: 42px; height: 42px; }
   .nav-actions { gap: 6px; }
   .section-head { flex-direction: column; align-items: flex-start; margin-bottom: var(--s-5); }

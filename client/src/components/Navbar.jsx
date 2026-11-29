@@ -5,21 +5,6 @@ import { useCart } from '../context/CartContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { CartIcon, CloseIcon, MenuIcon } from './Icons.jsx';
 
-// Language switch is UI only for now (a full Bangla interface is planned for v1.2)
-function LangPill() {
-  const [lang, setLang] = useState(() => localStorage.getItem('lang') || 'en');
-  useEffect(() => {
-    localStorage.setItem('lang', lang);
-    document.documentElement.lang = lang === 'bn' ? 'bn' : 'en';
-  }, [lang]);
-  return (
-    <div className="lang-pill" role="group" aria-label="Language">
-      <button aria-pressed={lang === 'en'} className={lang === 'en' ? 'active' : ''} onClick={() => setLang('en')}>EN</button>
-      <button aria-pressed={lang === 'bn'} className={`bn ${lang === 'bn' ? 'active' : ''}`} onClick={() => setLang('bn')}>বাংলা</button>
-    </div>
-  );
-}
-
 export default function Navbar() {
   const { user, logout } = useAuth();
   const { count } = useCart();
@@ -66,7 +51,6 @@ export default function Navbar() {
         </Link>
 
         <div className="nav-actions">
-          <LangPill />
           <NavLink to="/cart" className="icon-btn cart-link" aria-label={`Cart, ${count} items`}>
             <CartIcon />
             {count > 0 && <span className="badge">{count}</span>}
