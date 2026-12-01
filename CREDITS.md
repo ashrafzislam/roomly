@@ -16,7 +16,7 @@ All photos are from [Unsplash](https://unsplash.com) and used under the [Unsplas
 | `client/public/images/electronics.webp` | Category: Electronics | [Black and brown speaker on white table](https://unsplash.com/photos/EKfkHf2ftkw) | Med Badr Chemmaoui |
 | `client/public/images/collectibles.webp` | Category: Collectibles | [An old camera sitting on top of a shelf](https://unsplash.com/photos/qghTEHmwoY4) | Jen Theodore |
 | `client/public/images/toys.webp` | Category: Toys | [Colourful wooden toy cars](https://unsplash.com/photos/soPzKshLkfk) | Eric Prouzet |
-| `client/public/images/lifestyle.webp` | Category: Lifestyle | [Man with backpack near tower (Qutub Minar, Delhi)](https://unsplash.com/photos/ofplmxR0II8) | Arun Anoop |
+| `client/public/images/lifestyle.webp` | Category: Lifestyle | [Living room with white sofa set and green potted plant](https://unsplash.com/photos/NTaF5rBmlyE) | Collov Home Design |
 
 ## 3D models and product photos
 **110 products use 3D models from [Poly Haven](https://polyhaven.com)**, licensed [CC0](https://polyhaven.com/license)
