@@ -7,6 +7,7 @@ import authRoutes from './routes/auth.js';
 import productRoutes from './routes/products.js';
 import orderRoutes from './routes/orders.js';
 import chatRoutes from './routes/chat.js';
+import uploadRoutes from './routes/uploads.js';
 
 const app = express();
 app.use(cors());
@@ -28,6 +29,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/chat', chatRoutes);
+app.use('/api/uploads', uploadRoutes);
 
 app.use((req, res) => res.status(404).json({ message: 'Route not found' }));
 

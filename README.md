@@ -79,11 +79,28 @@ Models are stored in **Vercel Blob** (the Vercel Hobby CLI upload limit is 100 M
 Then `npm run seed` (in the project root) adds every product whose model and photos are ready. It upserts by slug,
 so product ids stay the same, and it never deletes real customers' orders.
 
+## Seller uploads (photos and 3D models)
+In the seller product form, sellers upload up to 5 photos (JPG/PNG/WebP, max 5 MB each) and an optional .glb model
+(max 20 MB). Pasting URLs is still possible under "Advanced".
+- Files go **straight from the browser to Vercel Blob** (Vercel functions can't receive bodies over 4.5 MB).
+  `POST /api/uploads` gives a short-lived upload token, only to logged-in sellers, only for `uploads/<sellerId>/raw/`,
+  only for those file types.
+- `POST /api/uploads/photo` makes 1200 px and 600 px WebP copies (phone EXIF rotation applied) and deletes the original.
+- `POST /api/uploads/model` checks the .glb opens and makes the Android AR copy (same steps as `tools/ar-models.mjs`:
+  no meshopt/Draco/quantization, JPEG/PNG textures ≤1024 px) → `arModelUrl`. iPhone AR uses model-viewer's automatic
+  USDZ conversion. Files are checked again on the server (size, type) because Blob doesn't always enforce the token limits.
+- Saving a product only accepts the seller's own uploads (or files the product already had). Removed or replaced
+  photos/models, and all files of a deleted product, are deleted from Blob. Only `uploads/` is ever deleted, never the
+  demo catalogue's files. Unsaved uploads are removed when the seller leaves the form, and any left over (closed tab)
+  are swept a day later, the next time that seller saves a product.
+- Code: `server/src/routes/uploads.js`, `server/src/media/process.js`, `server/src/blob.js`, `client/src/uploads.js`.
+- Needs `BLOB_READ_WRITE_TOKEN` in `server/.env` for local development (same value as in `.env.local`).
+
 ## Deploy to Vercel
 One Vercel project serves both the React site (`client/dist`) and the API (`api/index.js`, see `vercel.json`).
 1. In MongoDB Atlas → Network Access, allow `0.0.0.0/0` (Vercel has no fixed IP addresses).
 2. `npx vercel login`, then `npx vercel link` in the project folder.
-3. Add the variables from `server/.env` with `npx vercel env add NAME production` (MONGO_URI, JWT_SECRET, SHOP_NAME, DELIVERY_DHAKA, DELIVERY_OUTSIDE, BKASH_NUMBER, NAGAD_NUMBER, GEMINI_API_KEY, GEMINI_MODEL).
+3. Add the variables from `server/.env` with `npx vercel env add NAME production` (MONGO_URI, JWT_SECRET, BLOB_READ_WRITE_TOKEN, SHOP_NAME, DELIVERY_DHAKA, DELIVERY_OUTSIDE, BKASH_NUMBER, NAGAD_NUMBER, GEMINI_API_KEY, GEMINI_MODEL).
 4. `npx vercel --prod`
 
 Vercel Hobby (free) is for testing only; move to Pro before taking real orders.

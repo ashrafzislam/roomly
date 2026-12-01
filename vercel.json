@@ -5,7 +5,10 @@
   "buildCommand": "npm run build --prefix client",
   "outputDirectory": "client/dist",
   "functions": {
-    "api/index.js": { "maxDuration": 30 }
+    "api/index.js": {
+      "maxDuration": 60,
+      "includeFiles": "server/node_modules/draco3dgltf/draco_decoder_gltf.wasm"
+    }
   },
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api" },

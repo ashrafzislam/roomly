@@ -1,15 +1,62 @@
 import { Router } from 'express';
 import Product from '../models/Product.js';
 import { requireAuth, requireSeller } from '../middleware/auth.js';
+import { isOwnUpload, productFiles, deleteUnused, sweepOrphans } from '../blob.js';
 
 const router = Router();
 
-const EDITABLE = ['name', 'description', 'category', 'price', 'stock', 'colors', 'sizes', 'image', 'modelUrl', 'featured'];
+// image, modelUrl and photos are handled by applyMedia()
+const EDITABLE = ['name', 'description', 'category', 'price', 'stock', 'colors', 'sizes', 'featured'];
 
 function pick(body) {
   const data = {};
   for (const key of EDITABLE) if (body[key] !== undefined) data[key] = body[key];
   return data;
+}
+
+const MAX_PHOTOS = 5;
+const badRequest = (message) => Object.assign(new Error(message), { status: 400 });
+
+// Photos and 3D model from the product form.
+//   photos: [{ photo, thumb }] (main photo first): uploaded WebP files (routes/uploads.js) or photos the product already has
+//   modelUrl + arModelUrl: an uploaded model with its AR copy, or a pasted URL (then there is no AR copy)
+// Files must be this seller's uploads or already on the product, so nobody can attach another seller's files.
+function applyMedia(product, body, sellerId) {
+  const before = new Set(productFiles(product));
+  const allowed = (url) => before.has(url) || isOwnUpload(url, sellerId);
+
+  if (Array.isArray(body.photos)) {
+    const photos = body.photos
+      .filter((x) => x && typeof x.photo === 'string' && x.photo)
+      .map((x) => ({ photo: x.photo, thumb: typeof x.thumb === 'string' && x.thumb ? x.thumb : x.photo }));
+    if (photos.some((x) => !allowed(x.photo) || !allowed(x.thumb))) throw badRequest('Unknown photo, please upload it again');
+    if (photos.length > MAX_PHOTOS && photos.some((x) => !before.has(x.photo))) throw badRequest(`Up to ${MAX_PHOTOS} photos per product`);
+    const [main, ...rest] = photos;
+    product.set('media.photo', main?.photo);
+    product.set('media.thumb', main?.thumb);
+    product.set('media.gallery', rest);
+    // image (the plain photo URL) is the first photo, or the pasted "advanced" URL when there are no photos
+    product.set('image', main ? main.photo : String(body.image ?? product.image ?? ''));
+  } else if (body.image !== undefined && body.image !== product.image) {
+    // older clients: a new image URL replaces the optimised copies
+    product.set('media.photo', undefined);
+    product.set('media.thumb', undefined);
+    product.set('media.gallery', []);
+    product.set('image', String(body.image));
+  }
+
+  const removingModel = body.modelUrl === '' && product.media?.model;
+  if (body.modelUrl !== undefined && (String(body.modelUrl) !== (product.modelUrl || '') || removingModel)) {
+    const modelUrl = String(body.modelUrl).trim();
+    const uploaded = isOwnUpload(modelUrl, sellerId);
+    const ar = typeof body.arModelUrl === 'string' && uploaded && isOwnUpload(body.arModelUrl, sellerId) ? body.arModelUrl : '';
+    product.set('modelUrl', modelUrl);
+    product.set('media.model', undefined); // optimised demo copy and its credit belonged to the old model
+    product.set('media.credit', undefined);
+    product.set('arModelUrl', ar);
+    product.set('iosModelUrl', ''); // iPhone: model-viewer converts the model to USDZ itself
+  }
+  return [...before];
 }
 
 const escapeRegex = (t) => String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -89,7 +136,10 @@ router.get('/:id', async (req, res) => {
 // POST /api/products  (seller)
 router.post('/', requireAuth, requireSeller, async (req, res) => {
   try {
-    const product = await Product.create({ ...pick(req.body), seller: req.user.id });
+    const product = new Product({ ...pick(req.body), seller: req.user.id });
+    applyMedia(product, req.body, req.user.id);
+    await product.save();
+    await sweepOrphans(req.user.id);
     res.status(201).json(product);
   } catch (err) {
     res.status(400).json({ message: err.message });
@@ -101,30 +151,24 @@ router.put('/:id', requireAuth, requireSeller, async (req, res) => {
   try {
     const product = await Product.findOne({ _id: req.params.id, seller: req.user.id });
     if (!product) return res.status(404).json({ message: 'Product not found' });
-    const data = pick(req.body);
-    // A new photo/model from the seller replaces the optimised copies, so the shop shows what they uploaded
-    if (data.image !== undefined && data.image !== product.image) {
-      product.set('media.photo', undefined);
-      product.set('media.thumb', undefined);
-      product.set('media.gallery', []);
-    }
-    if (data.modelUrl !== undefined && data.modelUrl !== product.modelUrl) {
-      product.set('media.model', undefined);
-      product.set('arModelUrl', '');
-      product.set('iosModelUrl', '');
-    }
-    product.set(data);
+    const before = applyMedia(product, req.body, req.user.id);
+    product.set(pick(req.body));
     await product.save();
+    // photos/models the seller removed or replaced (only uploaded files; demo catalogue files are never deleted)
+    const now = new Set(productFiles(product));
+    await deleteUnused(before.filter((u) => !now.has(u)));
+    await sweepOrphans(req.user.id);
     res.json(product);
   } catch (err) {
     res.status(400).json({ message: err.message });
   }
 });
 
-// DELETE /api/products/:id  (seller, own product only)
+// DELETE /api/products/:id  (seller, own product only). Also deletes its uploaded photos and models.
 router.delete('/:id', requireAuth, requireSeller, async (req, res) => {
   const product = await Product.findOneAndDelete({ _id: req.params.id, seller: req.user.id });
   if (!product) return res.status(404).json({ message: 'Product not found' });
+  await deleteUnused(productFiles(product));
   res.json({ message: 'Product deleted' });
 });
 
