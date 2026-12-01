@@ -1,12 +1,5 @@
 [
   {
-    "file": "hero",
-    "use": "Home hero / lifestyle",
-    "photographer": "Rejaul Karim",
-    "title": "A smiling woman wears a sari",
-    "url": "https://unsplash.com/photos/GP4DkFcEu5c"
-  },
-  {
     "file": "furniture",
     "use": "Category: Furniture",
     "photographer": "Home Makers Interior",
@@ -22,7 +15,7 @@
   },
   {
     "file": "home-decor",
-    "use": "Category: Home Decor",
+    "use": "Category: Home Decor; How it works",
     "photographer": "Georgia de Lotz",
     "title": "A white vase with flowers in it on a shelf",
     "url": "https://unsplash.com/photos/P-W0iA-6iz4"

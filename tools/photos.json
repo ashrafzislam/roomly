@@ -1,8 +1,7 @@
 [
-  { "file": "hero", "use": "Home hero / lifestyle", "id": "GP4DkFcEu5c", "photographer": "Rejaul Karim", "title": "A smiling woman wears a sari" },
   { "file": "furniture", "use": "Category: Furniture", "id": "Hu_6KP4m9xA", "photographer": "Home Makers Interior", "title": "Modern and bright living space with minimalist design" },
   { "file": "lighting", "use": "Category: Lighting", "id": "VtppxC-GfZs", "photographer": "Tormius", "title": "Pendant lamp hanged on white room" },
-  { "file": "home-decor", "use": "Category: Home Decor", "id": "P-W0iA-6iz4", "photographer": "Georgia de Lotz", "title": "A white vase with flowers in it on a shelf" },
+  { "file": "home-decor", "use": "Category: Home Decor; How it works", "id": "P-W0iA-6iz4", "photographer": "Georgia de Lotz", "title": "A white vase with flowers in it on a shelf" },
   { "file": "kitchen", "use": "Category: Kitchen", "id": "0j4bisyPo3M", "photographer": "Shreyak Singh", "title": "Cooked food on white ceramic plate" },
   { "file": "accessories", "use": "Category: Accessories", "id": "qr2cn19ixQs", "photographer": "Kirill", "title": "Wayfarer-style sunglasses on a desk" },
   { "file": "footwear", "use": "Category: Footwear", "id": "8GzbKs74yq4", "photographer": "Maria Fernanda Pissioli", "title": "A pair of white sneakers on a white background" },

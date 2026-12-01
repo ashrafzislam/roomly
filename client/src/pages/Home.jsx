@@ -293,10 +293,10 @@ export default function Home() {
         <div className="how">
           <Reveal className="how-photo">
             <img
-              src="/images/hero-800.webp"
-              srcSet="/images/hero-800.webp 800w, /images/hero.webp 1600w"
+              src="/images/home-decor-800.webp"
+              srcSet="/images/home-decor-800.webp 800w, /images/home-decor.webp 1600w"
               sizes="(max-width: 860px) 100vw, 40vw"
-              alt="A smiling woman in a colourful sari"
+              alt="White ceramic vase with tulips on a shelf"
               loading="lazy"
             />
             <span className="how-photo-tag bn">ঘরে বসেই কেনাকাটা</span>
