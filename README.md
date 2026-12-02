@@ -9,7 +9,7 @@ A full-stack shop for Bangladeshi online sellers. Customers rotate products in 3
 ## Features
 - Customer: browse/search/filter, 360° 3D product view + AR, cart, checkout (COD / bKash / Nagad with TrxID), order tracking
 - Seller: dashboard stats, add/edit/delete products (with live 3D preview), manage order and payment status
-- AI chat: answers from the real product database in Bangla, English or Banglish (Gemini if a key is set, otherwise a built-in rule-based bot)
+- AI chat: answers from the real product database in Bangla, English or Banglish (Gemini if a key is set, otherwise a built-in rule-based bot), and shows matching products as swipeable cards (photo, price, stock, Add to cart, View in 3D)
 - Security: bcrypt password hashing, JWT login, role-based routes, prices checked on the server, stock updated on order/cancel
 
 ## Setup
@@ -33,7 +33,8 @@ server/src/
   index.js            local dev server (app.listen)
   db.js               cached MongoDB connection
   models/             User, Product, Order (Mongoose)
-  routes/             auth, products, orders, chat
+  routes/             auth, products, orders, chat, uploads
+  chat/search.js      product search for the chat (English / Bangla / Banglish words, prices, colours, follow-ups)
   middleware/auth.js  JWT + seller-only checks
   seed.js             demo data
 client/src/
@@ -95,6 +96,19 @@ In the seller product form, sellers upload up to 5 photos (JPG/PNG/WebP, max 5 M
   are swept a day later, the next time that seller saves a product.
 - Code: `server/src/routes/uploads.js`, `server/src/media/process.js`, `server/src/blob.js`, `client/src/uploads.js`.
 - Needs `BLOB_READ_WRITE_TOKEN` in `server/.env` for local development (same value as in `.env.local`).
+
+## Chat product search
+When a customer asks to see products, `/api/chat` searches the database and returns up to 6 product cards with the reply:
+`{ reply, products: [{ id, name, price, stock, thumbnail, has3D, hasAR }], search, source }`.
+- It understands English, Bangla and Banglish words ("sofa", "সোফা", "gach", "pitoler jinish"), prices ("under 10000",
+  "৫০০০ টাকার নিচে", "5k-15k", "kom daamer" = cheapest first) and colours ("kalo" / "কালো" = black). The word list is in
+  `server/src/chat/search.js`; add words there when customers use new ones.
+- Follow-ups refine the last search: "cheaper ones", "show more" / "aro dekhao", "only black" / "শুধু কালো", "under 5000?".
+  The browser sends back the `search` of the previous answer as `lastSearch`.
+- With `GEMINI_API_KEY`, Gemini gets a `search_products` tool and decides when to search; it writes the reply around the
+  real results. Without a key (or if Gemini fails), the rule-based bot runs the same search.
+- Cards only ever come from the database. If nothing matches, the reply says so and shows the closest real products
+  (same item at other prices or colours, or popular products) and the shop's categories.
 
 ## Deploy to Vercel
 One Vercel project serves both the React site (`client/dist`) and the API (`api/index.js`, see `vercel.json`).

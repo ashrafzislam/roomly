@@ -694,3 +694,30 @@ td a { font-weight: 600; }
 .advanced summary { cursor: pointer; font-weight: 600; color: var(--text-2); }
 .advanced[open] { gap: var(--s-3); }
 .advanced[open] > label { margin-top: var(--s-3); }
+
+/* ---------- Chat product cards (swipeable row under an assistant message) ---------- */
+.msg-row { display: flex; flex-direction: column; gap: 8px; }
+.msg-row.user { align-items: flex-end; }
+.msg-row.assistant { align-items: flex-start; }
+.chat-cards { display: flex; gap: 10px; width: calc(100% + 32px); margin: 0 -16px; padding: 2px 16px 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.chat-card { flex: 0 0 172px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 6px; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.chat-card-photo { position: relative; display: block; aspect-ratio: 1; border-radius: 11px; overflow: hidden; background: radial-gradient(circle at 50% 40%, #fff, var(--lav-1)); }
+.chat-card-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.chat-card-noimg { display: flex; align-items: center; justify-content: center; height: 100%; font-size: 2rem; }
+.chat-card-3d { position: absolute; top: 6px; left: 6px; padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em; }
+.chat-card-name { font-weight: 600; font-size: 0.88rem; line-height: 1.3; color: var(--text); text-decoration: none; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; }
+.chat-card-name:hover { text-decoration: underline; }
+.chat-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: 0.9rem; }
+.stock-badge { font-size: 0.7rem; font-weight: 600; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+.stock-badge.ok { color: var(--ok); background: #e3f5ec; }
+.stock-badge.low { color: #9a5b00; background: #fff1d6; }
+.stock-badge.out { color: var(--danger); background: #fdecef; }
+.chat-card-actions { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
+.chat-card-links { display: flex; gap: 6px; }
+.chat-card .btn.small { min-height: 34px; padding: 6px 8px; font-size: 0.78rem; width: 100%; justify-content: center; text-align: center; }
+.chat-card-links .btn.small { flex: 1 1 0; width: auto; white-space: nowrap; }
+.chat-card .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+@media (max-width: 640px) {
+  .chat-box { height: min(600px, calc(100dvh - 110px)); }
+  .chat-card { flex-basis: 158px; }
+}
