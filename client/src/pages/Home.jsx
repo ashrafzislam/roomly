@@ -19,12 +19,12 @@ const categorySlug = (c) => {
 const HeroScene = lazy(() => import('../components/HeroScene.jsx'));
 
 // [desktop label, short label for phones]
-const TRUST = [['Cash on delivery', 'COD'], ['bKash'], ['Nagad'], ['3-day returns']];
+const TRUST = [['Cash on delivery', 'COD'], ['bKash'], ['Nagad'], ['Delivery all over Bangladesh', 'All of BD']];
 const MARQUEE = ['Rotate', 'Zoom', 'View in your room', 'Bangla AI chat'];
 const STEPS = [
-  { title: 'Browse in 3D', text: 'Rotate every product 360°, zoom in on the details and see it in your room with AR.' },
-  { title: 'Ask the AI', text: 'Instant answers in Bangla, English or Banglish about price, stock and delivery.' },
-  { title: 'Pay your way', text: 'bKash, Nagad or cash on delivery. Delivery anywhere in Bangladesh.' },
+  { title: 'Browse in 3D', text: 'Rotate products 360° and zoom in on the details. Not sure? Ask the shop assistant in Bangla, English or Banglish.' },
+  { title: 'View in your room', text: 'Tap “View in your room” on your phone to place the product on your floor with AR. Check the size with “Will it fit?”.' },
+  { title: 'Order with COD or bKash', text: 'Pay cash on delivery, or with bKash or Nagad. Delivery to all 64 districts of Bangladesh.' },
 ];
 
 function SectionLabel({ num, children }) {
@@ -95,11 +95,16 @@ export default function Home() {
   const [products, setProducts] = useState(null); // newest 8
   const [featuredList, setFeaturedList] = useState([]);
   const [categoryList, setCategoryList] = useState(null);
+  const [topRated, setTopRated] = useState([]);
+  const [count3d, setCount3d] = useState(null);
 
   useEffect(() => {
     api('/products?page=1&limit=8').then((r) => setProducts(r.items)).catch(() => setProducts([]));
     api('/products?featured=1&page=1&limit=6').then((r) => setFeaturedList(r.items)).catch(() => {});
     api('/products/categories?counts=1').then(setCategoryList).catch(() => setCategoryList([]));
+    // only products that really have reviews; the section stays hidden until there are some
+    api('/products?sort=rating&minRating=1&page=1&limit=4').then((r) => setTopRated(r.items.filter((p) => p.ratingCount > 0))).catch(() => {});
+    api('/products?has3d=1&page=1&limit=1').then((r) => setCount3d(r.total)).catch(() => {});
   }, []);
 
   const data = useMemo(() => {
@@ -120,11 +125,12 @@ export default function Home() {
   }, [products, featuredList, categoryList]);
 
   const loading = products === null || categoryList === null;
+  // only real, checkable facts (counts come from the database)
   const stats = [
-    { value: loading ? '…' : `${data.total}+`, label: 'Products in 3D' },
-    { value: '64', label: 'Districts delivery' },
-    { value: '24/7', label: 'AI chat' },
-    { value: '3-day', label: 'Returns' },
+    { value: loading || count3d === null ? '…' : String(count3d), label: count3d === data.total ? 'Products, all in 3D' : `of ${data.total} products in 3D` },
+    { value: 'AR', label: 'View in your room' },
+    { value: '64', label: 'Districts we deliver to' },
+    { value: 'COD', label: 'bKash · Nagad · Cash' },
   ];
 
   return (
@@ -144,10 +150,11 @@ export default function Home() {
               <span>your <em>room</em></span>
               <span>before you buy</span>
             </h1>
+            <p className="hero-sub">Rotate every product in 3D, place it on your floor with AR, then order with cash on delivery, bKash or Nagad.</p>
             <p className="bn hero-bn">কেনার আগে পণ্যটি ঘুরিয়ে দেখুন, নিজের ঘরেও।</p>
             <div className="actions">
-              <Link to="/shop" className="btn light lg">Start shopping</Link>
-              <Link to="/register?role=seller" className="btn outline-light lg">Sell on Roomly</Link>
+              <Link to="/shop" className="btn light lg">Shop now</Link>
+              <a href="#how" className="btn outline-light lg">See how AR works</a>
             </div>
           </div>
           <div className="hero-bottom">
@@ -282,8 +289,28 @@ export default function Home() {
         </div>
       </section>
 
+      {/* TOP RATED (only once customers have reviewed products) */}
+      {topRated.length > 0 && (
+        <section className="section">
+          <Reveal className="section-head">
+            <div>
+              <SectionLabel num="★">Top rated</SectionLabel>
+              <h2 className="display-md">Loved by customers</h2>
+            </div>
+            <Link to="/shop?sort=rating" className="link-arrow">All top rated →</Link>
+          </Reveal>
+          <div className="grid">
+            {topRated.map((p, i) => (
+              <Reveal key={p._id} delay={i * 70}>
+                <ProductCard product={p} />
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* 04 HOW IT WORKS */}
-      <section className="section">
+      <section className="section how-section" id="how">
         <Reveal className="section-head">
           <div>
             <SectionLabel num="04">How it works</SectionLabel>

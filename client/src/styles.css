@@ -1132,3 +1132,11 @@ fieldset.pay-options { border: 0; margin: 0; padding: 0; min-width: 0; }
 .review-summary { grid-row: auto; }
 .reviews-main { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
 @media (max-width: 1024px) { .details .actions.desktop-only { display: none; } }
+
+/* ---------- home v2 ---------- */
+.hero-sub { max-width: 46ch; font-size: var(--fs-lg); line-height: 1.5; opacity: 0.92; }
+.how-section { scroll-margin-top: var(--nav-h); }
+.footer-cols { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 1024px) { .footer-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .hero-sub { font-size: var(--fs-base); } .footer-cols { grid-template-columns: 1fr 1fr; } }
+.stat-label { position: relative; z-index: 1; max-width: 62%; }

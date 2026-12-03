@@ -28,6 +28,8 @@ function Protected({ children, role }) {
   return children;
 }
 
+const FOOTER_CATEGORIES = ['Furniture', 'Lighting', 'Home Decor', 'Kitchen & Dining', 'Plants & Planters'];
+
 export default function App() {
   const location = useLocation();
 
@@ -86,6 +88,12 @@ export default function App() {
               <Link to="/shop">All products</Link>
               <Link to="/cart">Cart</Link>
               <Link to="/orders">Track my order</Link>
+              <Link to="/wishlist">Wishlist</Link>
+              <Link to="/compare">Compare</Link>
+            </div>
+            <div>
+              <h4>Categories</h4>
+              {FOOTER_CATEGORIES.map((c) => <Link key={c} to={`/shop?category=${encodeURIComponent(c)}`}>{c}</Link>)}
             </div>
             <div>
               <h4>Sellers</h4>
@@ -101,9 +109,11 @@ export default function App() {
             </div>
             <div>
               <h4>Contact</h4>
+              {/* placeholder: the owner adds the shop's phone / e-mail / Facebook page here */}
+              <span>Phone and e-mail: <small>coming soon</small></span>
               <span>Chat with our assistant 24/7 (bottom right)</span>
               <span>Cash on delivery · bKash · Nagad</span>
-              <span>Made in Dhaka, Bangladesh</span>
+              <Link to="/credits">Photo &amp; 3D credits</Link>
             </div>
           </div>
           <p className="footer-word" aria-hidden="true">Roomly</p>
