@@ -2,6 +2,7 @@ import { Router } from 'express';
 import Order from '../models/Order.js';
 import Product from '../models/Product.js';
 import User from '../models/User.js';
+import Review from '../models/Review.js';
 import { requireAuth, requireSeller } from '../middleware/auth.js';
 import { isId, str, httpError } from '../validate.js';
 import { DIVISIONS, areaOf, isBdMobile, normalizePhone } from '../bd-locations.js';
@@ -128,31 +129,81 @@ router.get('/my', requireAuth, async (req, res) => {
 const sellerProductIds = async (sellerId) => (await Product.find({ seller: sellerId }).select('_id')).map((p) => p._id);
 
 // GET /api/orders/seller  (orders that contain this seller's products)
+// Only the seller's own lines are sent (an order can also contain other sellers' products).
 router.get('/seller', requireAuth, requireSeller, async (req, res) => {
   const ids = await sellerProductIds(req.user.id);
+  const mine = new Set(ids.map(String));
   const orders = await Order.find({ 'items.product': { $in: ids } })
     .populate('customer', 'name email phone')
-    .sort({ createdAt: -1 });
-  res.json(orders);
+    .sort({ createdAt: -1 })
+    .limit(500)
+    .lean();
+  res.json(orders.map((o) => {
+    const own = o.items.filter((i) => mine.has(String(i.product)));
+    return { ...o, items: own, otherItems: o.items.length - own.length, sellerSubtotal: own.reduce((s, i) => s + i.price * i.quantity, 0) };
+  }));
 });
 
-// GET /api/orders/stats  (seller dashboard numbers)
+// Date as YYYY-MM-DD in Bangladesh time
+const dhakaDay = (d) => new Date(new Date(d).getTime() + 6 * 3600 * 1000).toISOString().slice(0, 10);
+
+// GET /api/orders/stats  (seller dashboard: KPIs, last 30 days, top sellers, recent reviews)
 router.get('/stats', requireAuth, requireSeller, async (req, res) => {
-  const myProducts = await Product.find({ seller: req.user.id });
+  const myProducts = await Product.find({ seller: req.user.id }).select('name stock price ratingAvg ratingCount media.thumb image').lean();
   const ids = myProducts.map((p) => p._id);
-  const orders = await Order.find({ 'items.product': { $in: ids }, status: { $ne: 'cancelled' } });
-  // Count only this seller's items (an order can contain products from other sellers)
   const mine = new Set(ids.map(String));
-  const revenue = orders.reduce(
-    (sum, o) => sum + o.items.filter((i) => mine.has(String(i.product))).reduce((s, i) => s + i.price * i.quantity, 0),
-    0
-  );
+  const orders = await Order.find({ 'items.product': { $in: ids } }).select('items status createdAt history').lean();
+  const ownValue = (o) => o.items.filter((i) => mine.has(String(i.product))).reduce((s, i) => s + i.price * i.quantity, 0);
+
+  const live = orders.filter((o) => o.status !== 'cancelled');
+  const delivered = orders.filter((o) => o.status === 'delivered');
+  const deliveredAt = (o) => o.history?.find((h) => h.status === 'delivered')?.at || o.createdAt;
+
+  // last 30 days, oldest first: revenue (delivered that day) and sales (orders placed that day)
+  const days = [];
+  const today = Date.now();
+  for (let i = 29; i >= 0; i--) days.push({ day: dhakaDay(today - i * 86400000), revenue: 0, sales: 0, orders: 0 });
+  const byDay = new Map(days.map((d) => [d.day, d]));
+  for (const o of delivered) { const d = byDay.get(dhakaDay(deliveredAt(o))); if (d) d.revenue += ownValue(o); }
+  for (const o of live) { const d = byDay.get(dhakaDay(o.createdAt)); if (d) { d.sales += ownValue(o); d.orders += 1; } }
+
+  // best sellers by quantity (not cancelled)
+  const sold = new Map();
+  for (const o of live) for (const i of o.items) {
+    if (!mine.has(String(i.product))) continue;
+    const row = sold.get(String(i.product)) || { qty: 0, revenue: 0 };
+    row.qty += i.quantity; row.revenue += i.price * i.quantity;
+    sold.set(String(i.product), row);
+  }
+  const byId = new Map(myProducts.map((p) => [String(p._id), p]));
+  const topProducts = [...sold.entries()]
+    .sort((a, b) => b[1].qty - a[1].qty)
+    .slice(0, 5)
+    .map(([id, r]) => ({ _id: id, name: byId.get(id)?.name || 'Deleted product', thumb: byId.get(id)?.media?.thumb || byId.get(id)?.image || '', ...r }));
+
+  const rated = myProducts.filter((p) => p.ratingCount > 0);
+  const ratingCount = rated.reduce((s, p) => s + p.ratingCount, 0);
+  const recentReviews = await Review.find({ product: { $in: ids } })
+    .sort({ createdAt: -1 }).limit(5)
+    .populate('product', 'name').populate('user', 'name').lean();
+
   res.json({
+    revenue: delivered.reduce((s, o) => s + ownValue(o), 0),
+    sales: live.reduce((s, o) => s + ownValue(o), 0),
+    orders: live.length,
+    pending: orders.filter((o) => o.status === 'pending').length,
     products: myProducts.length,
     lowStock: myProducts.filter((p) => p.stock <= 3).length,
-    orders: orders.length,
-    pending: orders.filter((o) => o.status === 'pending').length,
-    revenue,
+    outOfStock: myProducts.filter((p) => p.stock <= 0).length,
+    avgRating: ratingCount ? Math.round((rated.reduce((s, p) => s + p.ratingAvg * p.ratingCount, 0) / ratingCount) * 10) / 10 : null,
+    ratingCount,
+    days,
+    topProducts,
+    recentReviews: recentReviews.map((r) => ({
+      _id: r._id, rating: r.rating, title: r.title, body: r.body, verified: r.verified, createdAt: r.createdAt,
+      product: r.product ? { _id: r.product._id, name: r.product.name } : null,
+      user: r.user?.name ? r.user.name.split(' ')[0] : 'Customer',
+    })),
   });
 });
 

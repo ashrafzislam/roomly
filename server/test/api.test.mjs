@@ -276,3 +276,19 @@ describe('product filters and sorting (server side)', () => {
     assert.equal((await list('color=.*')).total, 0, 'regex characters are matched literally');
   });
 });
+
+describe('seller dashboard data', () => {
+  test('stats: KPIs, 30 days, top products, recent reviews; sellers only', async () => {
+    assert.equal((await call('/orders/stats', { token: customer })).status, 403);
+    const r = await call('/orders/stats', { token: seller });
+    assert.equal(r.status, 200);
+    for (const k of ['revenue', 'sales', 'orders', 'pending', 'products', 'lowStock']) assert.equal(typeof r.data[k], 'number', k);
+    assert.equal(r.data.days.length, 30);
+    assert.ok(Array.isArray(r.data.topProducts) && Array.isArray(r.data.recentReviews));
+  });
+  test('seller order list only contains the seller\'s own lines', async () => {
+    const mine = new Set((await call('/products/mine', { token: seller })).data.map((p) => p._id));
+    const orders = (await call('/orders/seller', { token: seller })).data;
+    for (const o of orders) for (const i of o.items) assert.ok(mine.has(i.product));
+  });
+});
