@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import Product from '../models/Product.js';
 import { requireAuth, requireSeller } from '../middleware/auth.js';
+import { isId } from '../validate.js';
 import { isOwnUpload, productFiles, deleteUnused, sweepOrphans } from '../blob.js';
 
 const router = Router();
@@ -86,6 +87,7 @@ router.get('/', async (req, res) => {
   const base = searchFilter(search);
   if (category && category !== 'All') base.category = String(category);
   if (req.query.featured === '1') base.featured = true;
+  if (req.query.ids !== undefined) base._id = { $in: String(req.query.ids).split(',').filter(isId).slice(0, 60) }; // wishlist / compare
   const minRating = Number(req.query.minRating);
   if (minRating >= 1 && minRating <= 5) base.ratingAvg = { $gte: minRating };
   const filter = { ...base };

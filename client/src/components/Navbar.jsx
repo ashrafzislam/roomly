@@ -3,11 +3,13 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
-import { CartIcon, CloseIcon, MenuIcon } from './Icons.jsx';
+import { CartIcon, CloseIcon, HeartIcon, MenuIcon } from './Icons.jsx';
+import { useWishlist } from '../context/WishlistContext.jsx';
 
 export default function Navbar() {
   const { user, logout } = useAuth();
   const { count } = useCart();
+  const { count: saved } = useWishlist();
   const toast = useToast();
   const navigate = useNavigate();
   const { pathname } = useLocation();
@@ -39,6 +41,7 @@ export default function Navbar() {
     ['/', 'Home'],
     ['/shop', 'Shop'],
     ['/cart', 'Cart'],
+    ['/wishlist', 'Wishlist'],
     ...(user ? [['/orders', 'My orders']] : []),
     ...(user?.role === 'seller' ? [['/seller', 'Dashboard']] : []),
   ];
@@ -51,6 +54,10 @@ export default function Navbar() {
         </Link>
 
         <div className="nav-actions">
+          <NavLink to="/wishlist" className="icon-btn cart-link" aria-label={`Wishlist, ${saved} saved`}>
+            <HeartIcon />
+            {saved > 0 && <span className="badge">{saved}</span>}
+          </NavLink>
           <NavLink to="/cart" className="icon-btn cart-link" aria-label={`Cart, ${count} items`}>
             <CartIcon />
             {count > 0 && <span className="badge">{count}</span>}
@@ -88,7 +95,7 @@ export default function Navbar() {
               <Link to="/register" className="btn outline-light small">Create account</Link>
             </>
           )}
-          <span className="menu-note">Cash on delivery · bKash · Nagad · 3-day returns</span>
+          <span className="menu-note">Cash on delivery · bKash · Nagad</span>
         </div>
       </div>
     </header>

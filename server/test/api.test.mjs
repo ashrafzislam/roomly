@@ -101,3 +101,50 @@ describe('reviews', () => {
     assert.deepEqual(avgs, [...avgs].sort((a, b) => b - a));
   });
 });
+
+describe('wishlist', () => {
+  let start;
+  before(async () => { start = (await call('/wishlist', { token: customer })).data.ids; });
+  after(async () => {
+    // put the demo customer's wishlist back the way it was
+    const now = (await call('/wishlist', { token: customer })).data.ids;
+    for (const id of now) if (!start.includes(id)) await call(`/wishlist/${id}`, { method: 'DELETE', token: customer });
+    if (start.length) await call('/wishlist', { method: 'POST', body: { productIds: start }, token: customer });
+  });
+
+  test('needs a login', async () => {
+    assert.equal((await call('/wishlist')).status, 401);
+    assert.equal((await call('/wishlist', { method: 'POST', body: { productId: product._id } })).status, 401);
+  });
+
+  test('add, list, no duplicates, remove', async () => {
+    if (start.includes(product._id)) await call(`/wishlist/${product._id}`, { method: 'DELETE', token: customer });
+    const add = await call('/wishlist', { method: 'POST', body: { productId: product._id }, token: customer });
+    assert.equal(add.status, 201);
+    assert.ok(add.data.ids.includes(product._id));
+    const again = await call('/wishlist', { method: 'POST', body: { productId: product._id }, token: customer });
+    assert.equal(again.data.ids.filter((x) => x === product._id).length, 1);
+    const list = await call('/wishlist', { token: customer });
+    assert.ok(list.data.items.some((p) => p._id === product._id));
+    const del = await call(`/wishlist/${product._id}`, { method: 'DELETE', token: customer });
+    assert.equal(del.data.ids.includes(product._id), false);
+  });
+
+  test('guest merge after login accepts many ids, ignores junk', async () => {
+    const r = await call('/wishlist', { method: 'POST', body: { productIds: [product._id, 'junk', { $ne: 1 }] }, token: customer });
+    assert.equal(r.status, 201);
+    assert.ok(r.data.ids.includes(product._id));
+  });
+
+  test('unknown or invalid products are rejected', async () => {
+    assert.equal((await call('/wishlist', { method: 'POST', body: { productId: 'abc' }, token: customer })).status, 400);
+    assert.equal((await call('/wishlist', { method: 'POST', body: { productId: '0123456789abcdef01234567' }, token: customer })).status, 404);
+    assert.equal((await call('/wishlist/abc', { method: 'DELETE', token: customer })).status, 404);
+  });
+
+  test('products can be fetched by ids (wishlist / compare)', async () => {
+    const r = await call(`/products?ids=${product._id},bad&page=1&limit=10`);
+    assert.equal(r.status, 200);
+    assert.deepEqual(r.data.items.map((p) => p._id), [product._id]);
+  });
+});

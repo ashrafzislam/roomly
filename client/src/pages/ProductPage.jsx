@@ -12,6 +12,7 @@ import { galleryOf, modelSrc, photoSrc } from '../media.js';
 import ProductImage from '../components/ProductImage.jsx';
 import Reviews from '../components/Reviews.jsx';
 import { Stars } from '../components/Stars.jsx';
+import HeartButton from '../components/HeartButton.jsx';
 
 function ProductSkeleton() {
   return (
@@ -208,6 +209,10 @@ export default function ProductPage() {
                 </div>
               </>
             )}
+
+            <div className="secondary-actions">
+              <HeartButton product={product} withLabel className="labelled" />
+            </div>
 
             <ul className="info-list">
               <li>🚚 Delivery: {taka(shop.deliveryDhaka)} inside Dhaka · {taka(shop.deliveryOutside)} outside Dhaka</li>

@@ -13,6 +13,7 @@ import Register from './pages/Register.jsx';
 import Dashboard from './pages/seller/Dashboard.jsx';
 import ProductForm from './pages/seller/ProductForm.jsx';
 import Credits from './pages/Credits.jsx';
+import Wishlist from './pages/Wishlist.jsx';
 import { useAuth } from './context/AuthContext.jsx';
 
 function Protected({ children, role }) {
@@ -43,6 +44,7 @@ export default function App() {
             <Route path="/shop" element={<Shop />} />
             <Route path="/product/:id" element={<ProductPage />} />
             <Route path="/cart" element={<Cart />} />
+            <Route path="/wishlist" element={<Wishlist />} />
             <Route path="/checkout" element={<Protected><Checkout /></Protected>} />
             <Route path="/orders" element={<Protected><Orders /></Protected>} />
             <Route path="/login" element={<Login />} />

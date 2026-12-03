@@ -6,6 +6,7 @@ import { canHover, loadModelViewer } from '../lib3d.js';
 import { modelSrc } from '../media.js';
 import ProductImage from './ProductImage.jsx';
 import { RatingBadge } from './Stars.jsx';
+import HeartButton from './HeartButton.jsx';
 
 const HOVER_DELAY = 350; // ms the mouse must rest on a card before the 3D model loads
 
@@ -32,12 +33,9 @@ export default function ProductCard({ product }) {
   const outOfStock = product.stock <= 0;
 
   return (
-    <Link
-      to={`/product/${product._id}`}
-      className="card product-card"
-      onMouseEnter={startPreview}
-      onMouseLeave={stopPreview}
-    >
+    // The link and the buttons are siblings (a button inside a link is invalid and confusing for keyboard users)
+    <div className="card product-card" onMouseEnter={startPreview} onMouseLeave={stopPreview}>
+      <Link to={`/product/${product._id}`} className="card-link">
       <div className="thumb">
         <ProductImage product={product} loading="lazy" className={modelReady ? 'hidden' : ''} />
         {preview && (
@@ -68,7 +66,11 @@ export default function ProductCard({ product }) {
           </small>
         </div>
       </div>
-    </Link>
+      </Link>
+      <div className="card-actions">
+        <HeartButton product={product} />
+      </div>
+    </div>
   );
 }
 

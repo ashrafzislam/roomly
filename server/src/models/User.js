@@ -7,6 +7,7 @@ const userSchema = new mongoose.Schema(
     phone: { type: String, trim: true },
     password: { type: String, required: true },
     // 'admin' can only be set directly in the database (moderates reviews); register only makes customers/sellers
+    wishlist: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Product' }], // saved products (max 200)
     role: { type: String, enum: ['customer', 'seller', 'admin'], default: 'customer' },
   },
   { timestamps: true }

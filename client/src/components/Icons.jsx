@@ -42,3 +42,55 @@ export const ChatIcon = (p) => (
     <path d="M8.5 11h.01M12 11h.01M15.5 11h.01" strokeWidth="2.6" />
   </svg>
 );
+
+export const HeartIcon = ({ filled, ...p }) => (
+  <svg {...base} {...p}>
+    <path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z" fill={filled ? 'currentColor' : 'none'} />
+  </svg>
+);
+
+export const CompareIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M8 3v18M16 3v18M3 8h5M16 16h5M3 16h5M16 8h5" />
+  </svg>
+);
+
+export const ShareIcon = (p) => (
+  <svg {...base} {...p}>
+    <circle cx="18" cy="5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="19" r="2.5" />
+    <path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4" />
+  </svg>
+);
+
+export const RulerIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M3 17.5L17.5 3 21 6.5 6.5 21z" />
+    <path d="M7 13.5l1.8 1.8M10 10.5l1.8 1.8M13 7.5l1.8 1.8" />
+  </svg>
+);
+
+export const TruckIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M2 6h12v10H2zM14 9h4.5l3.5 3.5V16h-8" />
+    <circle cx="6.5" cy="17.5" r="1.8" /><circle cx="17.5" cy="17.5" r="1.8" />
+  </svg>
+);
+
+export const WalletIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M3 7a2 2 0 0 1 2-2h13v4" /><rect x="3" y="7" width="18" height="13" rx="2" />
+    <path d="M16 13.5h2" />
+  </svg>
+);
+
+export const SearchIcon = (p) => (
+  <svg {...base} {...p}>
+    <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" />
+  </svg>
+);
+
+export const FilterIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M4 6h16M7 12h10M10 18h4" />
+  </svg>
+);

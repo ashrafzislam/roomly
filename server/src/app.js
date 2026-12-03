@@ -9,6 +9,7 @@ import orderRoutes from './routes/orders.js';
 import chatRoutes from './routes/chat.js';
 import uploadRoutes from './routes/uploads.js';
 import { productReviews, reviewRoutes } from './routes/reviews.js';
+import wishlistRoutes from './routes/wishlist.js';
 
 const app = express();
 app.use(cors());
@@ -29,6 +30,7 @@ app.get('/api/shop', (req, res) =>
 app.use('/api/auth', authRoutes);
 app.use('/api/products/:id/reviews', productReviews);
 app.use('/api/reviews', reviewRoutes);
+app.use('/api/wishlist', wishlistRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/chat', chatRoutes);
