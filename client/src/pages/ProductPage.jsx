@@ -40,7 +40,6 @@ export default function ProductPage() {
   const [view, setView] = useState('3d'); // '3d' or the index of a gallery photo
   const [shop, setShop] = useState(SHOP_DEFAULTS);
   const mvRef = useRef(null);
-  const [arActive, setArActive] = useState(false); // viewer switched to the AR-friendly .glb
 
   useEffect(() => { getShop().then(setShop); }, []);
 
@@ -49,7 +48,6 @@ export default function ProductPage() {
     setRelated([]);
     setError('');
     setQty(1);
-    setArActive(false);
     api(`/products/${id}`)
       .then((p) => {
         setProduct(p);
@@ -114,14 +112,14 @@ export default function ProductPage() {
                 <>
                   <ModelViewer
                     elRef={mvRef}
-                    src={arActive && product.arModelUrl ? product.arModelUrl : modelSrc(product)}
+                    src={modelSrc(product)}
                     ios-src={product.iosModelUrl || undefined}
                     poster={photoSrc(product)}
                     alt={product.name}
                     camera-controls
                     auto-rotate
                     ar
-                    ar-modes="webxr scene-viewer quick-look"
+                    ar-modes="scene-viewer quick-look"
                     ar-scale="fixed"
                     shadow-intensity="1"
                     exposure="1"
@@ -131,7 +129,7 @@ export default function ProductPage() {
                   >
                     {/* hides model-viewer's own AR button; ArButton below starts AR and explains when it can't */}
                     <span slot="ar-button" hidden />
-                    <ArButton mvRef={mvRef} arSrc={product.arModelUrl} arActive={arActive} switchToArSrc={() => setArActive(true)} />
+                    <ArButton mvRef={mvRef} arSrc={product.arModelUrl} iosSrc={product.iosModelUrl} title={product.name} />
                   </ModelViewer>
                   <small className="hint">Drag to rotate · Pinch or scroll to zoom</small>
                 </>
