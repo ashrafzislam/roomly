@@ -20,6 +20,10 @@ const orderSchema = new mongoose.Schema(
       name: { type: String, required: true },
       phone: { type: String, required: true },
       address: { type: String, required: true },
+      division: { type: String, default: '' },
+      district: { type: String, default: '' },
+      note: { type: String, default: '' }, // e.g. "call before coming"
+      // delivery zone, worked out on the server from the district (Dhaka district = inside Dhaka)
       area: { type: String, enum: ['inside_dhaka', 'outside_dhaka'], default: 'inside_dhaka' },
     },
     payment: {
@@ -35,8 +39,13 @@ const orderSchema = new mongoose.Schema(
       enum: ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'],
       default: 'pending',
     },
+    // every status change with its time, for the customer's order timeline
+    history: [{ _id: false, status: String, at: { type: Date, default: Date.now } }],
   },
   { timestamps: true }
 );
+
+orderSchema.index({ customer: 1, createdAt: -1 });
+orderSchema.index({ 'items.product': 1, createdAt: -1 });
 
 export default mongoose.model('Order', orderSchema);

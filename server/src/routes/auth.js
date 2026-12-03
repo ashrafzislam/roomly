@@ -15,7 +15,7 @@ function makeToken(user) {
 }
 
 function publicUser(user) {
-  return { id: user._id, name: user.name, email: user.email, phone: user.phone, role: user.role };
+  return { id: user._id, name: user.name, email: user.email, phone: user.phone, role: user.role, lastAddress: user.lastAddress?.address ? user.lastAddress : null };
 }
 
 // POST /api/auth/register

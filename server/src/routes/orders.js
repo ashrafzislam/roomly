@@ -1,7 +1,10 @@
 import { Router } from 'express';
 import Order from '../models/Order.js';
 import Product from '../models/Product.js';
+import User from '../models/User.js';
 import { requireAuth, requireSeller } from '../middleware/auth.js';
+import { isId, str, httpError } from '../validate.js';
+import { DIVISIONS, areaOf, isBdMobile, normalizePhone } from '../bd-locations.js';
 
 const router = Router();
 
@@ -11,105 +14,122 @@ function deliveryCharge(area) {
     : Number(process.env.DELIVERY_DHAKA || 70);
 }
 
+// Allowed status changes. Cancelling (also after shipping, e.g. the parcel came back) returns the stock.
+export const TRANSITIONS = {
+  pending: ['confirmed', 'cancelled'],
+  confirmed: ['shipped', 'cancelled'],
+  shipped: ['delivered', 'cancelled'],
+  delivered: [],
+  cancelled: [],
+};
+
+// Checks the delivery form. Returns clean values or throws a 400 with a message the customer can act on.
+function cleanShipping(s = {}) {
+  if (typeof s !== 'object' || Array.isArray(s)) throw httpError(400, 'Delivery details are missing');
+  const name = str(s.name, { max: 80, label: 'Name', required: true });
+  if (name.length < 2) throw httpError(400, 'Please enter your full name');
+  if (!isBdMobile(s.phone)) throw httpError(400, 'Enter a valid Bangladeshi mobile number, e.g. 01712345678');
+  const address = str(s.address, { max: 300, label: 'Address', required: true });
+  if (address.length < 8) throw httpError(400, 'Please enter your full address (house, road, area)');
+  const note = str(s.note, { max: 300, label: 'Note' });
+
+  let division = str(s.division, { max: 40, label: 'Division' });
+  let district = str(s.district, { max: 40, label: 'District' });
+  let area;
+  if (division || district) {
+    if (!DIVISIONS[division]) throw httpError(400, 'Please choose your division');
+    if (!DIVISIONS[division].includes(district)) throw httpError(400, 'Please choose your district');
+    area = areaOf(district);
+  } else {
+    // older app versions sent only the area
+    area = s.area === 'outside_dhaka' ? 'outside_dhaka' : 'inside_dhaka';
+    division = ''; district = '';
+  }
+  return { name, phone: normalizePhone(s.phone), address, note, division, district, area };
+}
+
 // POST /api/orders  (customer places an order)
 router.post('/', requireAuth, async (req, res) => {
-  try {
-    const { items, shipping, payment } = req.body;
-    if (!Array.isArray(items) || items.length === 0) {
-      return res.status(400).json({ message: 'Cart is empty' });
-    }
-    if (!shipping?.name || !shipping?.phone || !shipping?.address) {
-      return res.status(400).json({ message: 'Name, phone and address are required' });
-    }
-    const method = payment?.method || 'cod';
-    if (method !== 'cod' && !payment?.transactionId) {
-      return res.status(400).json({ message: 'Please enter your bKash/Nagad transaction ID' });
-    }
+  const { items, payment } = req.body || {};
+  if (!Array.isArray(items) || items.length === 0) throw httpError(400, 'Cart is empty');
+  if (items.length > 50) throw httpError(400, 'Too many items in one order');
+  const shipping = cleanShipping(req.body.shipping);
 
-    if (!['cod', 'bkash', 'nagad'].includes(method)) {
-      return res.status(400).json({ message: 'Invalid payment method' });
+  const method = payment?.method || 'cod';
+  if (!['cod', 'bkash', 'nagad'].includes(method)) throw httpError(400, 'Invalid payment method');
+  let transactionId = '';
+  if (method !== 'cod') {
+    transactionId = str(payment?.transactionId, { max: 40, label: 'Transaction ID' }).toUpperCase();
+    if (!/^[A-Z0-9]{6,20}$/.test(transactionId)) {
+      throw httpError(400, 'Please enter the bKash/Nagad transaction ID (TrxID): 6-20 letters and numbers');
     }
-
-    // Use prices from the database, never from the browser
-    const orderItems = [];
-    const qtyByProduct = new Map(); // same product in two colors/sizes counts together
-    let subtotal = 0;
-    for (const item of items) {
-      const product = await Product.findById(item.productId).catch(() => null);
-      if (!product) return res.status(400).json({ message: 'A product in your cart no longer exists' });
-      const qty = Math.max(1, Math.floor(Number(item.quantity)) || 1);
-      const id = product._id.toString();
-      const totalQty = (qtyByProduct.get(id)?.qty || 0) + qty;
-      if (product.stock < totalQty) {
-        return res.status(400).json({ message: `Only ${product.stock} left of ${product.name}` });
-      }
-      qtyByProduct.set(id, { qty: totalQty, name: product.name });
-      orderItems.push({
-        product: product._id,
-        name: product.name,
-        price: product.price,
-        quantity: qty,
-        color: item.color ? String(item.color) : undefined,
-        size: item.size ? String(item.size) : undefined,
-      });
-      subtotal += product.price * qty;
-    }
-
-    // Reduce stock safely: only if enough is still left (two customers may order at the same time)
-    const reduced = [];
-    for (const [id, { qty, name }] of qtyByProduct) {
-      const r = await Product.updateOne({ _id: id, stock: { $gte: qty } }, { $inc: { stock: -qty } });
-      if (r.modifiedCount === 0) {
-        for (const [doneId, doneQty] of reduced) {
-          await Product.updateOne({ _id: doneId }, { $inc: { stock: doneQty } });
-        }
-        return res.status(400).json({ message: `Sorry, ${name} just went out of stock` });
-      }
-      reduced.push([id, qty]);
-    }
-
-    const area = shipping.area === 'outside_dhaka' ? 'outside_dhaka' : 'inside_dhaka';
-    const charge = deliveryCharge(area);
-    let order;
-    try {
-      order = await Order.create({
-        customer: req.user.id,
-        items: orderItems,
-        shipping: {
-          name: String(shipping.name),
-          phone: String(shipping.phone),
-          address: String(shipping.address),
-          area,
-        },
-        payment: {
-          method,
-          transactionId: method === 'cod' ? '' : String(payment.transactionId).trim(),
-          status: method === 'cod' ? 'unpaid' : 'pending_verification',
-        },
-        subtotal,
-        deliveryCharge: charge,
-        total: subtotal + charge,
-      });
-    } catch (err) {
-      // Order could not be saved: give the stock back
-      for (const [id, qty] of reduced) await Product.updateOne({ _id: id }, { $inc: { stock: qty } });
-      throw err;
-    }
-    res.status(201).json(order);
-  } catch (err) {
-    res.status(err.name === 'ValidationError' ? 400 : 500).json({ message: err.message });
   }
+
+  // Use prices from the database, never from the browser
+  const orderItems = [];
+  const qtyByProduct = new Map(); // same product in two colors/sizes counts together
+  let subtotal = 0;
+  for (const item of items) {
+    if (!isId(item?.productId)) throw httpError(400, 'A product in your cart no longer exists');
+    const product = await Product.findById(item.productId);
+    if (!product) throw httpError(400, 'A product in your cart no longer exists');
+    const qty = Math.min(Math.max(1, Math.floor(Number(item.quantity)) || 1), 99);
+    const id = product._id.toString();
+    const totalQty = (qtyByProduct.get(id)?.qty || 0) + qty;
+    if (product.stock < totalQty) throw httpError(400, `Only ${product.stock} left of ${product.name}`);
+    qtyByProduct.set(id, { qty: totalQty, name: product.name });
+    // color/size must be one the product offers
+    const color = product.colors?.includes(item.color) ? item.color : undefined;
+    const size = product.sizes?.includes(item.size) ? item.size : undefined;
+    orderItems.push({ product: product._id, name: product.name, price: product.price, quantity: qty, color, size });
+    subtotal += product.price * qty;
+  }
+
+  // Reduce stock safely: only if enough is still left (two customers may order at the same time)
+  const reduced = [];
+  for (const [id, { qty, name }] of qtyByProduct) {
+    const r = await Product.updateOne({ _id: id, stock: { $gte: qty } }, { $inc: { stock: -qty } });
+    if (r.modifiedCount === 0) {
+      for (const [doneId, doneQty] of reduced) await Product.updateOne({ _id: doneId }, { $inc: { stock: doneQty } });
+      throw httpError(400, `Sorry, ${name} just went out of stock`);
+    }
+    reduced.push([id, qty]);
+  }
+
+  const charge = deliveryCharge(shipping.area);
+  let order;
+  try {
+    order = await Order.create({
+      customer: req.user.id,
+      items: orderItems,
+      shipping,
+      payment: { method, transactionId, status: method === 'cod' ? 'unpaid' : 'pending_verification' },
+      subtotal,
+      deliveryCharge: charge,
+      total: subtotal + charge,
+      history: [{ status: 'pending' }],
+    });
+  } catch (err) {
+    // Order could not be saved: give the stock back
+    for (const [id, qty] of reduced) await Product.updateOne({ _id: id }, { $inc: { stock: qty } });
+    throw err;
+  }
+  // remember the address for next time (not the note)
+  const { name, phone, division, district, address } = shipping;
+  if (district) await User.updateOne({ _id: req.user.id }, { lastAddress: { name, phone, division, district, address } });
+  res.status(201).json(order);
 });
 
 // GET /api/orders/my  (customer's own orders)
 router.get('/my', requireAuth, async (req, res) => {
-  res.json(await Order.find({ customer: req.user.id }).sort({ createdAt: -1 }));
+  res.json(await Order.find({ customer: req.user.id }).sort({ createdAt: -1 }).limit(100));
 });
+
+const sellerProductIds = async (sellerId) => (await Product.find({ seller: sellerId }).select('_id')).map((p) => p._id);
 
 // GET /api/orders/seller  (orders that contain this seller's products)
 router.get('/seller', requireAuth, requireSeller, async (req, res) => {
-  const myProducts = await Product.find({ seller: req.user.id }).select('_id');
-  const ids = myProducts.map((p) => p._id);
+  const ids = await sellerProductIds(req.user.id);
   const orders = await Order.find({ 'items.product': { $in: ids } })
     .populate('customer', 'name email phone')
     .sort({ createdAt: -1 });
@@ -136,42 +156,47 @@ router.get('/stats', requireAuth, requireSeller, async (req, res) => {
   });
 });
 
+// GET /api/orders/:id  (the customer who placed it, or a seller whose products are in it)
+router.get('/:id', requireAuth, async (req, res) => {
+  if (!isId(req.params.id)) throw httpError(404, 'Order not found');
+  const order = await Order.findById(req.params.id);
+  if (!order) throw httpError(404, 'Order not found');
+  if (String(order.customer) !== req.user.id) {
+    const mine = req.user.role === 'seller' && (await Product.exists({ seller: req.user.id, _id: { $in: order.items.map((i) => i.product) } }));
+    if (!mine) throw httpError(404, 'Order not found'); // don't reveal that the order exists
+  }
+  res.json(order);
+});
+
 // PATCH /api/orders/:id/status  (seller updates order / payment status)
 router.patch('/:id/status', requireAuth, requireSeller, async (req, res) => {
-  try {
-    const { status, paymentStatus } = req.body;
-    if (status && !Order.schema.path('status').enumValues.includes(status)) {
-      return res.status(400).json({ message: 'Invalid order status' });
-    }
-    if (paymentStatus && !Order.schema.path('payment.status').enumValues.includes(paymentStatus)) {
-      return res.status(400).json({ message: 'Invalid payment status' });
-    }
-    const order = await Order.findById(req.params.id).catch(() => null);
-    if (!order) return res.status(404).json({ message: 'Order not found' });
-    // Stock was already returned when it was cancelled, so reopening would create stock out of nothing
-    if (status && order.status === 'cancelled' && status !== 'cancelled') {
-      return res.status(400).json({ message: 'A cancelled order cannot be reopened. Ask the customer to order again.' });
-    }
-
-    const myProducts = await Product.find({ seller: req.user.id }).select('_id');
-    const mine = new Set(myProducts.map((p) => p._id.toString()));
-    if (!order.items.some((i) => mine.has(i.product.toString()))) {
-      return res.status(403).json({ message: 'Not your order' });
-    }
-
-    // Put stock back if an order is cancelled
-    if (status === 'cancelled' && order.status !== 'cancelled') {
-      for (const item of order.items) {
-        await Product.updateOne({ _id: item.product }, { $inc: { stock: item.quantity } });
-      }
-    }
-    if (status) order.status = status;
-    if (paymentStatus) order.payment.status = paymentStatus;
-    await order.save();
-    res.json(order);
-  } catch (err) {
-    res.status(400).json({ message: err.message });
+  const { status, paymentStatus } = req.body || {};
+  if (status !== undefined && !Object.hasOwn(TRANSITIONS, status)) throw httpError(400, 'Invalid order status');
+  if (paymentStatus !== undefined && !Order.schema.path('payment.status').enumValues.includes(paymentStatus)) {
+    throw httpError(400, 'Invalid payment status');
   }
+  if (!isId(req.params.id)) throw httpError(404, 'Order not found');
+  const order = await Order.findById(req.params.id);
+  if (!order) throw httpError(404, 'Order not found');
+
+  const mine = new Set((await sellerProductIds(req.user.id)).map(String));
+  if (!order.items.some((i) => mine.has(i.product.toString()))) throw httpError(403, 'Not your order');
+
+  if (status && status !== order.status) {
+    if (!TRANSITIONS[order.status].includes(status)) {
+      throw httpError(400, order.status === 'cancelled'
+        ? 'A cancelled order cannot be reopened. Ask the customer to order again.'
+        : `An order that is ${order.status} cannot be changed to ${status}.`);
+    }
+    // claim the change atomically, so two clicks can't return the stock twice
+    const claimed = await Order.updateOne({ _id: order._id, status: order.status }, { status, $push: { history: { status, at: new Date() } } });
+    if (claimed.modifiedCount === 0) throw httpError(409, 'This order was just changed. Refresh and try again.');
+    if (status === 'cancelled') {
+      for (const item of order.items) await Product.updateOne({ _id: item.product }, { $inc: { stock: item.quantity } });
+    }
+  }
+  if (paymentStatus) await Order.updateOne({ _id: order._id }, { 'payment.status': paymentStatus });
+  res.json(await Order.findById(order._id).populate('customer', 'name email phone'));
 });
 
 export default router;

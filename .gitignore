@@ -15,3 +15,4 @@ tools/.cache/
 # Ollama prompts and raw answers (tools/catalog-copy.mjs)
 tools/prompts/
 tools/out/
+screenshots/e2e/

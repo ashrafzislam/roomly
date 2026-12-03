@@ -29,13 +29,16 @@ export function AuthProvider({ children }) {
     return data.user;
   }
 
+  // merge fresh values into the logged-in user (e.g. the address saved at checkout)
+  const updateUser = (changes) => setUser((u) => (u ? { ...u, ...changes } : u));
+
   function logout() {
     localStorage.removeItem('token');
     setUser(null);
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, updateUser }}>
       {children}
     </AuthContext.Provider>
   );

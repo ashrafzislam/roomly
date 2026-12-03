@@ -148,3 +148,76 @@ describe('wishlist', () => {
     assert.deepEqual(r.data.items.map((p) => p._id), [product._id]);
   });
 });
+
+describe('orders: checkout validation and status changes', () => {
+  let item, orderId, stockBefore;
+  const shipping = { name: 'Test Customer', phone: '01712345678', division: 'Dhaka', district: 'Gazipur', address: 'House 1, Road 2, Test area', note: 'automated test' };
+  before(async () => {
+    const mine = (await call('/products/mine', { token: seller })).data;
+    item = mine.find((p) => p.stock >= 2);
+    assert.ok(item, 'the demo seller has a product with stock');
+    stockBefore = item.stock;
+  });
+  const place = (body) => call('/orders', { method: 'POST', token: customer, body: { items: [{ productId: item._id, quantity: 1 }], shipping, payment: { method: 'cod' }, ...body } });
+
+  test('rejects bad phone numbers, unknown districts and bad TrxIDs', async () => {
+    assert.equal((await place({ shipping: { ...shipping, phone: '01234567890' } })).status, 400); // 012 is not a mobile operator
+    assert.equal((await place({ shipping: { ...shipping, phone: '0171234567' } })).status, 400); // 10 digits
+    assert.equal((await place({ shipping: { ...shipping, district: 'Atlantis' } })).status, 400);
+    assert.equal((await place({ shipping: { ...shipping, division: 'Sylhet', district: 'Gazipur' } })).status, 400);
+    assert.equal((await place({ payment: { method: 'bkash', transactionId: '' } })).status, 400);
+    assert.equal((await place({ payment: { method: 'bkash', transactionId: 'abc$%^' } })).status, 400);
+    assert.equal((await place({ shipping: { ...shipping, address: 'x'.repeat(301) } })).status, 400);
+    assert.equal((await call('/orders', { method: 'POST', body: {} })).status, 401);
+  });
+
+  test('places an order: server price, delivery from the district, history, saved address', async () => {
+    const r = await place({ items: [{ productId: item._id, quantity: 1, price: 1 }], shipping: { ...shipping, area: 'inside_dhaka' } });
+    assert.equal(r.status, 201, r.data.message);
+    orderId = r.data._id;
+    assert.equal(r.data.items[0].price, item.price, 'price comes from the database');
+    assert.equal(r.data.shipping.area, 'outside_dhaka', 'Gazipur is outside Dhaka even if the browser says otherwise');
+    assert.equal(r.data.total, item.price + r.data.deliveryCharge);
+    assert.equal(r.data.history[0].status, 'pending');
+    const me = (await call('/auth/me', { token: customer })).data;
+    assert.equal(me.lastAddress.district, 'Gazipur');
+  });
+
+  test('only the customer or the seller can see the order', async () => {
+    assert.equal((await call(`/orders/${orderId}`, { token: customer })).status, 200);
+    assert.equal((await call(`/orders/${orderId}`, { token: seller })).status, 200);
+    assert.equal((await call(`/orders/${orderId}`)).status, 401);
+    assert.equal((await call('/orders/not-an-id', { token: customer })).status, 404);
+  });
+
+  test('customers cannot change status; invalid transitions are refused', async () => {
+    assert.equal((await call(`/orders/${orderId}/status`, { method: 'PATCH', token: customer, body: { status: 'delivered' } })).status, 403);
+    assert.equal((await call(`/orders/${orderId}/status`, { method: 'PATCH', token: seller, body: { status: 'delivered' } })).status, 400);
+    assert.equal((await call(`/orders/${orderId}/status`, { method: 'PATCH', token: seller, body: { status: 'bogus' } })).status, 400);
+  });
+
+  test('seller confirms, ships, then cancels: stock comes back, cancelled is final', async () => {
+    for (const status of ['confirmed', 'shipped']) {
+      const r = await call(`/orders/${orderId}/status`, { method: 'PATCH', token: seller, body: { status } });
+      assert.equal(r.status, 200, r.data.message);
+      assert.equal(r.data.status, status);
+    }
+    const mid = (await call(`/products/${item._id}`)).data.stock;
+    assert.equal(mid, stockBefore - 1);
+    const c = await call(`/orders/${orderId}/status`, { method: 'PATCH', token: seller, body: { status: 'cancelled' } });
+    assert.equal(c.status, 200);
+    assert.deepEqual(c.data.history.map((h) => h.status), ['pending', 'confirmed', 'shipped', 'cancelled']);
+    assert.equal((await call(`/products/${item._id}`)).data.stock, stockBefore);
+    const again = await call(`/orders/${orderId}/status`, { method: 'PATCH', token: seller, body: { status: 'pending' } });
+    assert.equal(again.status, 400);
+    assert.equal((await call(`/products/${item._id}`)).data.stock, stockBefore, 'stock is not returned twice');
+  });
+});
+
+test('client and server use the same district list', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const a = await readFile(new URL('../src/bd-locations.js', import.meta.url), 'utf8');
+  const b = await readFile(new URL('../../client/src/bd-locations.js', import.meta.url), 'utf8');
+  const body = (s) => s.slice(s.indexOf('export const DIVISIONS'));
+  assert.equal(body(a), body(b));
+});
