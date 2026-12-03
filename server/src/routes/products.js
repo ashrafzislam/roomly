@@ -64,6 +64,7 @@ const SORTS = {
   newest: { createdAt: -1, _id: -1 },
   'price-asc': { price: 1, _id: 1 },
   'price-desc': { price: -1, _id: -1 },
+  rating: { ratingAvg: -1, ratingCount: -1, _id: -1 },
 };
 
 // Search matches the name, category or description; every word must match somewhere ("brass lamp")
@@ -85,6 +86,8 @@ router.get('/', async (req, res) => {
   const base = searchFilter(search);
   if (category && category !== 'All') base.category = String(category);
   if (req.query.featured === '1') base.featured = true;
+  const minRating = Number(req.query.minRating);
+  if (minRating >= 1 && minRating <= 5) base.ratingAvg = { $gte: minRating };
   const filter = { ...base };
   const min = Number(minPrice), max = Number(maxPrice);
   if (Number.isFinite(min) && minPrice !== '' && minPrice !== undefined) filter.price = { ...filter.price, $gte: min };

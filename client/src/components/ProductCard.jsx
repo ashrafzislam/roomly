@@ -5,6 +5,7 @@ import ModelViewer from './ModelViewer.jsx';
 import { canHover, loadModelViewer } from '../lib3d.js';
 import { modelSrc } from '../media.js';
 import ProductImage from './ProductImage.jsx';
+import { RatingBadge } from './Stars.jsx';
 
 const HOVER_DELAY = 350; // ms the mouse must rest on a card before the 3D model loads
 
@@ -59,6 +60,7 @@ export default function ProductCard({ product }) {
       <div className="card-body">
         <small className="eyebrow">{product.category}</small>
         <h3>{product.name}</h3>
+        <RatingBadge avg={product.ratingAvg} count={product.ratingCount} />
         <div className="row-between">
           <strong className="price">{taka(product.price)}</strong>
           <small className={outOfStock ? 'danger' : product.stock <= 3 ? 'warn' : 'ok'}>

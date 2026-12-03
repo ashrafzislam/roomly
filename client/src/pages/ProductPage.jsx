@@ -10,6 +10,8 @@ import ProductCard from '../components/ProductCard.jsx';
 import { CubeIcon } from '../components/Icons.jsx';
 import { galleryOf, modelSrc, photoSrc } from '../media.js';
 import ProductImage from '../components/ProductImage.jsx';
+import Reviews from '../components/Reviews.jsx';
+import { Stars } from '../components/Stars.jsx';
 
 function ProductSkeleton() {
   return (
@@ -158,6 +160,10 @@ export default function ProductPage() {
           <div className="details">
             <small className="eyebrow">{product.category}</small>
             <h1>{product.name}</h1>
+            <a href="#reviews" className="rating-line">
+              <Stars value={product.ratingAvg || 0} size={16} />
+              <span>{product.ratingCount ? `${product.ratingAvg.toFixed(1)} · ${product.ratingCount} ${product.ratingCount === 1 ? 'review' : 'reviews'}` : 'No reviews yet'}</span>
+            </a>
             <p className="price big">{taka(product.price)}</p>
             <p className={inStock ? (product.stock <= 3 ? 'warn' : 'ok') : 'danger'}>
               {inStock ? (product.stock <= 3 ? `Only ${product.stock} left` : 'In stock') : 'Out of stock'}
@@ -216,6 +222,14 @@ export default function ProductPage() {
             )}
           </div>
         </div>
+
+        <section className="product-reviews" id="reviews" aria-labelledby="reviews-title">
+          <div className="section-head"><h2 id="reviews-title">Reviews</h2></div>
+          <Reviews
+            productId={product._id}
+            onRatingChange={(s) => setProduct((p) => (p && (p.ratingAvg !== s.average || p.ratingCount !== s.count) ? { ...p, ratingAvg: s.average, ratingCount: s.count } : p))}
+          />
+        </section>
 
         {related.length > 0 && (
           <section className="related">

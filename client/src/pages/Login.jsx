@@ -1,11 +1,14 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 
 export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  // where to go back to after logging in (set by protected pages and "Log in to …" links); only local paths
+  const from = typeof location.state?.from === 'string' && location.state.from.startsWith('/') ? location.state.from : null;
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
@@ -17,7 +20,7 @@ export default function Login() {
     try {
       const user = await login(email, password);
       toast(`Welcome back, ${user.name.split(' ')[0]}!`);
-      navigate(user.role === 'seller' ? '/seller' : '/shop');
+      navigate(from || (user.role === 'seller' ? '/seller' : '/shop'), { replace: Boolean(from) });
     } catch (err) {
       toast(err.message, { type: 'error' });
       setBusy(false);

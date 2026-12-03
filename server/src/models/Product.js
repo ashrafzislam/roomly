@@ -29,8 +29,15 @@ const productSchema = new mongoose.Schema(
       credit: { type: String }, // where the 3D model comes from, e.g. "Poly Haven (CC0)"
     },
     seller: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+    // Kept up to date from the reviews (routes/reviews.js updateProductRating)
+    ratingAvg: { type: Number, default: 0, min: 0, max: 5 },
+    ratingCount: { type: Number, default: 0, min: 0 },
   },
   { timestamps: true }
 );
+
+productSchema.index({ category: 1, price: 1 });
+productSchema.index({ ratingAvg: -1, ratingCount: -1 });
+productSchema.index({ createdAt: -1 });
 
 export default mongoose.model('Product', productSchema);

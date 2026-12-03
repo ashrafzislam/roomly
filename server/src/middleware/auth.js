@@ -19,3 +19,16 @@ export function requireSeller(req, res, next) {
   }
   next();
 }
+
+// Reads the login token when there is one, but also lets guests through (req.user stays undefined)
+export function optionalAuth(req, res, next) {
+  const header = req.headers.authorization || '';
+  if (header.startsWith('Bearer ')) {
+    try {
+      req.user = jwt.verify(header.slice(7), process.env.JWT_SECRET);
+    } catch {
+      /* expired or bad token: treat as a guest */
+    }
+  }
+  next();
+}

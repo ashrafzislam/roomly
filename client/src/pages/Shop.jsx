@@ -8,6 +8,7 @@ const SORTS = {
   newest: 'Newest',
   'price-asc': 'Price: low to high',
   'price-desc': 'Price: high to low',
+  rating: 'Top rated',
 };
 
 // Waits until the user stops typing
@@ -28,6 +29,7 @@ export default function Shop() {
   const q = params.get('q') || '';
   const min = params.get('min') || '';
   const max = params.get('max') || '';
+  const rating4 = params.get('rating') === '4';
 
   const [search, setSearch] = useState(q);
   const [minInput, setMinInput] = useState(min);
@@ -65,7 +67,7 @@ export default function Shop() {
   }, []);
 
   const query = (page) =>
-    new URLSearchParams({ search: q, category, sort, minPrice: min, maxPrice: max, page, limit: PAGE_SIZE }).toString();
+    new URLSearchParams({ search: q, category, sort, minPrice: min, maxPrice: max, ...(rating4 ? { minRating: 4 } : {}), page, limit: PAGE_SIZE }).toString();
 
   // first page whenever a filter changes
   useEffect(() => {
@@ -75,7 +77,7 @@ export default function Shop() {
       .then((r) => { if (id === request.current) { setResult(r); setError(''); } })
       .catch((e) => id === request.current && setError(e.message))
       .finally(() => id === request.current && setLoading(false));
-  }, [q, category, sort, min, max]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [q, category, sort, min, max, rating4]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function loadMore() {
     const id = request.current;
@@ -106,7 +108,7 @@ export default function Shop() {
 
   const totalAll = categories.reduce((s, c) => s + c.count, 0);
   const { items, total, priceRange } = result;
-  const filtered = q || min || max || category !== 'All';
+  const filtered = q || min || max || rating4 || category !== 'All';
 
   return (
     <div className="page shop">
@@ -148,6 +150,9 @@ export default function Shop() {
             placeholder="Max"
             value={maxInput} onChange={(e) => setMaxInput(e.target.value)}
           />
+          <button type="button" className={`chip small ${rating4 ? 'active' : ''}`} aria-pressed={rating4} onClick={() => update({ rating: rating4 ? '' : '4' })}>
+            4★ &amp; up
+          </button>
         </div>
         <div className="chips scroll-x" role="group" aria-label="Categories" ref={chipsRef}>
           {[{ name: 'All', count: totalAll }, ...categories].map((c) => (

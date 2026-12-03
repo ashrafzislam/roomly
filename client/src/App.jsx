@@ -17,8 +17,9 @@ import { useAuth } from './context/AuthContext.jsx';
 
 function Protected({ children, role }) {
   const { user, loading } = useAuth();
+  const { pathname } = useLocation();
   if (loading) return <div className="page center"><div className="spinner" aria-label="Loading" /></div>;
-  if (!user) return <Navigate to="/login" replace />;
+  if (!user) return <Navigate to="/login" replace state={{ from: pathname }} />;
   if (role && user.role !== role) return <Navigate to="/" replace />;
   return children;
 }

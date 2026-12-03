@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "nodemon src/index.js",
     "start": "node src/index.js",
-    "seed": "node src/seed.js"
+    "seed": "node src/seed.js",
+    "test": "node --test \"test/*.test.mjs\""
   },
   "dependencies": {
     "@gltf-transform/core": "^4.5.1",

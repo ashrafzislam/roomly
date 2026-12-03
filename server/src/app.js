@@ -8,6 +8,7 @@ import productRoutes from './routes/products.js';
 import orderRoutes from './routes/orders.js';
 import chatRoutes from './routes/chat.js';
 import uploadRoutes from './routes/uploads.js';
+import { productReviews, reviewRoutes } from './routes/reviews.js';
 
 const app = express();
 app.use(cors());
@@ -26,6 +27,8 @@ app.get('/api/shop', (req, res) =>
   })
 );
 app.use('/api/auth', authRoutes);
+app.use('/api/products/:id/reviews', productReviews);
+app.use('/api/reviews', reviewRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/chat', chatRoutes);
@@ -39,6 +42,7 @@ app.use((req, res) => res.status(404).json({ message: 'Route not found' }));
 app.use((err, req, res, next) => {
   if (err.name === 'CastError') return res.status(404).json({ message: 'Not found' });
   if (err.name === 'ValidationError') return res.status(400).json({ message: err.message });
+  if (err.status && err.status < 500) return res.status(err.status).json({ message: err.message });
   if (err.type === 'entity.parse.failed') return res.status(400).json({ message: 'Invalid JSON' });
   console.error(err);
   res.status(500).json({ message: 'Server error, please try again' });
