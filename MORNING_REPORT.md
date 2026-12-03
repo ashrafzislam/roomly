@@ -1,159 +1,87 @@
-# Morning report: 26 Nov 2026
+# Morning report: 4 Dec 2026 (Roomly v2)
 
-Good morning, Ashraf! All 5 steps are finished, and everything is **live**.
+Good morning, Ashraf! All 11 steps of `NEXT_TASK.md` (0–10) are finished, and everything is **live**.
 
-## 🔗 Live site
-**https://showroom3d-xi.vercel.app**
+**Live site:** https://roomly-bd.vercel.app
+**Demo accounts:** `customer@demo.com` and `seller@demo.com`, password `123456`
 
-It has the new light theme, **120 products** with sharp studio photos, 3D/AR on every product, and the new shop filters.
+## Tests: all passing on the live site
 
-| | |
+| What | Command | Result |
+|---|---|---|
+| API tests (reviews, wishlist, orders and status changes, filters, sizes, dashboard) | `npm run test:api` | **26 / 26 pass** |
+| Browser tests (wishlist, compare, review, checkout, seller status change, shop filters, will-it-fit) | `npm run test:e2e` | **7 / 7 pass** |
+| Screenshots of every page at 375 px and 1440 px | see `screenshots/v2/` | **38 pages, 0 console errors, 0 overflow** |
+
+To run the tests against the live site instead of your PC, put this in front of the command (in Git Bash):
+`API_BASE=https://roomly-bd.vercel.app BASE=https://roomly-bd.vercel.app npm test`
+(In PowerShell: `$env:API_BASE='https://roomly-bd.vercel.app'; $env:BASE='https://roomly-bd.vercel.app'; npm test`)
+Locally, start `npm run dev` first.
+
+## What was done (one commit per step)
+
+| Step | What you get |
 |---|---|
-| Products | **120**: 110 from Poly Haven (CC0) and 10 good Khronos models that we kept |
-| Categories | Furniture 34 · Kitchen & Dining 17 · Tools & Outdoor 14 · Home Decor 12 · Collectibles 11 · Lighting 11 · Storage 10 · Plants & Planters 7 · Fashion & Accessories 4 |
-| 3D models | 120 `.glb` files, **45.1 MB in total**, in **Vercel Blob** (average 0.38 MB, largest 1.82 MB, all under 3 MB) |
-| Photos | 480 WebP files (a main photo and a second angle, each 1200 px and 600 px), **15 MB** |
-| Studio light (HDRI) | 1.6 MB, self-hosted |
-| One deploy | about 21 MB (the Hobby CLI upload limit is 100 MB) |
-| Live end-to-end test | **34/34 passed**, two runs in a row |
+| 0 | AR fix: "View in your room" opens Scene Viewer (Android) / Quick Look (iPhone) straight from the tap |
+| 1 | **Reviews and ratings**: stars on cards, a rating summary with 5→1 bars, a "Write a review" form with a star picker, a "Verified purchase" badge, a "Top rated" sort and a "4★ & up" filter |
+| 2 | **Wishlist**: a heart on cards and the product page, a heart with a count in the navbar, and a `/wishlist` page. Guests' hearts are saved on the phone and **moved into the account when they log in** |
+| 3 | **Checkout**: a Cart → Delivery → Payment → Confirmation step bar, Division → District lists (all 8 / 64), mobile number check, a delivery charge that updates live, the last address filled in automatically, bKash/Nagad steps, a confirmation page with the order number, and an order **timeline** on "My orders" |
+| 4 | **Will it fit?**: on the product page, enter your free space (cm or feet) and see Fits / Tight fit / Too big with a to-scale plan seen from above. It is remembered for other products |
+| 5 | **Compare**: up to 3 products, a tray that slides up from the bottom, a `/compare` table (sideways scroll on phones), and "Lowest price" / "Best rated" tags |
+| 6 | **Shop**: a filter sidebar (a bottom sheet on phones) for category, price, rating, in stock, colour and 3D/AR; filter chips with "Clear all"; a relevance sort; everything saved in the URL (so links can be shared on Facebook) |
+| 7 | **Product page**: a clearer buy box, a Share button, a "Delivery & payment" box, and Description / Specifications / Reviews sections |
+| 8 | **Home**: "Shop now" + "See how AR works" buttons, a strip of the shop's real features, Top rated (appears once reviews exist), the 3-step "How it works", and a bigger footer |
+| 9 | **Seller dashboard**: 6 KPI cards, a 30-day revenue/sales chart, top sellers, recent reviews, order search and status filter, valid next-step buttons only, cancel with an in-page confirmation (the stock goes back), and a product table with a low-stock filter |
+| 10 | Tests, screenshots, fixes for what they found, and the PRD update |
 
-New screenshots (desktop 1440 px and mobile 375 px) are in [`/screenshots`](screenshots/).
+## ⚠️ Things you should know
 
----
+1. **I fixed wrong product sizes.** All 120 demo products had **height and depth swapped** in their size text (the 3D pipeline stores the model box as width × height × depth, but it was labelled W × D × H). Example: the wooden bowl said 12 cm tall, but it is really 7 cm. I fixed the database (`server/scripts/sizes.js --fix-demo`) and `seed.js`. I did **not** re-run the seed, so no prices or stock were touched.
+2. **The tests left cancelled test orders** for the demo customer (all cancelled, stock returned). To remove them: `npm run seed:clean`. The tests delete their own reviews and wishlist items.
+3. **I removed "3-day returns"** from the hero, the menu and the stats. It was a shop policy that isn't written anywhere yet. Add it back once you have a real return policy page (v1.1).
+4. **Still Vercel Hobby.** Fine for testing; move to **Pro before taking real orders**.
+5. **Ollama was not used.** This task was code, database and testing work, with no bulk text to write, so nothing fitted the "delegate to Ollama" list.
 
-## 📱 Please check on your phone
-1. **"View in your room" (AR).** This is the most important check, because I can't test real AR from a computer.
-   - Open a product, for example a sofa or the **Gothic Victorian Arm Chair**. Tap **3D / AR**, then **📱 View in your room**.
-   - **Android:** it should open the camera and place the chair in your room at its real size. Try 2–3 products.
-   - **iPhone:** it should open Quick Look.
-   - If the AR button doesn't appear, or the model doesn't load in AR, tell me which phone and which product. The fix is known (see "Worth knowing" below).
-2. **Home page on your phone.** The hero should fit the screen with no empty gap. One purple 3D knot should be fully inside the panel. The chat button must not cover "COD · bKash · Nagad · 3-day returns".
-3. **Shop:**
-   - Scroll down and tap **Load more**.
-   - Type a price range.
-   - Tap a category. Its chip should scroll into view and show the count.
-   - Search for "brass" or "wooden chair".
-4. **Product page:** swipe between **3D / AR** and the 2 photos. The 3D light should look the same as the photos.
-5. **Is a price wrong for Bangladesh?** Tell me which product, or change it in the seller dashboard.
+## Decisions I made (change any of them if you want)
 
----
+- **"Inside Dhaka" = Dhaka district.** Every other district pays the outside-Dhaka charge. The **server** decides this from the district, so the browser can't pick the cheaper charge.
+- **Admin role:** reviews can be deleted by their author or an "admin". There is no admin page yet (that's v1.1). An admin can only be made by setting `role: "admin"` on a user in Atlas.
+- **Only customers can write reviews.** Sellers can't review (not even other sellers' products), to avoid fake reviews. Customers see only the reviewer's first name.
+- **"Verified purchase"** = the customer has an order with that product that is not cancelled (it doesn't have to be delivered yet).
+- **Order status:** pending → confirmed → shipped → delivered. Cancelling is allowed until delivered (also after shipping, e.g. a returned parcel) and returns the stock **once**. A cancelled or delivered order can't change again.
+- **Revenue** on the dashboard = the seller's own items in **delivered** orders. "Sales" = orders placed and not cancelled. The chart can show either.
+- **Sellers now see only their own lines** in an order that also has another seller's products.
+- **Product sections instead of hidden tabs** (Description · Specifications · Reviews with a sticky mini-menu), so "No reviews yet → write one" links and Google can reach everything.
+- **"Tight fit"** = less than 10 cm to spare. The product may be turned 90° to fit.
+- **Contact in the footer** says "Phone and e-mail: coming soon". Put your real shop phone/e-mail there (`client/src/App.jsx`, the comment marks the spot).
 
-## ✅ What was done
+## Not finished / known limits
 
-### Step 1: Theme fixes (commit `8cd086a`)
-- **Mobile hero:**
-  - The hero is now as tall as its content, so there is no big empty space.
-  - Phones show **one** 3D knot. It is placed using the panel size, so it is never cut off.
-- **Chat button:** the trust row uses short labels on phones (**COD** · bKash · Nagad · 3-day returns) and stays clear of the chat button.
-- **Image fallbacks:** every product image now has a fallback, in this order: optimised photo → original image → a neutral placeholder. A missing file never shows a broken image. I tested this by blocking all the photos.
-- **Iridescent Serving Dish:** I removed the glass lid (the white blob) from the model itself. That product was later dropped with the other Khronos items (Step 3).
+- **AR on real phones** still needs your test (Android in Chrome, iPhone in Safari). Automated browsers can't open AR.
+- **Top rated** on the home page and the **average rating** KPI stay empty until real customers write reviews. That's on purpose: no fake reviews.
+- **The revenue chart is empty** until an order is marked **Delivered**.
+- **Colour filter**: most demo products have no colours, so only a few colour chips appear.
+- **New seller products without a size**: run `npm run sizes --prefix server`. It fills the size from the description or measures the 3D model, and prints which ones it measured.
+- **Chart keyboard use:** each of the 30 days is its own Tab stop. It works, but it's a lot of tabbing.
+- **The seller order list** shows the latest 500 orders (fine for now; add paging when you are busy).
 
-### Step 2: New theme live
-- Deployed with `npx vercel --prod`. I checked that the live HTML loads the new bundle, that the API returns the new image URLs, and that the pages look right.
+## How to test each feature on the live site
 
-### Step 3: 120 realistic products
-- **Poly Haven API terms:** I read them. Every request sends a unique User-Agent (`Showroom3D-AssetPipeline/1.0`), and requests are made one at a time so the API isn't overloaded. Self-hosted CC0 files need no credit, but **we credit Poly Haven anyway**:
-  - on `/credits`, which lists all 110 models and their authors;
-  - in `CREDITS.md`;
-  - in the site footer.
-- **Pipeline** (`tools/`, explained in the README). For each product:
-  - download the 1k glTF;
-  - compress it to a `.glb` (WebP textures ≤1024 px + meshopt);
-  - render a main photo and a second-angle photo;
-  - upload the model to Vercel Blob.
-- **Photos:**
-  - Lit with Poly Haven's **"Studio Small 09"** HDRI.
-  - Off-white `#F2F1F4` background, soft contact shadow, a natural 3/4 product angle, and the product filling about 80% of the frame.
-  - The **product page 3D viewer uses the same HDRI** on the same background, so the 3D matches the photo.
-- **Names, descriptions, prices, stock:**
-  - Drafted by **Ollama `qwen2.5-coder:14b`** on your GPU, about 12 products per call, as the CLAUDE.md section says.
-  - Then checked in code: clean names with no codes, 2–3 sentences, a price within a fair range, no "Elevate…" openers and no real brand names.
-  - 98 of 110 came from Ollama, and I hand-corrected 26 of those (`tools/fixes/`). 12 failed the checks twice and use my own reference text.
-  - Colours and sizes come from my list, so they match what the 3D model shows.
-- **Khronos models:** I removed the fake-looking ones (corset, fridge, helmet, toy car, bottle and others). I kept the 2 sofas, the 2 chairs, the 3 lamps, the watch, the sneaker and the sunglasses, and re-rendered them with the same HDRI.
-- **4 batches:** each one was seeded, deployed, tested live and committed (`afd6d47`, `3e6d879`, `8ebf1de`, `9ea6005`).
-  - After your message, batches 2–4 were **mixed across categories** (`de11ee8`).
-  - The picks were rebalanced at the same time: +12 kitchen, planter, storage and tool items, −12 repetitive lamps, vases and frames.
+1. **Reviews**: log in as the customer → open a product → scroll to **Reviews** → pick stars, write, **Post review**. Edit or delete it. Then try **Shop → Sort: Top rated** and the **4★ & up** filter.
+2. **Wishlist**: logged **out**, tap a ♥ on a product → log in as the customer → the ♥ count stays and `/wishlist` shows it. Try **Add to cart** and **Remove**.
+3. **Checkout**: add something to the cart → **Cart** shows step 1 → **Continue to delivery** → type a wrong phone (e.g. `0123`) to see the message → choose **Dhaka / Dhaka** (৳70), then another district (৳130) → **Continue** → try bKash without a TrxID → **Place order** → the confirmation page → **Track your order**. Log in again later: the address is filled in already.
+4. **Will it fit?**: open a sofa → **Specifications** → type a width/depth smaller than the sofa ("Too big"), then bigger ("Fits"). Switch to **feet**. Open another product: your space is remembered.
+5. **Compare**: in the Shop, tap the ⫼ button on 3 products (a 4th shows a polite message) → **Compare (3)** in the bottom tray. On a phone, scroll the table sideways.
+6. **Shop filters**: on a phone, tap **Filters** → choose a category, In stock, 3D/AR → **Show N products**. Copy the URL and open it in another tab: the same filters.
+7. **Product page**: the **Share** button (on a phone it opens the share sheet; on a computer it copies the link), the Delivery & payment box, and the sticky Add to cart bar on phones.
+8. **Seller dashboard**: log in as the seller → `/seller`. Search an order number → **Confirm** → **Mark shipped** → **Mark delivered** (only valid next steps are shown). On another order: **Details → Cancel order… → Yes, cancel** (the stock goes back). In **Products**, try **Low stock**.
 
-### Step 4: Shop improvements (commit `95c6359`, plus fixes in `3e6d879`)
-- **Shop:**
-  - 24 products per page with **Load more** and "Showing X of Y".
-  - **Price range** (min/max, showing the range for the current category).
-  - **Category chips with counts**.
-  - **Sort** (newest, price low→high, price high→low).
-  - **Search** across the name, category and description, with every word matched ("brass lamp").
-  - All filters are kept in the URL, so a filtered page can be shared on Facebook.
-- **Home:**
-  - Category cards with real counts.
-  - "Featured in 3D" mixes 6 categories.
-  - New arrivals show the newest products.
-  - The home page now loads 8 products instead of the whole catalogue.
-- **Product page:**
-  - A gallery: **3D / AR** plus 2 photo angles.
-  - Real size (W × D × H cm) and the model credit.
-  - Up to 8 "You may also like" items from the same category.
-- **AI chat:** it now sees **all** products (it used to see only 50), including their sizes. It still answers only from the database.
+## Useful commands
 
-### Step 5: Final check
-The end-to-end test ran on the **live site**: home, shop (category, sort, price, search, load more), product 3D and gallery, add to cart, a COD checkout, My orders, seller login and an order status change. **34/34 passed.**
-
-I then ran `npm run seed:clean`, which deleted 3 test orders from the demo customer only.
-
----
-
-## 🧠 Decisions I made
-1. **The 3D models are in Vercel Blob; the photos stay in the site.**
-   - Vercel Hobby only accepts 100 MB per CLI upload, and the models are 45 MB (they were heading past 100 MB with the originals).
-   - I created a public Blob store, `showroom3d-media` (region Mumbai, `bom1`), connected to the project. Its token is in `.env.local` (git-ignored) and in Vercel's env settings.
-   - The photos are small (15 MB), so they stay as normal site files, which is faster.
-2. **Glass fix:** Poly Haven's 1k downloads use JPG textures, which can't be see-through. That made glass solid: clock faces were black, and lanterns and the oven window were opaque. The pipeline now turns that glass clear (`tools/lib/fix-glass.mjs`), and I re-rendered the 11 affected products.
-3. **The seed is now safe to run any time.**
-   - `npm run seed` updates the demo products by their slug, so product links stay the same.
-   - It never deletes real customers' orders, and it only touches the demo seller's products.
-   - `npm run seed:clean` also removes the **demo customer's** test orders.
-4. **No 3D "instancing"** in the compressed models (it broke the chess set's size), so the models stay simple for AR viewers.
-5. **Category names:** "Kitchen & Dining", "Plants & Planters", "Tools & Outdoor" and "Fashion & Accessories". The old Unsplash category photos are reused for the matching categories. Tools, Storage and Plants use a product photo.
-6. **Brand names are not allowed** in the product text. Ollama once wrote "vintage Casio look", so the checker now blocks brand names.
-7. I updated one line in CLAUDE.md (how the seed works). **The "Saving Claude tokens" section is unchanged.**
-
-## ⚠️ Skipped or worth knowing
-- **No potted plants from Poly Haven:** every Poly Haven plant model is a loose plant without a pot, so none was sellable. Plants & Planters has 7 products: 3 potted plants, a succulent and 3 planters.
-- **AR is still untested on real phones.**
-  - The models use meshopt + WebP. The browser 3D view and WebXR AR (tried first on Android Chrome) handle these, and so does iPhone Quick Look (model-viewer converts the model).
-  - **Android's Scene Viewer fallback** may not support meshopt. If AR fails on your phone, the fix is to also upload a plain `.glb` for AR. That is easy to add to the pipeline, and the Blob store has room (1 GB).
-- **Vercel Blob free limits:** 1 GB storage and **10 GB downloads a month** (about 25,000 model views). If you go over, Vercel doesn't charge you; it **blocks Blob for 30 days**. Like Vercel Hobby itself, it is for testing only. **Move to Pro before taking real orders.**
-- **Small framing:** a few photos show the product smaller than the rest, because of the product's shape:
-  - the brass diya lantern (long chain);
-  - the digital watch (open strap);
-  - the tea set (spread-out pieces).
-- **Product ids:** the 10 kept Khronos products got new ids when they were re-added (there were no real orders, so nothing broke). Since then, ids stay the same.
-- **Still from before:**
-  - the bKash/Nagad numbers are placeholders;
-  - the language switch is UI only;
-  - the policy pages are marked "soon".
-- `claude-local.ps1` (your file) is untracked, and I left it alone.
-- I stopped the two servers I started this session (ports 5055 and 4180). Nothing else is running from me.
-
-## 🔁 To redo or extend later (in `D:\Projects\showroom3d\tools`)
 ```
-node catalog-copy.mjs <start> <count>   # Ollama drafts names, descriptions and prices, then they are checked
-node polyhaven.mjs <start> <count>      # model -> .glb -> 2 photos -> Vercel Blob
-node edit-copy.mjs fixes/<file>.json    # hand fixes (renames the photos, no re-render)
-node credits-models.mjs                 # update the credits
-cd .. && npm run seed && npx vercel --prod
-```
-
-## Commits (oldest first)
-```
-8cd086a Step 1: mobile hero fits content with one 3D shape, trust row clear of chat, image fallbacks, dish without lid
-95c6359 Shop: load more (24 per page), price range, category counts, sort, word search; product gallery; leaner home
-afd6d47 Batch 1: 30 Poly Haven products + 10 kept Khronos products, models on Vercel Blob
-d32888f Morning report: batch 1 live
-de11ee8 Rebalance Poly Haven picks: more Kitchen, Plants, Storage and Tools; interleave batches 2-4 by category
-3e6d879 Batch 2: 30 more products across Kitchen, Decor, Plants, Storage, Tools, Collectibles (74 live)
-5195938 E2E test: pagination, load more, category counts, price range, search and product gallery checks
-8ebf1de Batch 3: 30 more products (100 live); tools/edit-copy.mjs for hand edits of the Ollama drafts
-9ea6005 Batch 4: last 20 products (120 live); clear glass fix; mixed featured products; credits
-26c11fa Final check: live e2e 34/34, new screenshots, footer credits Poly Haven; e2e waits for real conditions
-(+ this report)
+npm run dev                       # API on 5000 + website on 5173
+npm test                          # all API + browser tests (start npm run dev first)
+npm run sizes --prefix server     # fill missing product sizes
+npm run seed:clean                # remove the demo customer's test orders
+node tools/v2-shots.mjs screenshots/v2 / /shop     # screenshots at 375 px and 1440 px
 ```

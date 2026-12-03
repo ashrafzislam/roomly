@@ -33,6 +33,18 @@ It starts as a Web Engineering lab project and becomes the first product of the 
 - AI chat answering from the product database (Gemini, with a rule-based fallback)
 - JWT auth, bcrypt passwords, server-side prices, stock control
 
+### v1.5: Shopping update, "Roomly v2" (DONE, 4 Dec 2026)
+- Reviews and ratings: one review per customer per product, "Verified purchase" badge, rating summary with 5→1 bars, Top rated sort and 4★/3★ filters
+- Wishlist: hearts on cards and the product page; saved in the account (guests: on the device, merged after login)
+- Checkout: Cart → Delivery → Payment → Confirmation steps, all 8 divisions and 64 districts, Bangladeshi mobile check, live delivery charge, saved last address, confirmation page, order timeline
+- "Will it fit?": the customer's free space vs the product's size, with a to-scale top-down plan (cm or feet); structured product sizes (W × D × H)
+- Compare up to 3 products (price, rating, size, fits-your-space, stock, 3D/AR)
+- Shop: filter sidebar / mobile bottom sheet (category, price, rating, in stock, colour, 3D/AR), active-filter chips, relevance sort, all filters in the URL, filtering on the server
+- Product page: Description · Specifications · Reviews, delivery & payment box from the shop settings, share button
+- Home: new hero CTAs, real-feature strip, top rated section, 3-step "How it works", fuller footer
+- Seller dashboard: KPIs, 30-day revenue/sales chart, top sellers, recent reviews, order search and valid status changes, low-stock filter
+- Tests: API tests (`npm run test:api`) and browser end-to-end tests (`npm run test:e2e`), both runnable against the live site
+
 ### v1.1: Production hardening (NEXT)
 - Security: helmet, rate limits (login, register, chat), input validation, CORS restricted to known domains, mongo sanitising
 - Admin role: approve or suspend sellers, hide products, view all orders (`ADMIN_EMAIL` in env)
@@ -58,16 +70,20 @@ It starts as a Web Engineering lab project and becomes the first product of the 
 - AI chat connected to Facebook Messenger and WhatsApp
 - Subscription plans for sellers (free tier with limited products, paid tiers)
 - Analytics: views, 3D interactions, conversion per product
-- Reviews and ratings, coupons, wishlists
+- Coupons (reviews, ratings and wishlists were done in v1.5)
 
 ## 6. Functional requirements (current and v1.1)
 1. Users register as customer or seller; sellers need admin approval before selling (v1.1).
 2. Products have a name, description, category, price (BDT), stock, colours, sizes, image and an optional .glb model.
 3. The cart is stored in the browser; at checkout the server re-checks prices and stock.
-4. Delivery charge depends on area (inside or outside Dhaka) and is set in env.
+4. Delivery charge depends on the district: Dhaka district is "inside Dhaka", every other district is "outside Dhaka". The server works this out; the charges are set in env.
 5. Payment methods: COD, bKash, Nagad. Non-COD orders need a TrxID and start as "pending_verification".
-6. Order status flow: pending → confirmed → shipped → delivered, or cancelled (cancelling returns the stock).
+6. Order status flow: pending → confirmed → shipped → delivered, or cancelled from pending, confirmed or shipped (cancelling returns the stock once). Other changes are refused. Every change is saved with its time for the customer's timeline.
 7. The AI chat only uses real shop data and never invents products, prices or stock.
+8. Reviews: only logged-in customers; rating is a whole number 1–5, title ≤ 80 and text ≤ 1000 characters; one review per customer per product (editable); the author or an admin can delete it. "Verified purchase" = the customer has a non-cancelled order with that product. Product.ratingAvg / ratingCount are recalculated on every change.
+9. Checkout validation: name, Bangladeshi mobile (01[3-9] + 8 digits), division and district from the official list, address ≤ 300, note ≤ 300; bKash/Nagad TrxID is 6–20 letters and numbers.
+10. Product size is stored in cm as size { w, d, h } (from the seller form, the description text or the 3D model's bounding box). "Tight fit" means less than 10 cm to spare.
+11. The site never shows invented reviews, testimonials, customer counts or shop policies; empty states are used instead.
 
 ## 7. Non-functional requirements
 - **Security:** OWASP basics, no secrets in git, least-privilege database access, HTTPS only
