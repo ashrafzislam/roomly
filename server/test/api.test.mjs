@@ -221,3 +221,18 @@ test('client and server use the same district list', async () => {
   const body = (s) => s.slice(s.indexOf('export const DIVISIONS'));
   assert.equal(body(a), body(b));
 });
+
+describe('product size', () => {
+  test('every product has a structured size in cm', async () => {
+    const r = await call('/products?page=1&limit=60');
+    for (const p of r.data.items) assert.ok(p.size?.w > 0 && p.size?.d > 0 && p.size?.h > 0, `${p.name} has a size`);
+  });
+  test('seller size input is validated (nothing is saved when it is wrong)', async () => {
+    const mine = (await call('/products/mine', { token: seller })).data[0];
+    for (const size of [{ w: -1, d: 2, h: 3 }, { w: 1, d: '', h: 3 }, { w: 1, d: 2, h: 99999 }, 'big']) {
+      const r = await call(`/products/${mine._id}`, { method: 'PUT', token: seller, body: { size } });
+      assert.equal(r.status, 400, JSON.stringify(size));
+    }
+    assert.deepEqual((await call(`/products/${mine._id}`)).data.size, mine.size);
+  });
+});

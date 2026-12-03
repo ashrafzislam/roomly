@@ -6,7 +6,7 @@ import { useToast } from '../../context/ToastContext.jsx';
 import ModelViewer from '../../components/ModelViewer.jsx';
 import { MAX_PHOTOS, checkModel, checkPhoto, discardUploads, fileSize, uploadModel, uploadPhoto } from '../../uploads.js';
 
-const EMPTY = { name: '', description: '', category: '', price: '', stock: '', colors: '', sizes: '', image: '', modelUrl: '', arModelUrl: '', featured: false };
+const EMPTY = { name: '', description: '', category: '', price: '', stock: '', colors: '', sizes: '', image: '', modelUrl: '', arModelUrl: '', featured: false, sizeW: '', sizeD: '', sizeH: '' };
 let nextKey = 0;
 const key = () => `k${++nextKey}`;
 
@@ -24,6 +24,7 @@ export default function ProductForm() {
   const { user } = useAuth();
   const toast = useToast();
   const [form, setForm] = useState(EMPTY);
+  const loadedSize = useRef(null); // W/D/H as loaded, so an unchanged size is not re-sent
   // photos: { key, photo, thumb, preview, status: 'done' | 'uploading' | 'processing' | 'error', progress, error }
   const [photos, setPhotos] = useState([]);
   // model upload state: null, or { name, size, status: 'uploading' | 'processing' | 'done' | 'error', progress, error, warning }
@@ -38,7 +39,9 @@ export default function ProductForm() {
     if (!id) return;
     api(`/products/${id}`)
       .then((p) => {
-        setForm({ ...EMPTY, ...p, image: p.media?.photo ? '' : p.image || '', colors: p.colors.join(', '), sizes: p.sizes.join(', ') });
+        const sz = { sizeW: p.size?.w ?? '', sizeD: p.size?.d ?? '', sizeH: p.size?.h ?? '' };
+        loadedSize.current = JSON.stringify(Object.values(sz).map(String));
+        setForm({ ...EMPTY, ...p, ...sz, image: p.media?.photo ? '' : p.image || '', colors: p.colors.join(', '), sizes: p.sizes.join(', ') });
         if (p.media?.photo) {
           const list = [{ photo: p.media.photo, thumb: p.media.thumb || p.media.photo }, ...(p.media.gallery || [])];
           setPhotos(list.filter((x) => x.photo).map((x) => ({ key: key(), photo: x.photo, thumb: x.thumb || x.photo, status: 'done' })));
@@ -143,6 +146,10 @@ export default function ProductForm() {
       arModelUrl: form.arModelUrl,
       featured: Boolean(form.featured),
     };
+    const sizeNow = [form.sizeW, form.sizeD, form.sizeH].map(String);
+    if (JSON.stringify(sizeNow) !== loadedSize.current) {
+      body.size = sizeNow.every((v) => v === '') ? null : { w: form.sizeW, d: form.sizeD, h: form.sizeH };
+    }
     try {
       await api(id ? `/products/${id}` : '/products', { method: id ? 'PUT' : 'POST', body });
       toast(id ? 'Product updated' : 'Product added');
@@ -171,6 +178,14 @@ export default function ProductForm() {
           <label>Colors (comma separated)<input value={form.colors} onChange={set('colors')} placeholder="Black, White" /></label>
           <label>Sizes (comma separated)<input value={form.sizes} onChange={set('sizes')} placeholder="40, 41, 42" /></label>
         </div>
+        <fieldset className="size-fields">
+          <legend>Product size in cm <small className="muted">(used by “Will it fit?” and Compare)</small></legend>
+          <div className="three">
+            <label>Width<input type="number" inputMode="decimal" min="0.1" max="2000" step="0.1" value={form.sizeW} onChange={set('sizeW')} placeholder="e.g. 85" /></label>
+            <label>Depth<input type="number" inputMode="decimal" min="0.1" max="2000" step="0.1" value={form.sizeD} onChange={set('sizeD')} placeholder="e.g. 77" /></label>
+            <label>Height<input type="number" inputMode="decimal" min="0.1" max="2000" step="0.1" value={form.sizeH} onChange={set('sizeH')} placeholder="e.g. 107" /></label>
+          </div>
+        </fieldset>
 
         <fieldset className="upload-block">
           <legend>Photos <small className="muted">({photos.length}/{MAX_PHOTOS})</small></legend>

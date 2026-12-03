@@ -18,7 +18,14 @@ const productSchema = new mongoose.Schema(
     arModelUrl: { type: String, default: '' },
     iosModelUrl: { type: String, default: '' },
     featured: { type: Boolean, default: false }, // shown on the home page (keep these models small)
-    dimensions: { type: String, default: '' }, // e.g. "85 × 77 × 107 cm (W × D × H)"
+    dimensions: { type: String, default: '' },
+    // Structured size in cm, used by "Will it fit?" and Compare (filled from `dimensions` or the 3D model's bounding box)
+    size: {
+      w: { type: Number, min: 0 },
+      d: { type: Number, min: 0 },
+      h: { type: Number, min: 0 },
+      source: { type: String, enum: ['text', 'model', 'seller'] }, // where the numbers came from
+    }, // e.g. "85 × 77 × 107 cm (W × D × H)"
     // Optimised files served by the website itself (compressed .glb + studio photos rendered from it).
     // When set, the website uses these instead of image/modelUrl. Cleared if the seller changes image/modelUrl.
     media: {

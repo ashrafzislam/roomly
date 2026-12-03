@@ -2,6 +2,7 @@ import { Router } from 'express';
 import Product from '../models/Product.js';
 import { requireAuth, requireSeller } from '../middleware/auth.js';
 import { isId } from '../validate.js';
+import { cleanSize, formatDimensions } from '../size.js';
 import { isOwnUpload, productFiles, deleteUnused, sweepOrphans } from '../blob.js';
 
 const router = Router();
@@ -12,6 +13,12 @@ const EDITABLE = ['name', 'description', 'category', 'price', 'stock', 'colors',
 function pick(body) {
   const data = {};
   for (const key of EDITABLE) if (body[key] !== undefined) data[key] = body[key];
+  // size from the three W/D/H inputs; the text version is kept in step for the chat and older pages
+  if (body.size !== undefined) {
+    const size = cleanSize(body.size);
+    data.size = size ? { ...size, source: 'seller' } : undefined;
+    data.dimensions = size ? formatDimensions(size) : '';
+  }
   return data;
 }
 

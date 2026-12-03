@@ -55,7 +55,9 @@ async function run() {
       colors: p.colors,
       sizes: p.sizes,
       featured: p.featured,
-      dimensions: m.dims ? `${m.dims.join(' × ')} cm (W × D × H)` : '',
+      // m.dims is the model's bounding box in glTF axes [x, y, z] = [width, HEIGHT, depth] (Y is up)
+      dimensions: m.dims ? `${m.dims[0]} × ${m.dims[2]} × ${m.dims[1]} cm (W × D × H)` : '',
+      ...(m.dims ? { size: { w: m.dims[0], d: m.dims[2], h: m.dims[1], source: 'model' } } : {}),
       image: photo,
       modelUrl: m.model,
       arModelUrl: m.arModel || '',

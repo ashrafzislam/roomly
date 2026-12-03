@@ -13,6 +13,7 @@ import ProductImage from '../components/ProductImage.jsx';
 import Reviews from '../components/Reviews.jsx';
 import { Stars } from '../components/Stars.jsx';
 import HeartButton from '../components/HeartButton.jsx';
+import WillItFit from '../components/WillItFit.jsx';
 
 function ProductSkeleton() {
   return (
@@ -219,6 +220,8 @@ export default function ProductPage() {
               <li>💳 bKash · Nagad · Cash on delivery</li>
               <li>💬 Questions? Ask the shop assistant (bottom right)</li>
             </ul>
+            <WillItFit product={product} />
+
             {(product.dimensions || product.media?.credit) && (
               <dl className="specs">
                 {product.dimensions && (<><dt>Size</dt><dd>{product.dimensions}</dd></>)}
