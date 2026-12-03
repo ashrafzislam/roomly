@@ -46,5 +46,9 @@ const productSchema = new mongoose.Schema(
 productSchema.index({ category: 1, price: 1 });
 productSchema.index({ ratingAvg: -1, ratingCount: -1 });
 productSchema.index({ createdAt: -1 });
+productSchema.index({ featured: -1, createdAt: -1 });
+productSchema.index({ price: 1 });
+productSchema.index({ stock: 1 });
+productSchema.index({ colors: 1 });
 
 export default mongoose.model('Product', productSchema);

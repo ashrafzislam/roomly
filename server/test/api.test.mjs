@@ -236,3 +236,43 @@ describe('product size', () => {
     assert.deepEqual((await call(`/products/${mine._id}`)).data.size, mine.size);
   });
 });
+
+describe('product filters and sorting (server side)', () => {
+  const list = async (q) => (await call(`/products?page=1&limit=60&${q}`)).data;
+  test('price range, in stock, 3D only, category', async () => {
+    const r = await list('minPrice=1000&maxPrice=5000&inStock=1&has3d=1&category=Lighting');
+    assert.ok(r.items.length > 0);
+    for (const p of r.items) {
+      assert.ok(p.price >= 1000 && p.price <= 5000);
+      assert.ok(p.stock > 0);
+      assert.ok(p.media?.model || p.modelUrl);
+      assert.equal(p.category, 'Lighting');
+    }
+  });
+  test('price sorts are ordered and the count matches', async () => {
+    const asc = await list('sort=price-asc');
+    const prices = asc.items.map((p) => p.price);
+    assert.deepEqual(prices, [...prices].sort((a, b) => a - b));
+    const desc = await list('sort=price-desc');
+    assert.ok(desc.items[0].price >= desc.items.at(-1).price);
+    assert.equal(asc.total, desc.total);
+  });
+  test('relevance puts name matches first', async () => {
+    const r = await list('search=lamp&sort=relevance');
+    assert.ok(r.items.length > 0);
+    assert.match(r.items[0].name, /lamp/i);
+  });
+  test('colour filter, colour facets and bad input are safe', async () => {
+    const facets = (await list('')).colors;
+    assert.ok(Array.isArray(facets));
+    if (facets.length) {
+      const c = facets[0].name;
+      const r = await list(`color=${encodeURIComponent(c)}`);
+      for (const p of r.items) assert.ok(p.colors.some((x) => x.toLowerCase() === c.toLowerCase()));
+    }
+    for (const q of ['minPrice=abc', 'sort=$where', 'color=.*', 'category[$ne]=x', 'page=-5&limit=9999', 'minRating=99']) {
+      assert.equal((await call(`/products?page=1&${q}`)).status, 200, q);
+    }
+    assert.equal((await list('color=.*')).total, 0, 'regex characters are matched literally');
+  });
+});

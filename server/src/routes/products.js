@@ -87,34 +87,69 @@ function searchFilter(search) {
   };
 }
 
-// GET /api/products?search=&category=&featured=1&minPrice=&maxPrice=&sort=newest|price-asc|price-desc&page=1&limit=24
-// Without page/limit it returns a plain array (all matching products), as before.
+// GET /api/products?search=&category=&minPrice=&maxPrice=&minRating=4&inStock=1&color=Black&has3d=1&featured=1&ids=a,b
+//                  &sort=relevance|newest|price-asc|price-desc|rating&page=1&limit=24
+// Without page/limit it returns a plain array (all matching products), as before (used by the chat and older pages).
+const HAS_3D = { $or: [{ 'media.model': { $nin: [null, ''] } }, { modelUrl: { $nin: [null, ''] } }] };
+
+function buildFilters(q) {
+  const and = [];
+  const base = searchFilter(q.search);
+  if (base.$and) and.push(...base.$and);
+  if (q.category && q.category !== 'All') and.push({ category: String(q.category).slice(0, 60) });
+  if (q.featured === '1') and.push({ featured: true });
+  if (q.ids !== undefined) and.push({ _id: { $in: String(q.ids).split(',').filter(isId).slice(0, 60) } }); // wishlist / compare
+  const minRating = Number(q.minRating);
+  if (minRating >= 1 && minRating <= 5) and.push({ ratingAvg: { $gte: minRating } });
+  if (q.inStock === '1') and.push({ stock: { $gt: 0 } });
+  if (q.has3d === '1') and.push(HAS_3D);
+  // everything except price and colour: the panel shows the price range and colours available for these
+  const scope = and.length ? { $and: [...and] } : {};
+  if (q.color) {
+    const colors = String(q.color).split(',').map((c) => c.trim()).filter(Boolean).slice(0, 10);
+    if (colors.length) and.push({ colors: { $in: colors.map((c) => new RegExp(`^${escapeRegex(c)}$`, 'i')) } });
+  }
+  const num = (v) => (v === '' || v === undefined || !Number.isFinite(Number(v)) ? null : Math.max(0, Number(v)));
+  const min = num(q.minPrice), max = num(q.maxPrice);
+  if (min !== null || max !== null) and.push({ price: { ...(min !== null ? { $gte: min } : {}), ...(max !== null ? { $lte: max } : {}) } });
+  return { filter: and.length ? { $and: and } : {}, scope };
+}
+
+// "relevance": name matches first, then category, then description; without a search: featured, then newest
+function relevanceStages(search) {
+  const words = String(search || '').trim().split(/\s+/).filter(Boolean).slice(0, 6).map(escapeRegex);
+  const hit = (field, weight) => words.map((w) => ({ $cond: [{ $regexMatch: { input: { $ifNull: [field, ''] }, regex: w, options: 'i' } }, weight, 0] }));
+  return [
+    { $addFields: { _score: words.length ? { $add: [...hit('$name', 10), ...hit('$category', 4), ...hit('$description', 1)] } : 0 } },
+    { $sort: { _score: -1, featured: -1, createdAt: -1, _id: -1 } },
+  ];
+}
+
 router.get('/', async (req, res) => {
-  const { search, category, minPrice, maxPrice } = req.query;
-  const base = searchFilter(search);
-  if (category && category !== 'All') base.category = String(category);
-  if (req.query.featured === '1') base.featured = true;
-  if (req.query.ids !== undefined) base._id = { $in: String(req.query.ids).split(',').filter(isId).slice(0, 60) }; // wishlist / compare
-  const minRating = Number(req.query.minRating);
-  if (minRating >= 1 && minRating <= 5) base.ratingAvg = { $gte: minRating };
-  const filter = { ...base };
-  const min = Number(minPrice), max = Number(maxPrice);
-  if (Number.isFinite(min) && minPrice !== '' && minPrice !== undefined) filter.price = { ...filter.price, $gte: min };
-  if (Number.isFinite(max) && maxPrice !== '' && maxPrice !== undefined) filter.price = { ...filter.price, $lte: max };
-  const sort = SORTS[req.query.sort] || SORTS.newest;
+  const { filter, scope } = buildFilters(req.query);
+  const sortKey = req.query.sort === 'relevance' || SORTS[req.query.sort] ? req.query.sort : 'newest';
 
   if (req.query.page === undefined && req.query.limit === undefined) {
-    return res.json(await Product.find(filter).sort(sort));
+    return res.json(await Product.find(filter).sort(SORTS[sortKey] || SORTS.newest).limit(500));
   }
   const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 24, 1), 60);
-  const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
-  const [items, total, range] = await Promise.all([
-    Product.find(filter).sort(sort).skip((page - 1) * limit).limit(limit),
+  const page = Math.min(Math.max(parseInt(req.query.page, 10) || 1, 1), 1000);
+  const skip = (page - 1) * limit;
+  const itemsQuery = sortKey === 'relevance'
+    ? Product.aggregate([{ $match: filter }, ...relevanceStages(req.query.search), { $skip: skip }, { $limit: limit }, { $project: { _score: 0 } }])
+    : Product.find(filter).sort(SORTS[sortKey]).skip(skip).limit(limit);
+  const [items, total, range, colors] = await Promise.all([
+    itemsQuery,
     Product.countDocuments(filter),
-    // price range of the current search/category (ignores the price filter), for the price slider
-    Product.aggregate([{ $match: base }, { $group: { _id: null, min: { $min: '$price' }, max: { $max: '$price' } } }]),
+    // price range and colours of the current search/category/other filters, for the filter panel
+    Product.aggregate([{ $match: scope }, { $group: { _id: null, min: { $min: '$price' }, max: { $max: '$price' } } }]),
+    Product.aggregate([{ $match: scope }, { $unwind: '$colors' }, { $group: { _id: { $toLower: '$colors' }, name: { $first: '$colors' }, count: { $sum: 1 } } }, { $sort: { count: -1, name: 1 } }, { $limit: 24 }]),
   ]);
-  res.json({ items, total, page, pages: Math.max(Math.ceil(total / limit), 1), limit, priceRange: { min: range[0]?.min ?? 0, max: range[0]?.max ?? 0 } });
+  res.json({
+    items, total, page, pages: Math.max(Math.ceil(total / limit), 1), limit,
+    priceRange: { min: range[0]?.min ?? 0, max: range[0]?.max ?? 0 },
+    colors: colors.map((c) => ({ name: c.name, count: c.count })),
+  });
 });
 
 // GET /api/products/categories            -> ["Furniture", ...]
