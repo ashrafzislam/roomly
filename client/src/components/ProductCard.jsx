@@ -7,6 +7,7 @@ import { modelSrc } from '../media.js';
 import ProductImage from './ProductImage.jsx';
 import { RatingBadge } from './Stars.jsx';
 import HeartButton from './HeartButton.jsx';
+import CompareButton from './CompareButton.jsx';
 
 const HOVER_DELAY = 350; // ms the mouse must rest on a card before the 3D model loads
 
@@ -69,6 +70,7 @@ export default function ProductCard({ product }) {
       </Link>
       <div className="card-actions">
         <HeartButton product={product} />
+        <CompareButton product={product} />
       </div>
     </div>
   );

@@ -6,6 +6,7 @@ import { AuthProvider } from './context/AuthContext.jsx';
 import { CartProvider } from './context/CartContext.jsx';
 import { ToastProvider } from './context/ToastContext.jsx';
 import { WishlistProvider } from './context/WishlistContext.jsx';
+import { CompareProvider } from './context/CompareContext.jsx';
 import './styles.css';
 
 // Note: @google/model-viewer is loaded on demand by components/ModelViewer.jsx
@@ -17,7 +18,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(
         <AuthProvider>
           <CartProvider>
             <WishlistProvider>
-              <App />
+              <CompareProvider>
+                <App />
+              </CompareProvider>
             </WishlistProvider>
           </CartProvider>
         </AuthProvider>

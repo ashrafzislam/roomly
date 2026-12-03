@@ -14,6 +14,7 @@ import Reviews from '../components/Reviews.jsx';
 import { Stars } from '../components/Stars.jsx';
 import HeartButton from '../components/HeartButton.jsx';
 import WillItFit from '../components/WillItFit.jsx';
+import CompareButton from '../components/CompareButton.jsx';
 
 function ProductSkeleton() {
   return (
@@ -213,6 +214,7 @@ export default function ProductPage() {
 
             <div className="secondary-actions">
               <HeartButton product={product} withLabel className="labelled" />
+              <CompareButton product={product} withLabel />
             </div>
 
             <ul className="info-list">
