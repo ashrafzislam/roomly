@@ -7,7 +7,8 @@ import { useToast } from '../context/ToastContext.jsx';
 import ModelViewer from '../components/ModelViewer.jsx';
 import ArButton from '../components/ArButton.jsx';
 import ProductCard from '../components/ProductCard.jsx';
-import { CubeIcon } from '../components/Icons.jsx';
+import { ChatIcon, CubeIcon, TruckIcon, WalletIcon } from '../components/Icons.jsx';
+import ShareButton from '../components/ShareButton.jsx';
 import { galleryOf, modelSrc, photoSrc } from '../media.js';
 import ProductImage from '../components/ProductImage.jsx';
 import Reviews from '../components/Reviews.jsx';
@@ -167,74 +168,119 @@ export default function ProductPage() {
               <Stars value={product.ratingAvg || 0} size={16} />
               <span>{product.ratingCount ? `${product.ratingAvg.toFixed(1)} · ${product.ratingCount} ${product.ratingCount === 1 ? 'review' : 'reviews'}` : 'No reviews yet'}</span>
             </a>
-            <p className="price big">{taka(product.price)}</p>
-            <p className={inStock ? (product.stock <= 3 ? 'warn' : 'ok') : 'danger'}>
-              {inStock ? (product.stock <= 3 ? `Only ${product.stock} left` : 'In stock') : 'Out of stock'}
-            </p>
-            {product.description && <p className="muted">{product.description}</p>}
+            <div className="price-row-pp">
+              <p className="price big">{taka(product.price)}</p>
+              <span className={`stock-pill ${inStock ? (product.stock <= 3 ? 'warn' : 'ok') : 'danger'}`}>
+                {inStock ? (product.stock <= 3 ? `Only ${product.stock} left` : 'In stock') : 'Out of stock'}
+              </span>
+            </div>
+            {product.description && (
+              <p className="excerpt">{product.description} <a href="#description" className="sr-only">Read the full description</a></p>
+            )}
 
             {product.colors?.length > 0 && (
-              <div className="option">
-                <b>Color <span className="muted">· {color}</span></b>
+              <div className="option" role="group" aria-label="Colour">
+                <b>Colour <span className="muted">· {color}</span></b>
                 <div className="chips">
                   {product.colors.map((c) => (
-                    <button key={c} aria-pressed={c === color} className={`chip ${c === color ? 'active' : ''}`} onClick={() => setColor(c)}>{c}</button>
+                    <button key={c} type="button" aria-pressed={c === color} className={`chip ${c === color ? 'active' : ''}`} onClick={() => setColor(c)}>{c}</button>
                   ))}
                 </div>
               </div>
             )}
             {product.sizes?.length > 0 && (
-              <div className="option">
+              <div className="option" role="group" aria-label="Size">
                 <b>Size <span className="muted">· {size}</span></b>
                 <div className="chips">
                   {product.sizes.map((s) => (
-                    <button key={s} aria-pressed={s === size} className={`chip ${s === size ? 'active' : ''}`} onClick={() => setSize(s)}>{s}</button>
+                    <button key={s} type="button" aria-pressed={s === size} className={`chip ${s === size ? 'active' : ''}`} onClick={() => setSize(s)}>{s}</button>
                   ))}
                 </div>
               </div>
             )}
 
             {inStock && (
-              <>
-                <div className="option">
-                  <b>Quantity</b>
-                  <div className="qty">
-                    <button onClick={() => setQty(Math.max(1, qty - 1))} aria-label="Decrease quantity">−</button>
-                    <span aria-live="polite">{qty}</span>
-                    <button onClick={() => setQty(Math.min(product.stock, qty + 1))} aria-label="Increase quantity">+</button>
-                    <small className="muted">{product.stock} available</small>
-                  </div>
+              <div className="option">
+                <b id="qty-label">Quantity</b>
+                <div className="qty" role="group" aria-labelledby="qty-label">
+                  <button type="button" onClick={() => setQty(Math.max(1, qty - 1))} disabled={qty <= 1} aria-label="Decrease quantity">−</button>
+                  <span aria-live="polite">{qty}</span>
+                  <button type="button" onClick={() => setQty(Math.min(product.stock, qty + 1))} disabled={qty >= product.stock} aria-label="Increase quantity">+</button>
+                  <small className="muted">{product.stock} available</small>
                 </div>
-                <div className="actions desktop-only">
-                  <button className="btn lg" onClick={() => add(true)}>Buy now</button>
-                  <button className="btn ghost lg" onClick={() => add(false)}>Add to cart</button>
-                </div>
-              </>
+              </div>
+            )}
+            {inStock ? (
+              <div className="actions desktop-only">
+                <button className="btn lg" onClick={() => add(false)}>Add to cart</button>
+                <button className="btn ghost lg" onClick={() => add(true)}>Buy now</button>
+              </div>
+            ) : (
+              <p className="alert info">This product is out of stock. Save it to your wishlist to find it again later.</p>
             )}
 
             <div className="secondary-actions">
               <HeartButton product={product} withLabel className="labelled" />
               <CompareButton product={product} withLabel />
+              <ShareButton title={product.name} text={`${product.name}, ${taka(product.price)} on Roomly`} />
             </div>
 
-            <ul className="info-list">
-              <li>🚚 Delivery: {taka(shop.deliveryDhaka)} inside Dhaka · {taka(shop.deliveryOutside)} outside Dhaka</li>
-              <li>💳 bKash · Nagad · Cash on delivery</li>
-              <li>💬 Questions? Ask the shop assistant (bottom right)</li>
-            </ul>
-            <WillItFit product={product} />
-
-            {(product.dimensions || product.media?.credit) && (
-              <dl className="specs">
-                {product.dimensions && (<><dt>Size</dt><dd>{product.dimensions}</dd></>)}
-                {product.media?.credit && (<><dt>3D model</dt><dd>{product.media.credit}</dd></>)}
-              </dl>
-            )}
+            <section className="delivery-box" aria-labelledby="delivery-title">
+              <h2 id="delivery-title" className="sr-only">Delivery and payment</h2>
+              <div className="db-row">
+                <TruckIcon width={22} height={22} />
+                <div>
+                  <b>Delivery all over Bangladesh</b>
+                  <span>{taka(shop.deliveryDhaka)} inside Dhaka · {taka(shop.deliveryOutside)} outside Dhaka</span>
+                </div>
+              </div>
+              <div className="db-row">
+                <WalletIcon width={22} height={22} />
+                <div>
+                  <b>Cash on delivery, bKash or Nagad</b>
+                  <span>Pay in cash when it arrives, or send money and enter the transaction ID at checkout.</span>
+                </div>
+              </div>
+              <div className="db-row">
+                <ChatIcon width={22} height={22} />
+                <div>
+                  <b>Questions?</b>
+                  <span>Ask the shop assistant (bottom right), in English or Bangla.</span>
+                </div>
+              </div>
+            </section>
           </div>
         </div>
 
-        <section className="product-reviews" id="reviews" aria-labelledby="reviews-title">
-          <div className="section-head"><h2 id="reviews-title">Reviews</h2></div>
+        <nav className="pp-nav" aria-label="Product information">
+          <a href="#description">Description</a>
+          <a href="#specs">Specifications</a>
+          <a href="#reviews">Reviews{product.ratingCount ? ` (${product.ratingCount})` : ''}</a>
+        </nav>
+
+        <section className="pp-section" id="description" aria-labelledby="description-title">
+          <h2 id="description-title">Description</h2>
+          <p className="pp-description">{product.description || 'The seller has not added a description yet.'}</p>
+        </section>
+
+        <section className="pp-section" id="specs" aria-labelledby="specs-title">
+          <h2 id="specs-title">Specifications</h2>
+          <div className="specs-grid">
+            <dl className="specs">
+              <dt>Size (W × D × H)</dt>
+              <dd>{product.size?.w ? `${product.size.w} × ${product.size.d} × ${product.size.h} cm` : product.dimensions || 'Not given'}</dd>
+              <dt>Category</dt><dd>{product.category}</dd>
+              {product.colors?.length > 0 && (<><dt>Colours</dt><dd>{product.colors.join(', ')}</dd></>)}
+              {product.sizes?.length > 0 && (<><dt>Sizes</dt><dd>{product.sizes.join(', ')}</dd></>)}
+              <dt>3D view</dt><dd>{modelSrc(product) ? 'Yes, rotate it above or see it in your room with AR' : 'Photos only'}</dd>
+              {product.media?.credit && (<><dt>3D model</dt><dd>{product.media.credit}</dd></>)}
+            </dl>
+            <WillItFit product={product} />
+          </div>
+        </section>
+
+        <section className="pp-section product-reviews" id="reviews" aria-labelledby="reviews-title">
+          <h2 id="reviews-title">Reviews</h2>
           <Reviews
             productId={product._id}
             onRatingChange={(s) => setProduct((p) => (p && (p.ratingAvg !== s.average || p.ratingCount !== s.count) ? { ...p, ratingAvg: s.average, ratingCount: s.count } : p))}

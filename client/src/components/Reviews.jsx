@@ -156,6 +156,7 @@ export default function Reviews({ productId, onRatingChange }) {
         </ul>
       </div>
 
+      <div className="reviews-main">
       {canWrite && (mine && !editing ? (
         <div className="your-review card">
           <div className="row-between">
@@ -196,6 +197,7 @@ export default function Reviews({ productId, onRatingChange }) {
           )}
         </>
       )}
+      </div>
     </div>
   );
 }
