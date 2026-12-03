@@ -6,7 +6,11 @@
     "install-all": "npm install && npm install --prefix server && npm install --prefix client",
     "seed": "npm run seed --prefix server",
     "seed:clean": "npm run seed --prefix server -- --clean-orders",
-    "dev": "concurrently -n API,WEB -c magenta,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\""
+    "dev": "concurrently -n API,WEB -c magenta,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "test": "npm run test:api && npm run test:e2e",
+    "test:api": "npm test --prefix server",
+    "test:e2e": "node --test \"tools/e2e/*.e2e.mjs\"",
+    "shots": "node tools/v2-shots.mjs"
   },
   "devDependencies": {
     "concurrently": "^9.1.0"
